@@ -1,23 +1,15 @@
 # Установка навыка в ChatGPT (Custom GPT и ChatGPT Projects)
 
-## Вариант 1. Custom GPT (лучше всего для коммерческого потока и продаж)
+## Вариант 1. Custom GPT (быстрый старт за 1 минуту — всего 2 файла)
 
 1. Откройте ChatGPT → **Мои GPT (My GPTs)** → **Создать GPT (Create a GPT)** → вкладка **Настроить (Configure)**.
 2. **Имя:** `Мастер Джйотиш · Коммерческие PDF-гороскопы` (или название вашего бренда).
 3. **Инструкции (Instructions):** скопируйте содержимое файла [`system-instructions.md`](system-instructions.md) целиком. Оно специально уложено в лимит **< 8 000 символов** OpenAI.
-4. **Загрузка файлов знаний (Knowledge):** загрузите следующие файлы проекта:
-   - `references/01-intake-and-verification.md`
-   - `references/02-jyotish-analysis-framework.md`
-   - `references/03-report-structure-and-copy.md`
-   - `references/04-commercial-qa-and-ethics.md`
-   - `references/05-pdf-design-and-rendering.md`
-   - `config/brand_profile.example.json` *(замените на ваш профиль бренда!)*
-   - `config/product_tiers.json`
-   - `schemas/jyotish_chart.schema.json`
-   - `templates/report-styles.css`
-   - `scripts/generate_pdf.py`
-   - `modules/synastry/MODULE_SPEC.md` и `modules/family/MODULE_SPEC.md`
-5. **Возможности (Capabilities):** обязательно включите **Интерпретатор кода и анализ данных (Code Interpreter & Data Analysis)** — именно он запускает `generate_pdf.py` и выдаёт файл `.pdf` для скачивания.
+4. **Загрузка файлов знаний (Knowledge):** для быстрого старта загрузите всего **2 готовых файла** из папки `dist/`:
+   - `dist/jyotish-knowledge-bundle.md` *(вся методика Джйотиш, 12 Лагн, тарифы, QA и заделы под совместимость и семью в одном файле)*
+   - `dist/jyotish_pdf_builder.py` *(автономный сборщик PDF со встроенными стилями и профилем бренда)*
+   *(Если вы хотите управлять каждым справочником по отдельности, вместо бандла можно загрузить файлы из `references/`, `config/`, `schemas/`, `templates/report-styles.css` и `scripts/generate_pdf.py`.)*
+5. **Возможности (Capabilities):** обязательно включите **Интерпретатор кода и анализ данных (Code Interpreter & Data Analysis)** — именно он запускает `jyotish_pdf_builder.py` и выдаёт файл `.pdf` для скачивания.
 6. **Стартовые фразы (Conversation Starters):**
    - *«Создай полный натальный гороскоп в PDF»*
    - *«Экспресс-разбор Джйотиш по данным клиента»*

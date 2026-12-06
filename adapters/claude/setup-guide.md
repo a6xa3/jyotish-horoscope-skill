@@ -2,14 +2,15 @@
 
 Claude поддерживает два удобных способа запуска: нативный **Claude Skill (.zip)** и **Claude Project**.
 
-## Способ 1. Нативный Claude Skill (рекомендуется для Claude.ai / Claude Desktop / Claude Code)
+## Способ 1. Нативный Claude Skill за 30 секунд (готовый архив)
 
-Структура корня этого проекта уже совместима со стандартом Agent Skills (`SKILL.md` + `references/` + `scripts/` + `templates/` + `schemas/` + `config/`).
+Готовый архив уже собран в [`../../dist/jyotish-horoscope-claude-skill.zip`](../../dist/jyotish-horoscope-claude-skill.zip) (внутри него — папка `jyotish-horoscope/` со всеми правилами, схемами и Python-сборщиком PDF).
 
-1. Упакуйте в `.zip` архив папку `jyotish-horoscope-skill` (внутри архива в корне должны лежать `SKILL.md`, `references/`, `scripts/`, `templates/`, `schemas/`, `config/`, `modules/`).
-2. В Claude перейдите в **Settings → Capabilities → Skills** (или загрузите архив в проект Claude Code в `.claude/skills/jyotish-horoscope/`).
-3. Включите **Code execution and file creation** в настройках Claude, чтобы он мог запускать `scripts/generate_pdf.py` и отдавать готовый `.pdf` файл.
-4. Для Claude Code в терминале или IDE достаточно скопировать папку проекта в `.claude/skills/jyotish-horoscope` или `.agents/skills/jyotish-horoscope`.
+1. Скачайте `dist/jyotish-horoscope-claude-skill.zip` (пересобрать после изменения бренда можно командой `node scripts/build_dist.mjs`).
+2. В **Claude.ai / Claude Desktop** перейдите в **Settings → Capabilities**:
+   - Включите **Code execution and file creation**, чтобы Claude сам собирал готовый `.pdf`.
+   - В разделе **Skills** нажмите **Upload skill** и выберите `jyotish-horoscope-claude-skill.zip`.
+3. Для **Claude Code** распакуйте этот же архив в `.claude/skills/` или скопируйте корень проекта в `~/.agents/skills/jyotish-horoscope`.
 
 ## Способ 2. Claude Project (удобно для агентства или работы в команде)
 

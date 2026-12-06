@@ -9,6 +9,7 @@ Usage:
 """
 
 import argparse
+import base64
 import html as html_lib
 import json
 import os
@@ -16,6 +17,10 @@ import sys
 from pathlib import Path
 
 ROOT_DIR = Path(__file__).resolve().parent.parent
+
+# Optional embedded fallbacks injected by scripts/build_dist.mjs for standalone distribution
+EMBEDDED_CSS_B64 = None
+EMBEDDED_BRAND_B64 = None
 
 SIGN_NAMES_RU = {
     1: "Овен", 2: "Телец", 3: "Близнецы", 4: "Рак",
@@ -425,26 +430,48 @@ def render_with_reportlab(chart: dict, content: dict, brand: dict, output_pdf: P
 
 
 def main() -> None:
-    parser = argparse.ArgumentParser(description="Сборка коммерческого PDF-отчёта Джйотиш")
+    parser = argparse.ArgumentParser(
+        description="Сборка коммерческого PDF-отчёта Джйотиш. Поддерживает 3 аргумента (chart content output.pdf) или 4 (chart content brand.json output.pdf)."
+    )
     parser.add_argument("chart", help="Путь к chart.json")
     parser.add_argument("content", help="Путь к content.json")
-    parser.add_argument("brand", help="Путь к brand_profile.json")
-    parser.add_argument("output_pdf", help="Путь к итоговому PDF")
+    parser.add_argument("third", help="Путь к brand_profile.json (или к output.pdf, если brand опущен)")
+    parser.add_argument("fourth", nargs="?", help="Путь к итоговому PDF (при передаче brand_profile.json)")
     parser.add_argument("--html", help="Дополнительный путь для сохранения HTML")
     args = parser.parse_args()
 
+    if args.fourth is None:
+        brand_arg = None
+        out_pdf_arg = args.third
+    else:
+        brand_arg = args.third
+        out_pdf_arg = args.fourth
+
     chart = json.loads(Path(args.chart).read_text(encoding="utf-8"))
     content = json.loads(Path(args.content).read_text(encoding="utf-8"))
-    brand = json.loads(Path(args.brand).read_text(encoding="utf-8"))
+
+    if brand_arg and brand_arg.lower() != "default" and Path(brand_arg).exists():
+        brand = json.loads(Path(brand_arg).read_text(encoding="utf-8"))
+    elif EMBEDDED_BRAND_B64:
+        brand = json.loads(base64.b64decode(EMBEDDED_BRAND_B64).decode("utf-8"))
+    else:
+        default_brand = ROOT_DIR / "config" / "brand_profile.example.json"
+        brand = json.loads(default_brand.read_text(encoding="utf-8")) if default_brand.exists() else {}
+
     validate_inputs(chart, content)
 
     css_path = ROOT_DIR / "templates" / "report-styles.css"
     if not css_path.exists():
         css_path = Path("report-styles.css")
-    css_text = css_path.read_text(encoding="utf-8") if css_path.exists() else ""
+    if css_path.exists():
+        css_text = css_path.read_text(encoding="utf-8")
+    elif EMBEDDED_CSS_B64:
+        css_text = base64.b64decode(EMBEDDED_CSS_B64).decode("utf-8")
+    else:
+        css_text = ""
 
     html_str = render_html(chart, content, brand, css_text)
-    out_pdf = Path(args.output_pdf).resolve()
+    out_pdf = Path(out_pdf_arg).resolve()
     out_pdf.parent.mkdir(parents=True, exist_ok=True)
     out_html = Path(args.html).resolve() if args.html else out_pdf.with_suffix(".html")
     out_html.write_text(html_str, encoding="utf-8")

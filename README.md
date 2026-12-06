@@ -1,5 +1,10 @@
 # Навык «Джйотиш: персональный гороскоп и PDF-отчёт»
 
+> **Быстрый старт за 1 минуту (Claude / ChatGPT / Gemini):** пошаговая инструкция в [`QUICKSTART.md`](QUICKSTART.md) и готовые пакеты в папке [`dist/`](dist/) (а также в разделе [Releases](https://github.com/a6xa3/jyotish-horoscope-skill/releases)):
+> - **Claude (Skills):** загрузите [`dist/jyotish-horoscope-claude-skill.zip`](dist/jyotish-horoscope-claude-skill.zip) в *Settings → Capabilities → Skills*.
+> - **ChatGPT (Custom GPT / Projects):** вставьте [`adapters/chatgpt/system-instructions.md`](adapters/chatgpt/system-instructions.md) и прикрепите 2 файла: [`dist/jyotish-knowledge-bundle.md`](dist/jyotish-knowledge-bundle.md) + [`dist/jyotish_pdf_builder.py`](dist/jyotish_pdf_builder.py).
+> - **Обычный чат ChatGPT / Claude / Gemini:** скопируйте [`dist/jyotish-one-shot-prompt.md`](dist/jyotish-one-shot-prompt.md) и прикрепите 2 файла из `dist/` выше.
+
 Коммерчески готовый кроссплатформенный проект ИИ-навыка для **ChatGPT**, **Claude** и **Gemini** (включая Antigravity), который:
 1. Запрашивает у клиента **минимально необходимые данные** за одно сообщение (с честной градацией точности времени рождения `A` / `B` / `C`).
 2. Исключает астрологические галлюцинации через **Шлюз точности расчётов** (Swiss Ephemeris `pyswisseph` или верифицированная карта из Jagannatha Hora / AstroSage / VedAstro).
