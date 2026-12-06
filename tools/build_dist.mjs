@@ -33,6 +33,8 @@ const CLAUDE_SKILL_FILES = [
   'templates/report-styles.css',
   'scripts/generate_pdf.py',
   'scripts/calculate_chart_swisseph.py',
+  'scripts/verify_chart.py',
+  'scripts/render_report.mjs',
   'modules/ROADMAP.md',
   'modules/synastry/MODULE_SPEC.md',
   'modules/family/MODULE_SPEC.md'

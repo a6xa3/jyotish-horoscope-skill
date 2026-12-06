@@ -335,7 +335,7 @@ def render_elements_and_transits_widget(chart: dict) -> str:
     return (
         f'<div class="infographic-duo">'
         f'<div class="infographic-card" style="margin-bottom:0;"><div class="infographic-card-head">'
-        f'<h3 class="infographic-card-title">Баланс стихий (Тавтвы)</h3><span class="infographic-card-meta">9 планет D1</span></div>'
+        f'<h3 class="infographic-card-title">Баланс стихий (Таттвы)</h3><span class="infographic-card-meta">9 планет D1</span></div>'
         f'<div class="elements-wrap"><svg width="96" height="96" viewBox="0 0 96 96" xmlns="http://www.w3.org/2000/svg">'
         f'<circle cx="48" cy="48" r="{r}" fill="none" stroke="#eceae4" stroke-width="11"/>{"".join(arcs)}'
         f'<text x="48" y="46" text-anchor="middle" font-size="13" font-weight="700" fill="var(--text-main)" font-family="DejaVu Sans, Segoe UI, Arial, sans-serif">9</text>'

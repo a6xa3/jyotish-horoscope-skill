@@ -1,11 +1,12 @@
 {
   "meta": {
     "ayanamsa": "Lahiri",
-    "ayanamsa_value_deg": 23.7412,
+    "ayanamsa_value_deg": 23.7378,
     "house_system": "WholeSign",
     "node_type": "True",
-    "source": "jhora",
-    "calculated_at": "2026-12-06T09:00:00+03:00"
+    "source": "swisseph",
+    "calculated_at": "2026-12-06T07:29:38.335631+00:00",
+    "reference_date": "2026-12-06"
   },
   "subject": {
     "id": "demo_elena",
@@ -23,24 +24,26 @@
   "panchanga": {
     "vara": "Вторник (Марс)",
     "tithi": "Шукла Саптами",
-    "nakshatra": "Пушья",
+    "nakshatra": "Пурва Пхалгуни",
     "pada": 4,
-    "nakshatra_lord": "Сатурн",
-    "yoga": "Шукла",
-    "karana": "Ваниджа"
+    "nakshatra_lord": "Венера",
+    "yoga": "Сиддхи",
+    "karana": "Ваниджа",
+    "sunrise_local": "03:52",
+    "sunrise_method": "swe.rise_trans, центр диска без рефракции (BIT_HINDU_RISING)"
   },
   "lagna": {
-    "sign_num": 7,
-    "sign_ru": "Весы",
-    "sign_sanskrit": "Tula",
-    "degree": 12.25,
-    "degree_formatted": "12°15'00\"",
-    "nakshatra": "Свати",
-    "pada": 2,
-    "lord": "Venus",
-    "d9_lagna_sign_num": 10,
-    "d9_lagna_sign_ru": "Козерог",
-    "d10_lagna_sign_num": 4,
+    "sign_num": 6,
+    "sign_ru": "Дева",
+    "sign_sanskrit": "Kanya",
+    "degree": 22.9306,
+    "degree_formatted": "22°55'50\"",
+    "nakshatra": "Хаста",
+    "pada": 4,
+    "lord": "Mercury",
+    "d9_lagna_sign_num": 4,
+    "d9_lagna_sign_ru": "Рак",
+    "d10_lagna_sign_num": 9,
     "sandhi_warning": false
   },
   "planets": [
@@ -50,74 +53,65 @@
       "short_ru": "Сл",
       "sign_num": 3,
       "sign_ru": "Близнецы",
-      "degree": 21.3333,
-      "degree_formatted": "21°20'00\"",
-      "full_longitude": 81.3333,
-      "house": 9,
-      "house_lord_of": [11],
-      "functional_nature": "malefic",
-      "nakshatra": "Пунарвасу",
-      "pada": 1,
-      "nakshatra_lord": "Юпитер",
+      "degree": 3.0011,
+      "degree_formatted": "03°00'04\"",
+      "full_longitude": 63.0011,
+      "house": 10,
+      "nakshatra": "Мригашира",
+      "pada": 3,
+      "nakshatra_lord": "Марс",
       "retrograde": false,
       "combust": false,
       "dignity": "neutral",
-      "dignity_ru": "Нейтрально",
       "vargottama": false,
-      "d9_sign_num": 1,
-      "d9_sign_ru": "Овен",
-      "d10_sign_num": 10,
-      "chara_karaka": "AmK"
+      "d9_sign_num": 7,
+      "d9_sign_ru": "Весы",
+      "d10_sign_num": 4,
+      "chara_karaka": "DK"
     },
     {
       "code": "Moon",
       "code_ru": "Луна",
       "short_ru": "Лн",
-      "sign_num": 4,
-      "sign_ru": "Рак",
-      "degree": 14.1667,
-      "degree_formatted": "14°10'00\"",
-      "full_longitude": 104.1667,
-      "house": 10,
-      "house_lord_of": [10],
-      "functional_nature": "neutral",
-      "nakshatra": "Пушья",
+      "sign_num": 5,
+      "sign_ru": "Лев",
+      "degree": 24.2545,
+      "degree_formatted": "24°15'16\"",
+      "full_longitude": 144.2545,
+      "house": 12,
+      "nakshatra": "Пурва Пхалгуни",
       "pada": 4,
-      "nakshatra_lord": "Сатурн",
+      "nakshatra_lord": "Венера",
       "retrograde": false,
       "combust": false,
-      "dignity": "own_sign",
-      "dignity_ru": "Собств. знак",
+      "dignity": "neutral",
       "vargottama": false,
       "d9_sign_num": 8,
       "d9_sign_ru": "Скорпион",
-      "d10_sign_num": 4,
-      "chara_karaka": "MK"
+      "d10_sign_num": 1,
+      "chara_karaka": "AK"
     },
     {
       "code": "Mars",
       "code_ru": "Марс",
       "short_ru": "Мр",
-      "sign_num": 1,
-      "sign_ru": "Овен",
-      "degree": 8.3333,
-      "degree_formatted": "08°20'00\"",
-      "full_longitude": 8.3333,
-      "house": 7,
-      "house_lord_of": [2, 7],
-      "functional_nature": "maraka",
-      "nakshatra": "Ашвини",
-      "pada": 3,
-      "nakshatra_lord": "Кету",
+      "sign_num": 4,
+      "sign_ru": "Рак",
+      "degree": 19.85,
+      "degree_formatted": "19°51'00\"",
+      "full_longitude": 109.85,
+      "house": 11,
+      "nakshatra": "Ашлеша",
+      "pada": 1,
+      "nakshatra_lord": "Меркурий",
       "retrograde": false,
       "combust": false,
-      "dignity": "own_sign",
-      "dignity_ru": "Собств. знак",
+      "dignity": "debilitated",
       "vargottama": false,
-      "d9_sign_num": 3,
-      "d9_sign_ru": "Близнецы",
-      "d10_sign_num": 3,
-      "chara_karaka": "GK"
+      "d9_sign_num": 9,
+      "d9_sign_ru": "Стрелец",
+      "d10_sign_num": 6,
+      "chara_karaka": "AmK"
     },
     {
       "code": "Mercury",
@@ -125,73 +119,64 @@
       "short_ru": "Мк",
       "sign_num": 3,
       "sign_ru": "Близнецы",
-      "degree": 27.75,
-      "degree_formatted": "27°45'00\"",
-      "full_longitude": 87.75,
-      "house": 9,
-      "house_lord_of": [9, 12],
-      "functional_nature": "benefic",
-      "nakshatra": "Пунарвасу",
-      "pada": 3,
-      "nakshatra_lord": "Юпитер",
+      "degree": 4.5932,
+      "degree_formatted": "04°35'36\"",
+      "full_longitude": 64.5932,
+      "house": 10,
+      "nakshatra": "Мригашира",
+      "pada": 4,
+      "nakshatra_lord": "Марс",
       "retrograde": false,
       "combust": true,
       "dignity": "own_sign",
-      "dignity_ru": "Собств. знак",
-      "vargottama": true,
-      "d9_sign_num": 3,
-      "d9_sign_ru": "Близнецы",
-      "d10_sign_num": 12,
-      "chara_karaka": "AK"
+      "vargottama": false,
+      "d9_sign_num": 8,
+      "d9_sign_ru": "Скорпион",
+      "d10_sign_num": 4,
+      "chara_karaka": "GK"
     },
     {
       "code": "Jupiter",
       "code_ru": "Юпитер",
       "short_ru": "Юп",
-      "sign_num": 9,
-      "sign_ru": "Стрелец",
-      "degree": 5.2,
-      "degree_formatted": "05°12'00\"",
-      "full_longitude": 245.2,
-      "house": 3,
-      "house_lord_of": [3, 6],
-      "functional_nature": "malefic",
-      "nakshatra": "Мула",
-      "pada": 2,
-      "nakshatra_lord": "Кету",
+      "sign_num": 4,
+      "sign_ru": "Рак",
+      "degree": 18.2438,
+      "degree_formatted": "18°14'38\"",
+      "full_longitude": 108.2438,
+      "house": 11,
+      "nakshatra": "Ашлеша",
+      "pada": 1,
+      "nakshatra_lord": "Меркурий",
       "retrograde": false,
       "combust": false,
-      "dignity": "moolatrikona",
-      "dignity_ru": "Мулатрикона",
+      "dignity": "exalted",
       "vargottama": false,
-      "d9_sign_num": 2,
-      "d9_sign_ru": "Телец",
-      "d10_sign_num": 10,
-      "chara_karaka": "DK"
+      "d9_sign_num": 9,
+      "d9_sign_ru": "Стрелец",
+      "d10_sign_num": 6,
+      "chara_karaka": "MK"
     },
     {
       "code": "Venus",
       "code_ru": "Венера",
       "short_ru": "Вн",
-      "sign_num": 2,
-      "sign_ru": "Телец",
-      "degree": 19.5,
-      "degree_formatted": "19°30'00\"",
-      "full_longitude": 49.5,
-      "house": 8,
-      "house_lord_of": [1, 8],
-      "functional_nature": "benefic",
-      "nakshatra": "Рохини",
-      "pada": 3,
-      "nakshatra_lord": "Луна",
+      "sign_num": 4,
+      "sign_ru": "Рак",
+      "degree": 18.2817,
+      "degree_formatted": "18°16'54\"",
+      "full_longitude": 108.2817,
+      "house": 11,
+      "nakshatra": "Ашлеша",
+      "pada": 1,
+      "nakshatra_lord": "Меркурий",
       "retrograde": false,
       "combust": false,
-      "dignity": "own_sign",
-      "dignity_ru": "Собств. знак",
+      "dignity": "neutral",
       "vargottama": false,
-      "d9_sign_num": 3,
-      "d9_sign_ru": "Близнецы",
-      "d10_sign_num": 4,
+      "d9_sign_num": 9,
+      "d9_sign_ru": "Стрелец",
+      "d10_sign_num": 6,
       "chara_karaka": "BK"
     },
     {
@@ -200,279 +185,535 @@
       "short_ru": "Ст",
       "sign_num": 10,
       "sign_ru": "Козерог",
-      "degree": 11.0833,
-      "degree_formatted": "11°05'00\"",
-      "full_longitude": 281.0833,
-      "house": 4,
-      "house_lord_of": [4, 5],
-      "functional_nature": "yogakaraka",
+      "degree": 12.2858,
+      "degree_formatted": "12°17'09\"",
+      "full_longitude": 282.2858,
+      "house": 5,
       "nakshatra": "Шравана",
       "pada": 1,
       "nakshatra_lord": "Луна",
       "retrograde": true,
       "combust": false,
       "dignity": "own_sign",
-      "dignity_ru": "Собств. знак",
       "vargottama": false,
       "d9_sign_num": 1,
       "d9_sign_ru": "Овен",
-      "d10_sign_num": 9,
+      "d10_sign_num": 10,
       "chara_karaka": "PK"
     },
     {
       "code": "Rahu",
       "code_ru": "Раху",
       "short_ru": "Ра",
-      "sign_num": 11,
-      "sign_ru": "Водолей",
-      "degree": 22.6667,
-      "degree_formatted": "22°40'00\"",
-      "full_longitude": 322.6667,
-      "house": 5,
-      "house_lord_of": [],
-      "functional_nature": "neutral",
-      "nakshatra": "Пурва Бхадрапада",
-      "pada": 1,
-      "nakshatra_lord": "Юпитер",
+      "sign_num": 9,
+      "sign_ru": "Стрелец",
+      "degree": 25.3955,
+      "degree_formatted": "25°23'44\"",
+      "full_longitude": 265.3955,
+      "house": 4,
+      "nakshatra": "Пурва Ашадха",
+      "pada": 4,
+      "nakshatra_lord": "Венера",
       "retrograde": true,
       "combust": false,
       "dignity": "neutral",
-      "dignity_ru": "Нейтрально",
       "vargottama": false,
-      "d9_sign_num": 1,
-      "d9_sign_ru": "Овен",
-      "d10_sign_num": null,
+      "d9_sign_num": 8,
+      "d9_sign_ru": "Скорпион",
+      "d10_sign_num": 5,
       "chara_karaka": null
     },
     {
       "code": "Ketu",
       "code_ru": "Кету",
       "short_ru": "Ке",
-      "sign_num": 5,
-      "sign_ru": "Лев",
-      "degree": 22.6667,
-      "degree_formatted": "22°40'00\"",
-      "full_longitude": 142.6667,
-      "house": 11,
-      "house_lord_of": [],
-      "functional_nature": "neutral",
-      "nakshatra": "Пурва Пхалгуни",
-      "pada": 3,
-      "nakshatra_lord": "Венера",
+      "sign_num": 3,
+      "sign_ru": "Близнецы",
+      "degree": 25.3955,
+      "degree_formatted": "25°23'44\"",
+      "full_longitude": 85.3955,
+      "house": 10,
+      "nakshatra": "Пунарвасу",
+      "pada": 2,
+      "nakshatra_lord": "Юпитер",
       "retrograde": true,
       "combust": false,
       "dignity": "neutral",
-      "dignity_ru": "Нейтрально",
       "vargottama": false,
-      "d9_sign_num": 7,
-      "d9_sign_ru": "Весы",
-      "d10_sign_num": null,
+      "d9_sign_num": 2,
+      "d9_sign_ru": "Телец",
+      "d10_sign_num": 11,
       "chara_karaka": null
     }
   ],
   "yogas": [
     {
-      "name": "Шаша Махапуруша-йога",
+      "name": "Бхадра-йога",
       "category": "pancha_mahapurusha",
-      "strength": "strong",
-      "planets": ["Сатурн"],
-      "summary": "Йогакарака Сатурн в собственном знаке Козерога в 4-м доме даёт стратегическую выносливость, фундамент в недвижимости и устойчивый рост авторитета со временем."
+      "strength": "moderate",
+      "planets": [
+        "Меркурий"
+      ],
+      "summary": "Меркурий в своём знаке (Близнецы) в 10-м доме от Лагны (кендра); планета сожжена Солнцем, сила йоги снижена"
     },
     {
-      "name": "Ручака Махапуруша-йога",
-      "category": "pancha_mahapurusha",
-      "strength": "strong",
-      "planets": ["Марс"],
-      "summary": "Марс в собственном знаке Овна в 7-м доме наделяет решительностью, энергией к созданию союзов и деловой хваткой."
+      "name": "Будха-Адитья-йога",
+      "category": "solar",
+      "strength": "subtle",
+      "planets": [
+        "Солнце",
+        "Меркурий"
+      ],
+      "summary": "Солнце и Меркурий в Близнецах, расхождение 1.6° (меньше 5°: Меркурий глубоко сожжён)"
     },
     {
-      "name": "Будха-Адитья-йога в 9-м доме",
+      "name": "Гуру-Мангала-йога",
+      "category": "other",
+      "strength": "moderate",
+      "planets": [
+        "Марс",
+        "Юпитер"
+      ],
+      "summary": "Марс и Юпитер в соединении в Раке; одна из планет в падении, сила снижена"
+    },
+    {
+      "name": "Анапха-йога",
+      "category": "lunar",
+      "strength": "moderate",
+      "planets": [
+        "Марс",
+        "Юпитер",
+        "Венера",
+        "Луна"
+      ],
+      "summary": "В 12-м от Луны: Марс, Юпитер, Венера"
+    },
+    {
+      "name": "Веси-йога",
+      "category": "solar",
+      "strength": "moderate",
+      "planets": [
+        "Марс",
+        "Юпитер",
+        "Венера",
+        "Солнце"
+      ],
+      "summary": "Во 2-м от Солнца: Марс, Юпитер, Венера"
+    },
+    {
+      "name": "Раджа-йога",
       "category": "raja",
       "strength": "moderate",
-      "planets": ["Солнце", "Меркурий"],
-      "summary": "Союз управителей 9-го и 11-го домов в Близнецах усиливает аналитический ум, способность к обучению, языкам и интеллектуальному лидерству."
+      "planets": [
+        "Юпитер",
+        "Сатурн"
+      ],
+      "summary": "Юпитер (управитель 4, 7) и Сатурн (управитель 5): Юпитер (Рак) и Сатурн (Козерог) во взаимном аспекте"
+    },
+    {
+      "name": "Раджа-йога",
+      "category": "raja",
+      "strength": "strong",
+      "planets": [
+        "Юпитер",
+        "Венера"
+      ],
+      "summary": "Юпитер (управитель 4, 7) и Венера (управитель 9): Юпитер и Венера в соединении в Раке"
+    },
+    {
+      "name": "Дхана-йога",
+      "category": "dhana",
+      "strength": "moderate",
+      "planets": [
+        "Венера",
+        "Сатурн"
+      ],
+      "summary": "Венера (управитель 2, 9) и Сатурн (управитель 5): Венера (Рак) и Сатурн (Козерог) во взаимном аспекте"
+    },
+    {
+      "name": "Нича-бханга Раджа-йога",
+      "category": "neecha_bhanga",
+      "strength": "subtle",
+      "planets": [
+        "Марс",
+        "Луна"
+      ],
+      "summary": "Марс в падении в Раке; диспозитор Луна в кендре от Луны — условие вырожденное: это сама Луна, от себя она всегда в 1-м доме"
     }
   ],
   "vimshottari_dasha": {
     "birth_balance": {
-      "lord": "Saturn",
-      "lord_ru": "Сатурн",
-      "remaining_years": 4.21,
-      "description": "При рождении активна Махадаша Сатурна (остаток 4,21 года)."
-    },
-    "current_mahadasha": {
       "lord": "Venus",
       "lord_ru": "Венера",
-      "start": "2019-09-02",
-      "end": "2039-09-02"
+      "remaining_years": 3.62,
+      "description": "Остаток стартовой Махадаши Венеры при рождении: 3.62 г."
+    },
+    "current_mahadasha": {
+      "lord": "Rahu",
+      "lord_ru": "Раху",
+      "start": "2018-01-29",
+      "end": "2036-01-29"
     },
     "current_antardasha": {
-      "lord": "Mars",
-      "lord_ru": "Марс",
-      "start": "2026-07-03",
-      "end": "2027-09-03"
+      "lord": "Mercury",
+      "lord_ru": "Меркурий",
+      "start": "2026-01-11",
+      "end": "2028-07-30"
     },
     "timeline_3_5_years": [
       {
-        "mahadasha": "Венера",
-        "antardasha": "Марс",
-        "start": "2026-07-03",
-        "end": "2027-09-03",
-        "theme": "Активность в партнёрстве, пересмотр финансовых договорённостей, смелость в переговорах."
+        "mahadasha": "Раху",
+        "antardasha": "Меркурий",
+        "start": "2026-01-11",
+        "end": "2028-07-30",
+        "theme": "Период Раху — подпериод Меркурия"
       },
       {
-        "mahadasha": "Венера",
-        "antardasha": "Раху",
-        "start": "2027-09-03",
-        "end": "2030-09-03",
-        "theme": "Запуск нестандартных проектов, творческий прорыв, выход на новую аудиторию."
+        "mahadasha": "Раху",
+        "antardasha": "Кету",
+        "start": "2028-07-30",
+        "end": "2029-08-18",
+        "theme": "Период Раху — подпериод Кету"
       },
       {
-        "mahadasha": "Венера",
-        "antardasha": "Юпитер",
-        "start": "2030-09-03",
-        "end": "2033-05-03",
-        "theme": "Наставничество, систематизация знаний, углубление навыков и перестройка рутины."
+        "mahadasha": "Раху",
+        "antardasha": "Венера",
+        "start": "2029-08-18",
+        "end": "2032-08-17",
+        "theme": "Период Раху — подпериод Венеры"
       }
     ],
     "mahadasha_cycle": [
-      { "lord": "Saturn", "lord_ru": "Сатурн", "years": 4.21, "start_year": 1991, "end_year": 1995, "is_current": false },
-      { "lord": "Mercury", "lord_ru": "Меркурий", "years": 17, "start_year": 1995, "end_year": 2012, "is_current": false },
-      { "lord": "Ketu", "lord_ru": "Кету", "years": 7, "start_year": 2012, "end_year": 2019, "is_current": false },
-      { "lord": "Venus", "lord_ru": "Венера", "years": 20, "start_year": 2019, "end_year": 2039, "is_current": true },
-      { "lord": "Sun", "lord_ru": "Солнце", "years": 6, "start_year": 2039, "end_year": 2045, "is_current": false },
-      { "lord": "Moon", "lord_ru": "Луна", "years": 10, "start_year": 2045, "end_year": 2055, "is_current": false },
-      { "lord": "Mars", "lord_ru": "Марс", "years": 7, "start_year": 2055, "end_year": 2062, "is_current": false },
-      { "lord": "Rahu", "lord_ru": "Раху", "years": 18, "start_year": 2062, "end_year": 2080, "is_current": false },
-      { "lord": "Jupiter", "lord_ru": "Юпитер", "years": 16, "start_year": 2080, "end_year": 2096, "is_current": false }
+      {
+        "lord": "Venus",
+        "lord_ru": "Венера",
+        "years": 20,
+        "start_year": 1975,
+        "end_year": 1995,
+        "is_current": false
+      },
+      {
+        "lord": "Sun",
+        "lord_ru": "Солнце",
+        "years": 6,
+        "start_year": 1995,
+        "end_year": 2001,
+        "is_current": false
+      },
+      {
+        "lord": "Moon",
+        "lord_ru": "Луна",
+        "years": 10,
+        "start_year": 2001,
+        "end_year": 2011,
+        "is_current": false
+      },
+      {
+        "lord": "Mars",
+        "lord_ru": "Марс",
+        "years": 7,
+        "start_year": 2011,
+        "end_year": 2018,
+        "is_current": false
+      },
+      {
+        "lord": "Rahu",
+        "lord_ru": "Раху",
+        "years": 18,
+        "start_year": 2018,
+        "end_year": 2036,
+        "is_current": true
+      },
+      {
+        "lord": "Jupiter",
+        "lord_ru": "Юпитер",
+        "years": 16,
+        "start_year": 2036,
+        "end_year": 2052,
+        "is_current": false
+      },
+      {
+        "lord": "Saturn",
+        "lord_ru": "Сатурн",
+        "years": 19,
+        "start_year": 2052,
+        "end_year": 2071,
+        "is_current": false
+      },
+      {
+        "lord": "Mercury",
+        "lord_ru": "Меркурий",
+        "years": 17,
+        "start_year": 2071,
+        "end_year": 2088,
+        "is_current": false
+      },
+      {
+        "lord": "Ketu",
+        "lord_ru": "Кету",
+        "years": 7,
+        "start_year": 2088,
+        "end_year": 2095,
+        "is_current": false
+      }
     ]
   },
   "transits": {
     "reference_date": "2026-12-06",
     "saturn_sign_num": 12,
     "saturn_sign_ru": "Рыбы",
-    "saturn_house_from_moon": 9,
-    "saturn_house_from_lagna": 6,
-    "sade_sati_status": "none",
-    "jupiter_sign_ru": "Рак",
+    "saturn_degree": 13.71,
+    "saturn_retrograde": true,
+    "saturn_house_from_moon": 8,
+    "saturn_house_from_lagna": 7,
+    "sade_sati_status": "dhaiya_8",
+    "jupiter_sign_num": 5,
+    "jupiter_sign_ru": "Лев",
+    "jupiter_degree": 2.72,
+    "jupiter_retrograde": false,
     "jupiter_house_from_moon": 1,
+    "jupiter_house_from_lagna": 12,
+    "rahu_sign_ru": "Козерог",
+    "ketu_sign_ru": "Рак",
     "rahu_ketu_axis": "Козерог / Рак",
-    "notes": "Сатурн в 6-м от Лагны помогает закрывать рабочие задачи; Юпитер в экзальтации в Раке по 10-му дому от Лагны и по Луне даёт мощное расширение статуса и поддержки."
+    "notes": "На 2026-12-06 (12:00 UTC, Лахири): Сатурн (ретроградный) в Рыбах, 8-й от натальной Луны; Юпитер во Льве, 1-й от Луны; Раху в Козероге, Кету в Раке."
   },
-  "ashtakavarga": {
-    "total": 337,
-    "sarvashtakavarga": [
-      { "sign_num": 1, "sign_ru": "Овен", "symbol": "♈", "house": 7, "bindus": 29 },
-      { "sign_num": 2, "sign_ru": "Телец", "symbol": "♉", "house": 8, "bindus": 27 },
-      { "sign_num": 3, "sign_ru": "Близнецы", "symbol": "♊", "house": 9, "bindus": 31 },
-      { "sign_num": 4, "sign_ru": "Рак", "symbol": "♋", "house": 10, "bindus": 33 },
-      { "sign_num": 5, "sign_ru": "Лев", "symbol": "♌", "house": 11, "bindus": 30 },
-      { "sign_num": 6, "sign_ru": "Дева", "symbol": "♍", "house": 12, "bindus": 22 },
-      { "sign_num": 7, "sign_ru": "Весы", "symbol": "♎", "house": 1, "bindus": 30 },
-      { "sign_num": 8, "sign_ru": "Скорпион", "symbol": "♏", "house": 2, "bindus": 26 },
-      { "sign_num": 9, "sign_ru": "Стрелец", "symbol": "♐", "house": 3, "bindus": 29 },
-      { "sign_num": 10, "sign_ru": "Козерог", "symbol": "♑", "house": 4, "bindus": 32 },
-      { "sign_num": 11, "sign_ru": "Водолей", "symbol": "♒", "house": 5, "bindus": 24 },
-      { "sign_num": 12, "sign_ru": "Рыбы", "symbol": "♓", "house": 6, "bindus": 24 }
-    ]
-  },
-  "shadbala": [
-    {
-      "code": "Saturn",
-      "code_ru": "Сатурн",
-      "symbol": "♄",
-      "rank": 1,
-      "total_rupas": 8.75,
-      "required_rupas": 5.0,
-      "status": "strong",
-      "status_ru": "сильная",
-      "components": { "sthana": 3.10, "dig": 0.90, "kala": 2.35, "chesta": 1.55, "naisargika": 0.14, "drik": 0.71 }
-    },
-    {
-      "code": "Moon",
-      "code_ru": "Луна",
-      "symbol": "☽",
-      "rank": 2,
-      "total_rupas": 8.50,
-      "required_rupas": 6.0,
-      "status": "strong",
-      "status_ru": "сильная",
-      "components": { "sthana": 2.85, "dig": 1.15, "kala": 2.10, "chesta": 0.95, "naisargika": 0.86, "drik": 0.59 }
-    },
-    {
-      "code": "Mars",
-      "code_ru": "Марс",
-      "symbol": "♂",
-      "rank": 3,
-      "total_rupas": 7.60,
-      "required_rupas": 5.0,
-      "status": "strong",
-      "status_ru": "сильная",
-      "components": { "sthana": 2.95, "dig": 0.85, "kala": 1.95, "chesta": 0.90, "naisargika": 0.29, "drik": 0.66 }
-    },
-    {
-      "code": "Jupiter",
-      "code_ru": "Юпитер",
-      "symbol": "♃",
-      "rank": 4,
-      "total_rupas": 7.20,
-      "required_rupas": 6.5,
-      "status": "adequate",
-      "status_ru": "достаточно",
-      "components": { "sthana": 2.65, "dig": 0.70, "kala": 2.05, "chesta": 0.80, "naisargika": 0.57, "drik": 0.43 }
-    },
-    {
-      "code": "Mercury",
-      "code_ru": "Меркурий",
-      "symbol": "☿",
-      "rank": 5,
-      "total_rupas": 7.10,
-      "required_rupas": 7.0,
-      "status": "adequate",
-      "status_ru": "достаточно",
-      "components": { "sthana": 2.75, "dig": 0.75, "kala": 1.85, "chesta": 0.85, "naisargika": 0.43, "drik": 0.47 }
-    },
-    {
-      "code": "Venus",
-      "code_ru": "Венера",
-      "symbol": "♀",
-      "rank": 6,
-      "total_rupas": 6.65,
-      "required_rupas": 5.5,
-      "status": "adequate",
-      "status_ru": "достаточно",
-      "components": { "sthana": 2.55, "dig": 0.55, "kala": 1.75, "chesta": 0.75, "naisargika": 0.71, "drik": 0.34 }
-    },
-    {
-      "code": "Sun",
-      "code_ru": "Солнце",
-      "symbol": "☉",
-      "rank": 7,
-      "total_rupas": 6.10,
-      "required_rupas": 5.0,
-      "status": "adequate",
-      "status_ru": "достаточно",
-      "components": { "sthana": 1.85, "dig": 0.95, "kala": 1.60, "chesta": 0.45, "naisargika": 1.00, "drik": 0.25 }
-    }
-  ],
   "doshas": [
     {
-      "name": "Куджа-доша (Марс в 7-м)",
-      "status": "cancelled",
-      "status_ru": "отменена",
-      "note": "Марс в собственном знаке Овна (Ручака-йога) — негатив снимается"
+      "name": "Куджа-доша (Мангала-доша)",
+      "status": "absent",
+      "status_ru": "Отсутствует",
+      "note": "Марс в 11-м доме от Лагны; от Луны: 12-й (входит в 1, 2, 4, 7, 8, 12); от Венеры: 1-й (входит в 1, 2, 4, 7, 8, 12)."
+    },
+    {
+      "name": "Кала-Сарпа-доша",
+      "status": "absent",
+      "status_ru": "Отсутствует",
+      "note": "Грахи расположены по обе стороны оси Раху–Кету."
     },
     {
       "name": "Саде-Сати",
       "status": "absent",
-      "status_ru": "нет",
-      "note": "Сатурн в 9-м доме от Луны"
-    },
-    {
-      "name": "Кала-Сарпа доша",
-      "status": "absent",
-      "status_ru": "нет",
-      "note": "Планеты сбалансированы по обе стороны оси Раху–Кету"
+      "status_ru": "Отсутствует",
+      "note": "На 2026-12-06 Сатурн в 8-м от натальной Луны — дхайя, аштама-Шани (8-й), не Саде-Сати."
     }
-  ]
+  ],
+  "ashtakavarga": {
+    "total": 337,
+    "sarvashtakavarga": [
+      {
+        "sign_num": 1,
+        "sign_ru": "Овен",
+        "symbol": "♈",
+        "house": 8,
+        "bindus": 35
+      },
+      {
+        "sign_num": 2,
+        "sign_ru": "Телец",
+        "symbol": "♉",
+        "house": 9,
+        "bindus": 34
+      },
+      {
+        "sign_num": 3,
+        "sign_ru": "Близнецы",
+        "symbol": "♊",
+        "house": 10,
+        "bindus": 31
+      },
+      {
+        "sign_num": 4,
+        "sign_ru": "Рак",
+        "symbol": "♋",
+        "house": 11,
+        "bindus": 23
+      },
+      {
+        "sign_num": 5,
+        "sign_ru": "Лев",
+        "symbol": "♌",
+        "house": 12,
+        "bindus": 24
+      },
+      {
+        "sign_num": 6,
+        "sign_ru": "Дева",
+        "symbol": "♍",
+        "house": 1,
+        "bindus": 24
+      },
+      {
+        "sign_num": 7,
+        "sign_ru": "Весы",
+        "symbol": "♎",
+        "house": 2,
+        "bindus": 29
+      },
+      {
+        "sign_num": 8,
+        "sign_ru": "Скорпион",
+        "symbol": "♏",
+        "house": 3,
+        "bindus": 32
+      },
+      {
+        "sign_num": 9,
+        "sign_ru": "Стрелец",
+        "symbol": "♐",
+        "house": 4,
+        "bindus": 24
+      },
+      {
+        "sign_num": 10,
+        "sign_ru": "Козерог",
+        "symbol": "♑",
+        "house": 5,
+        "bindus": 25
+      },
+      {
+        "sign_num": 11,
+        "sign_ru": "Водолей",
+        "symbol": "♒",
+        "house": 6,
+        "bindus": 29
+      },
+      {
+        "sign_num": 12,
+        "sign_ru": "Рыбы",
+        "symbol": "♓",
+        "house": 7,
+        "bindus": 27
+      }
+    ],
+    "bhinnashtakavarga": {
+      "Sun": {
+        "code_ru": "Солнце",
+        "bindus": [
+          4,
+          4,
+          4,
+          4,
+          4,
+          2,
+          4,
+          4,
+          4,
+          5,
+          5,
+          4
+        ],
+        "total": 48
+      },
+      "Moon": {
+        "code_ru": "Луна",
+        "bindus": [
+          5,
+          5,
+          5,
+          2,
+          4,
+          3,
+          4,
+          5,
+          3,
+          5,
+          3,
+          5
+        ],
+        "total": 49
+      },
+      "Mars": {
+        "code_ru": "Марс",
+        "bindus": [
+          5,
+          3,
+          4,
+          3,
+          4,
+          2,
+          5,
+          4,
+          2,
+          3,
+          3,
+          1
+        ],
+        "total": 39
+      },
+      "Mercury": {
+        "code_ru": "Меркурий",
+        "bindus": [
+          5,
+          6,
+          4,
+          4,
+          4,
+          4,
+          6,
+          5,
+          2,
+          3,
+          7,
+          4
+        ],
+        "total": 54
+      },
+      "Jupiter": {
+        "code_ru": "Юпитер",
+        "bindus": [
+          6,
+          5,
+          5,
+          5,
+          4,
+          5,
+          4,
+          2,
+          5,
+          4,
+          6,
+          5
+        ],
+        "total": 56
+      },
+      "Venus": {
+        "code_ru": "Венера",
+        "bindus": [
+          7,
+          6,
+          2,
+          3,
+          4,
+          5,
+          5,
+          7,
+          3,
+          2,
+          3,
+          5
+        ],
+        "total": 52
+      },
+      "Saturn": {
+        "code_ru": "Сатурн",
+        "bindus": [
+          3,
+          5,
+          7,
+          2,
+          0,
+          3,
+          1,
+          5,
+          5,
+          3,
+          2,
+          3
+        ],
+        "total": 39
+      }
+    },
+    "method": "Парашара (BPHS), Лагна как вкладчик; бинду по знакам 1..12 (Овен..Рыбы)"
+  }
 }

@@ -24,7 +24,7 @@
 
 Коммерчески готовый проект ИИ-навыка, который:
 1. Запрашивает у клиента **минимально необходимые данные** за одно сообщение (с честной градацией точности времени рождения `A` / `B` / `C`).
-2. Исключает астрологические галлюцинации через **Шлюз точности расчётов** (Swiss Ephemeris `pyswisseph` или верифицированная карта из Jagannatha Hora / AstroSage / VedAstro).
+2. Исключает астрологические галлюцинации через **Шлюз точности расчётов**: карта считается через Swiss Ephemeris (`pyswisseph`), а присланная готовой карта (Jagannatha Hora / AstroSage / VedAstro) обязательно пересчитывается и сверяется скриптом `verify_chart.py` — пометка «verified» сама по себе проверкой не считается.
 3. Проводит **глубокий 10-слойный разбор Джйотиш** (Сидерический зодиак, Аянамша Лахири, дома «Знак = Дом» / Whole Sign).
 4. Редактирует текст на **понятном русском языке** (без эффекта Барнума, без запугивания, с формулой *Показатель → Жизнь → Шаг*) и прогоняет его через **12-пунктовый коммерческий QA-чеклист**.
 5. Автоматически собирает **эстетичный PDF-отчёт** с векторными Североиндийскими картами D1 и D9, таблицами планет и Даш, планом на 90 дней, глоссарием, дисклеймером и воронкой допродаж.
@@ -53,12 +53,13 @@ jyotish-horoscope-skill/
 │   │   └── jyotish_chart.schema.json      # Каноническая схема верифицированной карты
 │   ├── references/                        # Методика: опрос, 10 слоёв Джйотиш, стиль, QA, дизайн PDF
 │   ├── templates/report-styles.css        # Печатные стили A4 (3 темы)
-│   ├── scripts/                           # calculate_chart_swisseph.py, generate_pdf.py, render_report.mjs
+│   ├── scripts/                           # calculate_chart_swisseph.py, verify_chart.py, generate_pdf.py, render_report.mjs
 │   └── modules/                           # ROADMAP, synastry/MODULE_SPEC.md, family/MODULE_SPEC.md
 ├── adapters/                              # Адаптеры веб-платформ (ChatGPT / Claude / Gemini)
 ├── dist/                                  # Готовые пакеты быстрого старта (.zip, bundle, .py, prompt)
 ├── tools/build_dist.mjs                   # Сборщик пакетов dist/ из skills/jyotish-horoscope/
-├── examples/                              # Демо-карта, контент, HTML и PDF-превью
+├── examples/                              # Демо-карта (рассчитана калькулятором), контент, HTML и PDF-превью
+├── tests/                                 # pytest-тесты скриптов (сверка карт и др.)
 ├── QUICKSTART.md                          # Пошаговый гайд для CLI и веб-версий
 └── README.md
 ```
@@ -70,6 +71,23 @@ jyotish-horoscope-skill/
 - **ChatGPT (Custom GPT / Projects):** [`adapters/chatgpt/setup-guide.md`](adapters/chatgpt/setup-guide.md) и [`adapters/chatgpt/system-instructions.md`](adapters/chatgpt/system-instructions.md).
 - **Claude (Claude.ai Skills / Projects):** [`adapters/claude/setup-guide.md`](adapters/claude/setup-guide.md) и [`adapters/claude/project-instructions.md`](adapters/claude/project-instructions.md).
 - **Gemini (Gems / Antigravity):** [`adapters/gemini/setup-guide.md`](adapters/gemini/setup-guide.md) и [`adapters/gemini/gem-instructions.md`](adapters/gemini/gem-instructions.md).
+
+---
+
+## Расчёт и сверка карты, тесты
+
+На Windows `pyswisseph` собирается только под Python 3.11, а `zoneinfo` требует пакет `tzdata`, поэтому скрипты удобно запускать через [`uv`](https://docs.astral.sh/uv/):
+
+```bash
+# Расчёт карты (Путь A)
+uv run --no-project --python 3.11 --with pyswisseph --with tzdata python skills/jyotish-horoscope/scripts/calculate_chart_swisseph.py --name "Елена Смирнова" --gender female --date 1991-06-18 --time 14:25 --tz Europe/Moscow --lat 55.7558 --lon 37.6173 --place "Москва, Россия" --confidence A --ref-date 2026-12-06 --output chart.json
+
+# Сверка присланной карты (Путь B): код 0 — совпадает, 1 — расхождения, 2 — проверить нельзя
+uv run --no-project --python 3.11 --with pyswisseph --with tzdata python skills/jyotish-horoscope/scripts/verify_chart.py chart.json --tz Europe/Moscow --ref-date 2026-12-06
+
+# Тесты (tests/)
+uv run --no-project --python 3.11 --with pyswisseph --with tzdata --with pytest --with jsonschema python -I -m pytest tests
+```
 
 ---
 

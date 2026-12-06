@@ -333,7 +333,7 @@ function renderElementsAndTransitsWidget(chart) {
     <div class="infographic-duo">
       <div class="infographic-card" style="margin-bottom:0;">
         <div class="infographic-card-head">
-          <h3 class="infographic-card-title">Баланс стихий (Тавтвы)</h3>
+          <h3 class="infographic-card-title">Баланс стихий (Таттвы)</h3>
           <span class="infographic-card-meta">9 планет D1</span>
         </div>
         <div class="elements-wrap">

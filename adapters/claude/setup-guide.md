@@ -27,5 +27,5 @@ npx skills add a6xa3/jyotish-horoscope-skill -a claude-code
 2. В поле **Project Instructions** вставьте текст из [`project-instructions.md`](project-instructions.md).
 3. В **Project Knowledge** загрузите файлы:
    - либо 2 готовых файла из [`../../dist/`](../../dist/): `jyotish-knowledge-bundle.md` и `jyotish_pdf_builder.py`;
-   - либо исходные файлы из [`../../skills/jyotish-horoscope/`](../../skills/jyotish-horoscope/) (`SKILL.md`, `references/`, `config/`, `schemas/`, `templates/report-styles.css`, `scripts/generate_pdf.py`, `modules/`).
+   - либо исходные файлы из [`../../skills/jyotish-horoscope/`](../../skills/jyotish-horoscope/) (`SKILL.md`, `references/`, `config/`, `schemas/`, `templates/report-styles.css`, `scripts/generate_pdf.py`, `scripts/calculate_chart_swisseph.py`, `scripts/verify_chart.py`, `modules/`).
 4. Используйте отдельный чат на каждый клиентский заказ — общий контекст знаний кэшируется автоматически.
