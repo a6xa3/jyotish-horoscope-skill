@@ -14,6 +14,7 @@ import html as html_lib
 import json
 import math
 import os
+import re
 import sys
 from pathlib import Path
 
@@ -138,24 +139,24 @@ def build_north_indian_svg(asc_sign_num: int, planets: list, is_d9: bool = False
                 'letter-spacing="0.8" fill="var(--accent)" font-family="DejaVu Sans, Segoe UI, Arial, sans-serif">ЛАГНА</text>'
             )
             lines.append(
-                f'  <text x="200" y="{cfg["signY"]}" text-anchor="middle" font-size="10.5" font-weight="700" '
+                f'  <text x="200" y="{cfg["signY"]}" text-anchor="middle" font-size="12" font-weight="700" '
                 f'fill="var(--text-muted)" font-family="DejaVu Sans, Segoe UI, Arial, sans-serif">{h_data["sign_num"]} · {esc(SIGN_SHORT_RU.get(h_data["sign_num"], ""))}</text>'
             )
         else:
             lines.append(
-                f'  <text x="{cfg["signX"]}" y="{cfg["signY"]}" text-anchor="middle" font-size="10" '
-                f'font-weight="600" fill="var(--text-muted)" font-family="DejaVu Sans, Segoe UI, Arial, sans-serif">{h_data["sign_num"]}</text>'
+                f'  <text x="{cfg["signX"]}" y="{cfg["signY"]}" text-anchor="middle" font-size="12" '
+                f'font-weight="700" fill="var(--text-muted)" font-family="DejaVu Sans, Segoe UI, Arial, sans-serif">{h_data["sign_num"]}</text>'
             )
         items = h_data["items"]
         if items:
             max_r = cfg["maxPerRow"]
             rows = ["  ".join(items[i : i + max_r]) for i in range(0, len(items), max_r)]
-            line_h = 13
+            line_h = 15.5  # labels print at ~7 pt on a 71 mm chart box
             start_y = cfg["textY"] - ((len(rows) - 1) * line_h) / 2.0
             for idx, row_text in enumerate(rows):
                 y_pos = round(start_y + idx * line_h)
                 lines.append(
-                    f'  <text x="{cfg["textX"]}" y="{y_pos}" text-anchor="middle" font-size="10.5" '
+                    f'  <text x="{cfg["textX"]}" y="{y_pos}" text-anchor="middle" font-size="13" '
                     f'font-weight="700" fill="var(--text-main)" font-family="DejaVu Sans, Segoe UI, Arial, sans-serif">{esc(row_text)}</text>'
                 )
 
@@ -219,8 +220,8 @@ def render_ashtakavarga_heatmap(chart: dict) -> str:
         sym = row.get("symbol") or SIGN_SYMBOLS.get(row.get("sign_num"), "")
         house_lbl = f'<span class="av-house-muted">{esc(row.get("house"))} дом</span>' if row.get("house") else ""
         rows_html.append(
-            f'<tr><td><div class="av-sign-cell"><span>{esc(sym)} {esc(row.get("sign_ru"))}</span>{house_lbl}</div></td>'
-            f'<td><div class="av-heat-cell" style="background: rgba(224, 96, 86, {alpha:.2f});">{esc(b)}</div></td></tr>'
+            f'<tr><td><div class="av-sign-cell"><span><span class="av-sign-glyph">{esc(sym)}&#xFE0E;</span>{esc(row.get("sign_ru"))}</span>{house_lbl}</div></td>'
+            f'<td><div class="av-heat-cell" style="background: rgba(154, 114, 40, {alpha:.2f}); background: color-mix(in srgb, var(--accent) {round(alpha * 100)}%, transparent);">{esc(b)}</div></td></tr>'
         )
     total = av.get("total") or sum(int(r.get("bindus", 0)) for r in rows)
     return (
@@ -347,6 +348,124 @@ def render_elements_and_transits_widget(chart: dict) -> str:
     )
 
 
+TECH_NOTES_TITLE = "Технические примечания"
+MONTHS_RU = ["января", "февраля", "марта", "апреля", "мая", "июня", "июля", "августа", "сентября", "октября", "ноября", "декабря"]
+AYANAMSA_RU = {"Lahiri": "Лахири", "Raman": "Раман", "KP": "Кришнамурти (KP)", "Krishnamurti": "Кришнамурти (KP)"}
+HOUSES_RU = {"WholeSign": "целыми знаками (Whole Sign): знак и дом совпадают", "Placidus": "Плацидус", "Equal": "равнодомная"}
+NODES_RU = {"True": "истинные (True Node)", "Mean": "средние (Mean Node)"}
+SOURCES_RU = {"swisseph": "Swiss Ephemeris", "swiss ephemeris": "Swiss Ephemeris"}
+CONFIDENCE_NOTES_RU = {
+    "A": "категория A: время известно с точностью до минут, поэтому используются Лагна, Навамша (D9) и карта профессии (D10).",
+    "B": "категория B: время приблизительное, поэтому выводы по Лагне и дробным картам даны с оговорками.",
+    "C": "категория C: время неизвестно, поэтому разбор построен от Луны (Чандра-Лагна), а дома от Асцендента и D9 не используются.",
+}
+
+
+def format_date_ru(iso) -> str:
+    m = re.match(r"^(\d{4})-(\d{2})-(\d{2})", str(iso or ""))
+    return f"{int(m.group(3))} {MONTHS_RU[int(m.group(2)) - 1]} {m.group(1)}" if m else str(iso or "")
+
+
+def technical_notes(chart: dict, content: dict) -> dict:
+    """Same contract as technicalNotes() in render_report.mjs: explicit content.technical_notes or an automatic minimal block."""
+    raw = content.get("technical_notes")
+    if isinstance(raw, list) or (isinstance(raw, dict) and isinstance(raw.get("items"), list)):
+        src = raw if isinstance(raw, list) else raw["items"]
+        items = [{"heading": "", "text": it} if isinstance(it, str) else {"heading": it.get("heading") or "", "text": it.get("text") or ""} for it in src]
+        title = (raw.get("title") if isinstance(raw, dict) else None) or TECH_NOTES_TITLE
+        items = [it for it in items if it["text"]]
+        if items:  # an explicit but empty list falls back to the automatic block
+            return {"title": title, "items": items, "auto": False}
+
+    meta = chart.get("meta") or {}
+    subject = chart.get("subject") or {}
+    conf = subject.get("time_confidence") or "A"
+    if subject.get("birth_time"):
+        time_part = subject["birth_time"] + (f" (UTC{subject['utc_offset']})" if subject.get("utc_offset") else "")
+    else:
+        time_part = "время не указано"
+    when = ", ".join(x for x in [format_date_ru(subject.get("birth_date")), time_part, subject.get("birth_place")] if x)
+    items = [{"heading": "Время рождения", "text": f"{when}; {CONFIDENCE_NOTES_RU.get(conf, f'категория {conf}.')}"}]
+    params = []
+    if meta.get("ayanamsa"):
+        val = f" ({float(meta['ayanamsa_value_deg']):.4f}°)" if meta.get("ayanamsa_value_deg") else ""
+        params.append(f"аянамша {AYANAMSA_RU.get(meta['ayanamsa'], meta['ayanamsa'])}{val}")
+    if meta.get("house_system"):
+        params.append(f"дома {HOUSES_RU.get(meta['house_system'], meta['house_system'])}")
+    if meta.get("node_type"):
+        params.append(f"лунные узлы {NODES_RU.get(meta['node_type'], meta['node_type'])}")
+    if meta.get("source"):
+        params.append(f"эфемериды {SOURCES_RU.get(str(meta['source']).lower(), meta['source'])}")
+    items.append({
+        "heading": "Параметры расчёта",
+        "text": f"Сидерический зодиак; {'; '.join(params)}." if params else "Параметры расчёта не переданы вместе с картой.",
+    })
+    ref = meta.get("reference_date") or (chart.get("transits") or {}).get("reference_date")
+    if ref:
+        items.append({"heading": "Дата отсчёта", "text": f"Транзиты и текущие периоды даш рассчитаны на {format_date_ru(ref)}."})
+    missing = []
+    if not (isinstance(chart.get("shadbala"), list) and chart["shadbala"]):
+        missing.append("Шадбала (сила планет в рупах)")
+    if not chart.get("ashtakavarga"):
+        missing.append("Аштакаварга (баллы поддержки по знакам)")
+    if missing:
+        items.append({"heading": "Не рассчитано", "text": f"{'; '.join(missing)}: этих показателей нет в проверенном расчёте, и в отчёте они не приводятся."})
+    return {"title": TECH_NOTES_TITLE, "items": items, "auto": True}
+
+
+def render_tech_notes(chart: dict, content: dict) -> str:
+    tn = technical_notes(chart, content)
+    rows = "".join(
+        f'<div class="tech-note"><div class="tech-note-heading">{esc(it["heading"])}</div><p class="tech-note-text">{esc(it["text"])}</p></div>'
+        for it in tn["items"]
+    )
+    return (
+        f'<section class="chapter tech-notes"><div class="chapter-header"><div class="chapter-num">Приложение</div>'
+        f'<h2 class="chapter-title">{esc(tn["title"])}</h2></div><div class="tech-notes-list">{rows}</div></section>'
+    )
+
+
+def tier_range(tiers_path: Path, tier_id):
+    """Return (min, max) of target_pages for tier_id, or a Russian warning string."""
+    if not tier_id:
+        return "В content.json нет tier_id: число страниц не с чем сравнить."
+    tiers = json.loads(Path(tiers_path).read_text(encoding="utf-8")).get("tiers", [])
+    tier = next((t for t in tiers if t.get("id") == tier_id), None)
+    if not tier:
+        return f"Тариф «{tier_id}» не найден в {tiers_path}: число страниц не с чем сравнить."
+    m = re.match(r"^\s*(\d+)\s*[-–]\s*(\d+)\s*$", str(tier.get("target_pages", "")))
+    if not m:
+        return f"У тарифа «{tier_id}» нет понятного target_pages («{tier.get('target_pages')}»)."
+    return int(m.group(1)), int(m.group(2))
+
+
+def page_gate(pages, tiers_path: Path, tier_id, allow: bool) -> int:
+    """Print the page-count verdict; return the exit code (0 or 3)."""
+    rng = tier_range(tiers_path, tier_id)
+    if isinstance(rng, str):
+        print(f"Страниц: {pages}")
+        if allow:
+            print(f"ПРЕДУПРЕЖДЕНИЕ: {rng} Флаг --allow-page-count: сборка не остановлена.", file=sys.stderr)
+            return 0
+        print(f"ОШИБКА: {rng} Без нормы тарифа объём не проверен: укажите tier_id из config/product_tiers.json "
+              "или запустите с --allow-page-count.", file=sys.stderr)
+        return 3
+    lo, hi = rng
+    print(f"Страниц: {pages} (норма тарифа {lo}–{hi})")
+    if lo <= pages <= hi:
+        return 0
+    msg = f"{'меньше' if pages < lo else 'больше'} нормы тарифа «{tier_id}» ({lo}–{hi}): в PDF {pages} стр."
+    if allow:
+        print(f"ПРЕДУПРЕЖДЕНИЕ: страниц {msg} Флаг --allow-page-count: сборка не остановлена.", file=sys.stderr)
+        return 0
+    print(
+        f"ОШИБКА: страниц {msg} PDF записан, но отдавать его клиенту нельзя: доработайте объём текста "
+        "или запустите с --allow-page-count, если отклонение согласовано.",
+        file=sys.stderr,
+    )
+    return 3
+
+
 def render_html(chart: dict, content: dict, brand: dict, css_text: str) -> str:
     theme = brand.get("theme", "ivory_gold")
     subject = chart.get("subject", {})
@@ -415,10 +534,13 @@ def render_html(chart: dict, content: dict, brand: dict, css_text: str) -> str:
             f"<td>{esc(dig_ru)}</td><td>{d9_str}</td></tr>"
         )
 
+    subperiods = dashas.get("timeline_3_5_years", [])
+    # The calculator's default theme only repeats the row label; print the column only when a real theme is given.
+    show_theme = any(d.get("theme") and not re.match(r"^Период \S+ — подпериод \S+$", d["theme"]) for d in subperiods)
     dasha_rows = [
         f"<tr><td><strong>{esc(d.get('mahadasha'))} / {esc(d.get('antardasha'))}</strong></td>"
-        f"<td>{esc(d.get('start'))} — {esc(d.get('end'))}</td><td>{esc(d.get('theme'))}</td></tr>"
-        for d in dashas.get("timeline_3_5_years", [])
+        f"<td>{esc(d.get('start'))} — {esc(d.get('end'))}</td>" + (f"<td>{esc(d.get('theme'))}</td>" if show_theme else "") + "</tr>"
+        for d in subperiods
     ]
 
     yogas = chart.get("yogas") or []
@@ -466,7 +588,7 @@ def render_html(chart: dict, content: dict, brand: dict, css_text: str) -> str:
             f'<div class="glossary-item"><span class="glossary-term">{esc(g.get("term"))}:</span> {esc(g.get("meaning"))}</div>'
             for g in content["glossary"]
         )
-        glossary_html = f'<section class="chapter"><div class="chapter-header"><div class="chapter-num">Справочник</div><h2 class="chapter-title">Краткий глоссарий терминов</h2></div><div class="glossary-grid">{g_items}</div></section>'
+        glossary_html = f'<section class="chapter glossary-section"><div class="chapter-header"><div class="chapter-num">Справочник</div><h2 class="chapter-title">Краткий глоссарий терминов</h2></div><div class="glossary-grid">{g_items}</div></section>'
 
     upsell = brand.get("upsell_offer") or {}
     upsell_html = ""
@@ -486,7 +608,10 @@ def render_html(chart: dict, content: dict, brand: dict, css_text: str) -> str:
     banner = f'<div class="accuracy-banner">{esc(content["time_accuracy_banner"])}</div>' if content.get("time_accuracy_banner") else ""
     time_str = f", {subject['birth_time']}" if subject.get("birth_time") else " (время не указано)"
     dasha_table = (
-        f'<table class="data-table"><thead><tr><th>Период (Махадаша / Антардаша)</th><th>Даты</th><th>Ключевая тема периода</th></tr></thead><tbody>{"".join(dasha_rows)}</tbody></table>'
+        '<div class="subperiods"><div class="section-eyebrow">Подпериоды текущей Махадаши</div>'
+        '<table class="data-table"><thead><tr><th>Период (Махадаша / Антардаша)</th><th>Даты</th>'
+        + ("<th>Ключевая тема периода</th>" if show_theme else "")
+        + f'</tr></thead><tbody>{"".join(dasha_rows)}</tbody></table></div>'
         if dasha_rows else ""
     )
 
@@ -554,21 +679,21 @@ def render_html(chart: dict, content: dict, brand: dict, css_text: str) -> str:
         <thead><tr><th>Планета</th><th>Знак (D1)</th><th>Градус</th><th>Дом</th><th>Накшатра (Пада)</th><th>Состояние</th><th>Знак (D9)</th></tr></thead>
         <tbody>{''.join(planet_rows)}</tbody>
       </table>
-      {dasha_table}
-      {yogas_html}
     </section>
     <section class="infographic-page">
       <div class="section-eyebrow">Визуальная аналитика карты</div>
       <h2 style="font-size: 15pt; margin-bottom: 10px;">Сила планет, домов и ритмы времени</h2>
       {render_elements_and_transits_widget(chart)}
       {render_dasha_timeline(chart)}
+      {dasha_table}
+      {yogas_html}
       {f'<div class="infographic-duo" style="grid-template-columns: 0.85fr 1.15fr;">{render_ashtakavarga_heatmap(chart)}{render_shadbala_chart(chart)}</div>' if (chart.get("ashtakavarga") and chart.get("shadbala")) else (render_ashtakavarga_heatmap(chart) + render_shadbala_chart(chart))}
     </section>
     {''.join(chapters_html)}
     {plan_html}
+    {render_tech_notes(chart, content)}
     {glossary_html}
-    {upsell_html}
-    <div class="disclaimer-box"><strong>Важное примечание:</strong> {esc(brand.get('disclaimer_text', ''))}</div>
+    <div class="closing-block">{upsell_html}<div class="disclaimer-box"><strong>Важное примечание:</strong> {esc(brand.get('disclaimer_text', ''))}</div></div>
   </main>
 </body>
 </html>"""
@@ -641,6 +766,10 @@ def render_with_reportlab(chart: dict, content: dict, brand: dict, output_pdf: P
             for para in sec.get("paragraphs", []):
                 story.append(Paragraph(esc(para), body_style))
 
+    tn = technical_notes(chart, content)
+    story.append(Paragraph(esc(tn["title"]), h1_style))
+    for it in tn["items"]:
+        story.append(Paragraph((f"{esc(it['heading'])}. " if it["heading"] else "") + esc(it["text"]), body_style))
     story.append(Spacer(1, 10))
     story.append(Paragraph(esc(brand.get("disclaimer_text", "")), body_style))
     doc.build(story)
@@ -655,6 +784,8 @@ def main() -> None:
     parser.add_argument("third", help="Путь к brand_profile.json (или к output.pdf, если brand опущен)")
     parser.add_argument("fourth", nargs="?", help="Путь к итоговому PDF (при передаче brand_profile.json)")
     parser.add_argument("--html", help="Дополнительный путь для сохранения HTML")
+    parser.add_argument("--tiers", help="Путь к product_tiers.json (по умолчанию config/product_tiers.json)")
+    parser.add_argument("--allow-page-count", action="store_true", help="Число страниц вне нормы тарифа: предупреждение вместо ошибки (код 3)")
     args = parser.parse_args()
 
     if args.fourth is None:
@@ -692,23 +823,34 @@ def main() -> None:
     out_pdf.parent.mkdir(parents=True, exist_ok=True)
     out_html = Path(args.html).resolve() if args.html else out_pdf.with_suffix(".html")
     out_html.write_text(html_str, encoding="utf-8")
+    tiers_path = Path(args.tiers) if args.tiers else ROOT_DIR / "config" / "product_tiers.json"
+
+    try:
+        out_pdf.unlink(missing_ok=True)
+    except OSError as exc:
+        print(f"Не удалось удалить старый PDF {out_pdf} ({exc}). Скорее всего, он открыт в программе просмотра: закройте его и запустите сборку снова.", file=sys.stderr)
+        sys.exit(4)
 
     try:
         from weasyprint import HTML  # type: ignore
-        HTML(string=html_str, base_url=str(ROOT_DIR)).write_pdf(str(out_pdf))
+    except (ImportError, OSError) as exc:  # OSError: WeasyPrint installed without its GTK/Pango libraries
+        print(f"WeasyPrint недоступен ({type(exc).__name__}), пробую ReportLab.", file=sys.stderr)
+        HTML = None
+    if HTML is not None:
+        document = HTML(string=html_str, base_url=str(ROOT_DIR)).render()
+        document.write_pdf(str(out_pdf))
         print(f"PDF успешно создан через WeasyPrint: {out_pdf}")
-        return
-    except ImportError:
-        pass
+        sys.exit(page_gate(len(document.pages), tiers_path, content.get("tier_id"), args.allow_page_count))
 
     try:
         render_with_reportlab(chart, content, brand, out_pdf)
         print(f"PDF создан через ReportLab fallback: {out_pdf} (полный HTML с SVG-картами: {out_html})")
+        print("Число страниц не проверено: упрощённая вёрстка ReportLab не совпадает с итоговой. Соберите PDF из HTML и проверьте его scripts/check_report.py.")
         return
     except Exception as exc:
         print(
             f"Не удалось сгенерировать PDF напрямую ({exc}). Print-ready HTML сохранён: {out_html}. "
-            "Откройте HTML в браузере и выберите «Печать -> Сохранить как PDF».",
+            "Откройте HTML в браузере и выберите «Печать -> Сохранить как PDF». Число страниц не проверено.",
             file=sys.stderr,
         )
         sys.exit(0)

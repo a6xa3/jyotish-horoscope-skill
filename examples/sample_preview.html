@@ -67,7 +67,7 @@
 
 @page {
   size: A4;
-  margin: 18mm 16mm 18mm 16mm;
+  margin: 18mm 20mm 18mm 20mm;
   @bottom-left {
     content: attr(data-footer);
     font-family: "Segoe UI", "DejaVu Sans", Arial, sans-serif;
@@ -99,8 +99,8 @@ body {
   background: var(--bg-page);
   color: var(--text-main);
   font-family: "Segoe UI", "Inter", "DejaVu Sans", Arial, sans-serif;
-  font-size: 10pt;
-  line-height: 1.54;
+  font-size: 10.5pt;
+  line-height: 1.6;
   -webkit-print-color-adjust: exact;
   print-color-adjust: exact;
 }
@@ -109,6 +109,13 @@ h1, h2, h3, .serif {
   font-family: Georgia, "PT Serif", "DejaVu Serif", "Times New Roman", serif;
   color: var(--text-main);
   margin-top: 0;
+  text-wrap: balance;
+}
+
+/* Russian hyphenation where the engine has a dictionary; pretty wrapping avoids one-word last lines. */
+p, li, .tech-note-text, .glossary-item {
+  hyphens: auto;
+  text-wrap: pretty;
 }
 
 /* Cover Page */
@@ -234,9 +241,9 @@ h1, h2, h3, .serif {
 
 .accuracy-banner {
   background: var(--bg-tint);
-  border-left: 4px solid var(--accent);
+  border: 1px solid var(--border);
   padding: 10px 14px;
-  border-radius: 0 6px 6px 0;
+  border-radius: 6px;
   font-size: 9.2pt;
   margin-bottom: 16px;
 }
@@ -308,8 +315,6 @@ h1, h2, h3, .serif {
   /* The passport (heading, panchanga, D1/D9) fits one page; starting it fresh keeps the heading with the charts. */
   break-before: page;
   page-break-before: always;
-  page-break-after: always;
-  break-after: page;
 }
 
 .charts-grid {
@@ -343,13 +348,16 @@ h1, h2, h3, .serif {
 
 .chart-svg {
   width: 100%;
-  max-width: 265px;
+  max-width: 300px;
   height: auto;
   display: block;
   margin: 0 auto;
 }
 
+/* Section labels and the h2 of the passport / infographics travel with what follows them. */
+.section-eyebrow,
 .charts-section h2,
+.infographic-page h2,
 .panchanga-bar {
   break-after: avoid;
   page-break-after: avoid;
@@ -407,7 +415,7 @@ table.data-table td {
 }
 
 table.data-table tr:nth-child(even) td {
-  background: #fafafa;
+  background: var(--bg-card);
 }
 
 .tag {
@@ -422,7 +430,7 @@ table.data-table tr:nth-child(even) td {
 
 /* Chapters */
 .chapter {
-  margin-bottom: 20px;
+  margin-bottom: 26px;
 }
 
 .chapter-header {
@@ -502,16 +510,23 @@ table.data-table tr:nth-child(even) td {
 
 .callout {
   background: var(--bg-callout-advice);
-  border-left: 3.5px solid var(--border-callout-advice);
+  border: 1px solid var(--border);
   padding: 9px 12px;
-  border-radius: 0 6px 6px 0;
+  border-radius: 6px;
   margin: 8px 0 12px 0;
   break-inside: avoid;
 }
 
 .callout.warning {
   background: var(--bg-callout-warn);
-  border-left-color: var(--border-callout-warn);
+}
+
+.callout .callout-title {
+  color: var(--border-callout-advice);
+}
+
+.callout.warning .callout-title {
+  color: var(--border-callout-warn);
 }
 
 .callout-title {
@@ -559,6 +574,12 @@ table.data-table tr:nth-child(even) td {
 }
 
 /* Glossary, Upsell & Disclaimer */
+/* The reference part opens a page: a glossary heading with two terms at a page foot reads as an accident. */
+.glossary-section {
+  break-before: page;
+  page-break-before: always;
+}
+
 .glossary-grid {
   display: grid;
   grid-template-columns: repeat(2, 1fr);
@@ -576,6 +597,36 @@ table.data-table tr:nth-child(even) td {
 .glossary-term {
   font-weight: 700;
   color: var(--accent-strong);
+}
+
+/* Technical notes: a quiet reference table, label column + text, hairline rules like the glossary. */
+.tech-notes-list {
+  margin-bottom: 16px;
+}
+
+.tech-note {
+  display: grid;
+  grid-template-columns: 34mm 1fr;
+  gap: 0 6mm;
+  padding: 6px 0 7px 0;
+  border-bottom: 1px solid var(--border);
+  break-inside: avoid;
+  page-break-inside: avoid;
+}
+
+.tech-note-heading {
+  font-size: 8.8pt;
+  font-weight: 700;
+  color: var(--accent-strong);
+  line-height: 1.4;
+}
+
+.tech-note-text {
+  margin: 0;
+  font-size: 8.8pt;
+  line-height: 1.5;
+  color: var(--text-main);
+  font-variant-numeric: tabular-nums;
 }
 
 .upsell-box {
@@ -608,6 +659,12 @@ table.data-table tr:nth-child(even) td {
   margin-bottom: 3px;
 }
 
+/* Upsell and disclaimer travel together, so the disclaimer never opens a page on its own. */
+.closing-block {
+  break-inside: avoid;
+  page-break-inside: avoid;
+}
+
 .disclaimer-box {
   border-top: 1px solid var(--border);
   padding-top: 10px;
@@ -620,10 +677,19 @@ table.data-table tr:nth-child(even) td {
    Infographic Dashboard Widgets (Ashtakavarga, Shadbala, Dasha, Elements)
    ========================================================================== */
 
+/* The analytics block flows into the chapters: a forced break after it left half-empty pages. Only each card stays whole. */
 .infographic-page {
   margin-bottom: 18px;
-  page-break-after: always;
-  break-after: page;
+}
+
+.subperiods {
+  margin-bottom: 12px;
+  break-inside: avoid;
+  page-break-inside: avoid;
+}
+
+.subperiods .data-table {
+  margin-bottom: 0;
 }
 
 .infographic-card {
@@ -687,13 +753,19 @@ table.data-table tr:nth-child(even) td {
 
 .av-table td {
   padding: 2.5px 6px;
-  border-bottom: 1px solid #f0ece5;
+  border-bottom: 1px solid var(--bg-tint);
 }
 
 .av-sign-cell {
   display: flex;
   align-items: center;
   justify-content: space-between;
+}
+
+.av-sign-glyph {
+  font-family: "Segoe UI Symbol", "DejaVu Sans", sans-serif;
+  color: var(--accent-strong);
+  margin-right: 3px;
 }
 
 .av-house-muted {
@@ -745,7 +817,7 @@ table.data-table tr:nth-child(even) td {
 }
 
 .sb-track {
-  background: #f1f3f5;
+  background: var(--bg-tint);
   border-radius: 999px;
   height: 9px;
   overflow: hidden;
@@ -821,8 +893,6 @@ table.data-table tr:nth-child(even) td {
 .dasha-balance-note {
   font-size: 8.4pt;
   color: var(--text-muted);
-  border-left: 2.5px solid var(--border);
-  padding-left: 8px;
   margin-bottom: 8px;
 }
 
@@ -851,7 +921,7 @@ table.data-table tr:nth-child(even) td {
 }
 
 .dt-track {
-  background: #ededed;
+  background: var(--bg-tint);
   border-radius: 999px;
   height: 9px;
   overflow: hidden;
@@ -862,13 +932,15 @@ table.data-table tr:nth-child(even) td {
 .dt-fill {
   height: 100%;
   border-radius: 999px;
-  background: #8a8f98;
+  background: var(--text-muted);
+  opacity: 0.55;
   -webkit-print-color-adjust: exact;
   print-color-adjust: exact;
 }
 
 .dt-row.active .dt-fill {
   background: var(--accent);
+  opacity: 1;
 }
 
 .dt-dates {
@@ -904,7 +976,7 @@ table.data-table tr:nth-child(even) td {
 
 .el-track {
   height: 6px;
-  background: #eceae4;
+  background: var(--bg-tint);
   border-radius: 999px;
   overflow: hidden;
   -webkit-print-color-adjust: exact;
@@ -938,7 +1010,7 @@ table.data-table tr:nth-child(even) td {
 
 .planet-pill {
   display: inline-block;
-  background: #18181b;
+  background: var(--accent-strong);
   color: #ffffff;
   font-size: 7.4pt;
   font-weight: 700;
@@ -978,7 +1050,7 @@ table.data-table tr:nth-child(even) td {
       <div class="cover-kicker">Персональный астрологический разбор</div>
       <h1 class="cover-title">Персональный гороскоп Джйотиш</h1>
       <div class="cover-client-name">Елена Смирнова</div>
-      <p class="cover-subtitle">Глубокий натальный разбор личности, карьеры, отношений и ключевых периодов жизни</p>
+      <p class="cover-subtitle">Натальный разбор личности, карьеры, отношений и главных периодов жизни</p>
     </div>
 
     <div>
@@ -1010,7 +1082,7 @@ table.data-table tr:nth-child(even) td {
   </section>
 
   <main class="content-wrap">
-    <div class="accuracy-banner">Время рождения 14:25 указано с высокой точностью (уровень A): в разборе использованы карта рождения D1, карта зрелости D9 (Навамша) и карта карьеры D10. Восходящий знак стоит на 22°55&#39; Девы, далеко от границы знаков.</div>
+    <div class="accuracy-banner">Время рождения 14:25 указано с высокой точностью (уровень A): в разборе использованы карта рождения D1, карта зрелости D9 (Навамша) и карта карьеры D10. Восходящий знак стоит на 22°55&#39; Девы, далеко от границы знаков. Лагна Навамши и Солнце в D10 зависят от минут, пределы указаны в технических примечаниях.</div>
 
     <section class="summary-box">
       <div class="section-eyebrow">Ваша карта за 2 минуты</div>
@@ -1018,18 +1090,18 @@ table.data-table tr:nth-child(even) td {
       <div class="summary-cards">
         <div class="mini-card">
           <div class="mini-card-title">Главная опора</div>
-          <p>Управитель карты Меркурий стоит в собственном знаке Близнецов в 10-м доме карьеры и образует Бхадра-йогу: ясная речь, аналитика и умение выстраивать процессы — ваш главный профессиональный капитал. Его дополняет союз экзальтированного Юпитера и Венеры в Раке в 11-м доме (Раджа-йога): результаты приходят через людей, сообщества и долгие связи.</p>
+          <p>Управитель карты Меркурий стоит в собственном знаке Близнецов в 10-м доме карьеры и образует Бхадра-йогу. Ваш главный профессиональный капитал составляют ясная речь, аналитика и умение выстраивать процессы. Вторую опору даёт союз экзальтированного Юпитера и Венеры в Раке в 11-м доме (Раджа-йога): результаты приходят через людей, сообщества и долгие связи.</p>
         </div>
         <div class="mini-card">
           <div class="mini-card-title">Зона роста</div>
-          <p>Меркурий стоит всего в 1,6° от Солнца (сожжение): мысль и слово легко перегреваются требовательностью к себе и чужими ожиданиями. Рядом с Юпитером в Раке стоит Марс в падении — инициатива включается через заботу и вовлечённость, а не через прямой напор. Задача роста — слышать собственный голос внутри профессиональной роли и беречь ресурс.</p>
+          <p>Меркурий стоит всего в 1,6° от Солнца (сожжение), поэтому мысль и слово легко перегреваются от требовательности к себе и чужих ожиданий. Рядом с Юпитером в Раке стоит Марс в падении: инициатива у вас включается через заботу о деле и людях, прямой напор даётся хуже. Вы растёте там, где слышите собственный голос внутри профессиональной роли и бережёте ресурс.</p>
         </div>
         <div class="mini-card">
           <div class="mini-card-title">Вектор периода</div>
-          <p>С января 2026 по июль 2028 идёт подпериод Меркурия в большом периоде Раху (2018–2036): на первый план выходят карьера, обучение, договоры и личный профессиональный голос. Транзитный Сатурн в Рыбах проходит 8-й знак от Луны — это не Саде-Сати, а более короткая «дхайя»: время навести порядок в обязательствах и режиме восстановления, не форсируя перемены.</p>
+          <p>С января 2026 по июль 2028 идёт подпериод Меркурия в большом периоде Раху (2018–2036): на первый план выходят карьера, обучение, договоры и личный профессиональный голос. Транзитный Сатурн в Рыбах проходит 8-й знак от Луны. Это не Саде-Сати, а более короткая дхайя: время навести порядок в обязательствах и режиме восстановления, не форсируя перемены.</p>
         </div>
       </div>
-      <ul class="bullet-list"><li>Восходящий знак (Лагна) Дева в лунном созвездии (Накшатре) Хаста: собранность, внимание к деталям и мастерство, которое видно в результатах.</li><li>Луна во Льве в 12-м доме (Пурва Пхалгуни) — она же главная планета души (Атмакарака): тёплое, творческое сердце, которому нужны тишина и уединение для восстановления.</li><li>Три планеты в Раке в 11-м доме — экзальтированный Юпитер, Венера и Марс в падении: сила карты в окружении, коллегах, друзьях и долгосрочных целях.</li><li>Ретроградный Сатурн в собственном знаке Козерога в 5-м доме: таланты и проекты зреют медленно, но надёжно; взаимный аспект с Юпитером и Венерой даёт Раджа-йогу и Дхана-йогу.</li><li>Ось Раху (4-й дом, Стрелец) — Кету (10-й дом, Близнецы): рост идёт через внутреннюю опору, дом и мировоззрение, а не только через внешнюю карьеру.</li></ul>
+      <ul class="bullet-list"><li>Восходящий знак (Лагна) Дева в лунном созвездии (Накшатре) Хаста: собранность, внимание к деталям и мастерство, которое видно в результатах.</li><li>Луна во Льве в 12-м доме (Пурва Пхалгуни) служит и главной планетой души (Атмакаракой): тёплое, творческое сердце, которому для восстановления нужны тишина и уединение.</li><li>Три планеты в Раке в 11-м доме: экзальтированный Юпитер, Венера и Марс в падении. Сила карты в окружении, коллегах, друзьях и долгосрочных целях.</li><li>Ретроградный Сатурн в собственном знаке Козерога в 5-м доме: таланты и проекты зреют медленно, но надёжно; взаимный аспект с Юпитером и Венерой даёт Раджа-йогу и Дхана-йогу.</li><li>Ось Раху и Кету проходит через 4-й дом (Раху в Стрельце) и 10-й дом (Кету в Близнецах): рост идёт через внутреннюю опору, дом и мировоззрение, а карьерные навыки у вас уже наработаны.</li></ul>
     </section>
 
     <section class="charts-section">
@@ -1054,26 +1126,26 @@ table.data-table tr:nth-child(even) td {
   <line x1="390" y1="10" x2="10" y2="390" stroke="var(--chart-stroke)" stroke-width="1.1"/>
   <polygon points="200,10 10,200 200,390 390,200" fill="none" stroke="var(--chart-stroke)" stroke-width="1.2"/>
   <text x="200" y="57" text-anchor="middle" font-size="8.5" font-weight="700" letter-spacing="0.8" fill="var(--accent)" font-family="Segoe UI, Arial, sans-serif">ЛАГНА</text>
-  <text x="200" y="74" text-anchor="middle" font-size="10.5" font-weight="700" fill="var(--text-muted)" font-family="Segoe UI, Arial, sans-serif">6 · Дев</text>
-  <text x="105" y="84" text-anchor="middle" font-size="10" font-weight="600" fill="var(--text-muted)" font-family="Segoe UI, Arial, sans-serif">7</text>
-  <text x="84" y="106" text-anchor="middle" font-size="10" font-weight="600" fill="var(--text-muted)" font-family="Segoe UI, Arial, sans-serif">8</text>
-  <text x="152" y="204" text-anchor="middle" font-size="10" font-weight="600" fill="var(--text-muted)" font-family="Segoe UI, Arial, sans-serif">9</text>
-  <text x="86" y="196" text-anchor="middle" font-size="10.5" font-weight="700" fill="var(--text-main)" font-family="Segoe UI, Arial, sans-serif">Ра 25°</text>
-  <text x="84" y="296" text-anchor="middle" font-size="10" font-weight="600" fill="var(--text-muted)" font-family="Segoe UI, Arial, sans-serif">10</text>
-  <text x="44" y="292" text-anchor="middle" font-size="10.5" font-weight="700" fill="var(--text-main)" font-family="Segoe UI, Arial, sans-serif">Ст 12°ʳ</text>
-  <text x="105" y="318" text-anchor="middle" font-size="10" font-weight="600" fill="var(--text-muted)" font-family="Segoe UI, Arial, sans-serif">11</text>
-  <text x="200" y="230" text-anchor="middle" font-size="10" font-weight="600" fill="var(--text-muted)" font-family="Segoe UI, Arial, sans-serif">12</text>
-  <text x="295" y="318" text-anchor="middle" font-size="10" font-weight="600" fill="var(--text-muted)" font-family="Segoe UI, Arial, sans-serif">1</text>
-  <text x="316" y="296" text-anchor="middle" font-size="10" font-weight="600" fill="var(--text-muted)" font-family="Segoe UI, Arial, sans-serif">2</text>
-  <text x="248" y="204" text-anchor="middle" font-size="10" font-weight="600" fill="var(--text-muted)" font-family="Segoe UI, Arial, sans-serif">3</text>
-  <text x="314" y="190" text-anchor="middle" font-size="10.5" font-weight="700" fill="var(--text-main)" font-family="Segoe UI, Arial, sans-serif">Сл 3°  Мк 5°*</text>
-  <text x="314" y="203" text-anchor="middle" font-size="10.5" font-weight="700" fill="var(--text-main)" font-family="Segoe UI, Arial, sans-serif">Ке 25°</text>
-  <text x="316" y="106" text-anchor="middle" font-size="10" font-weight="600" fill="var(--text-muted)" font-family="Segoe UI, Arial, sans-serif">4</text>
-  <text x="356" y="87" text-anchor="middle" font-size="10.5" font-weight="700" fill="var(--text-main)" font-family="Segoe UI, Arial, sans-serif">Мр 20°↓</text>
-  <text x="356" y="100" text-anchor="middle" font-size="10.5" font-weight="700" fill="var(--text-main)" font-family="Segoe UI, Arial, sans-serif">Юп 18°↑</text>
-  <text x="356" y="113" text-anchor="middle" font-size="10.5" font-weight="700" fill="var(--text-main)" font-family="Segoe UI, Arial, sans-serif">Вн 18°</text>
-  <text x="295" y="84" text-anchor="middle" font-size="10" font-weight="600" fill="var(--text-muted)" font-family="Segoe UI, Arial, sans-serif">5</text>
-  <text x="295" y="42" text-anchor="middle" font-size="10.5" font-weight="700" fill="var(--text-main)" font-family="Segoe UI, Arial, sans-serif">Лн 24°</text>
+  <text x="200" y="74" text-anchor="middle" font-size="12" font-weight="700" fill="var(--text-muted)" font-family="Segoe UI, Arial, sans-serif">6 · Дев</text>
+  <text x="105" y="84" text-anchor="middle" font-size="12" font-weight="700" fill="var(--text-muted)" font-family="Segoe UI, Arial, sans-serif">7</text>
+  <text x="84" y="106" text-anchor="middle" font-size="12" font-weight="700" fill="var(--text-muted)" font-family="Segoe UI, Arial, sans-serif">8</text>
+  <text x="152" y="204" text-anchor="middle" font-size="12" font-weight="700" fill="var(--text-muted)" font-family="Segoe UI, Arial, sans-serif">9</text>
+  <text x="86" y="196" text-anchor="middle" font-size="13" font-weight="700" fill="var(--text-main)" font-family="Segoe UI, Arial, sans-serif">Ра 25°</text>
+  <text x="84" y="296" text-anchor="middle" font-size="12" font-weight="700" fill="var(--text-muted)" font-family="Segoe UI, Arial, sans-serif">10</text>
+  <text x="44" y="292" text-anchor="middle" font-size="13" font-weight="700" fill="var(--text-main)" font-family="Segoe UI, Arial, sans-serif">Ст 12°ʳ</text>
+  <text x="105" y="318" text-anchor="middle" font-size="12" font-weight="700" fill="var(--text-muted)" font-family="Segoe UI, Arial, sans-serif">11</text>
+  <text x="200" y="230" text-anchor="middle" font-size="12" font-weight="700" fill="var(--text-muted)" font-family="Segoe UI, Arial, sans-serif">12</text>
+  <text x="295" y="318" text-anchor="middle" font-size="12" font-weight="700" fill="var(--text-muted)" font-family="Segoe UI, Arial, sans-serif">1</text>
+  <text x="316" y="296" text-anchor="middle" font-size="12" font-weight="700" fill="var(--text-muted)" font-family="Segoe UI, Arial, sans-serif">2</text>
+  <text x="248" y="204" text-anchor="middle" font-size="12" font-weight="700" fill="var(--text-muted)" font-family="Segoe UI, Arial, sans-serif">3</text>
+  <text x="314" y="188" text-anchor="middle" font-size="13" font-weight="700" fill="var(--text-main)" font-family="Segoe UI, Arial, sans-serif">Сл 3°  Мк 5°*</text>
+  <text x="314" y="204" text-anchor="middle" font-size="13" font-weight="700" fill="var(--text-main)" font-family="Segoe UI, Arial, sans-serif">Ке 25°</text>
+  <text x="316" y="106" text-anchor="middle" font-size="12" font-weight="700" fill="var(--text-muted)" font-family="Segoe UI, Arial, sans-serif">4</text>
+  <text x="356" y="85" text-anchor="middle" font-size="13" font-weight="700" fill="var(--text-main)" font-family="Segoe UI, Arial, sans-serif">Мр 20°↓</text>
+  <text x="356" y="100" text-anchor="middle" font-size="13" font-weight="700" fill="var(--text-main)" font-family="Segoe UI, Arial, sans-serif">Юп 18°↑</text>
+  <text x="356" y="116" text-anchor="middle" font-size="13" font-weight="700" fill="var(--text-main)" font-family="Segoe UI, Arial, sans-serif">Вн 18°</text>
+  <text x="295" y="84" text-anchor="middle" font-size="12" font-weight="700" fill="var(--text-muted)" font-family="Segoe UI, Arial, sans-serif">5</text>
+  <text x="295" y="42" text-anchor="middle" font-size="13" font-weight="700" fill="var(--text-main)" font-family="Segoe UI, Arial, sans-serif">Лн 24°</text>
   <rect x="164" y="191" width="72" height="18" rx="4" fill="var(--chart-fill)" stroke="var(--border)" stroke-width="0.8"/>
   <text x="200" y="203.5" text-anchor="middle" font-size="9.5" font-weight="700" fill="var(--text-muted)" font-family="Segoe UI, Arial, sans-serif">D1 Раши</text>
 </svg>
@@ -1088,26 +1160,26 @@ table.data-table tr:nth-child(even) td {
   <line x1="390" y1="10" x2="10" y2="390" stroke="var(--chart-stroke)" stroke-width="1.1"/>
   <polygon points="200,10 10,200 200,390 390,200" fill="none" stroke="var(--chart-stroke)" stroke-width="1.2"/>
   <text x="200" y="57" text-anchor="middle" font-size="8.5" font-weight="700" letter-spacing="0.8" fill="var(--accent)" font-family="Segoe UI, Arial, sans-serif">ЛАГНА</text>
-  <text x="200" y="74" text-anchor="middle" font-size="10.5" font-weight="700" fill="var(--text-muted)" font-family="Segoe UI, Arial, sans-serif">4 · Рак</text>
-  <text x="105" y="84" text-anchor="middle" font-size="10" font-weight="600" fill="var(--text-muted)" font-family="Segoe UI, Arial, sans-serif">5</text>
-  <text x="84" y="106" text-anchor="middle" font-size="10" font-weight="600" fill="var(--text-muted)" font-family="Segoe UI, Arial, sans-serif">6</text>
-  <text x="152" y="204" text-anchor="middle" font-size="10" font-weight="600" fill="var(--text-muted)" font-family="Segoe UI, Arial, sans-serif">7</text>
-  <text x="86" y="196" text-anchor="middle" font-size="10.5" font-weight="700" fill="var(--text-main)" font-family="Segoe UI, Arial, sans-serif">Сл</text>
-  <text x="84" y="296" text-anchor="middle" font-size="10" font-weight="600" fill="var(--text-muted)" font-family="Segoe UI, Arial, sans-serif">8</text>
-  <text x="44" y="279" text-anchor="middle" font-size="10.5" font-weight="700" fill="var(--text-main)" font-family="Segoe UI, Arial, sans-serif">Лн</text>
-  <text x="44" y="292" text-anchor="middle" font-size="10.5" font-weight="700" fill="var(--text-main)" font-family="Segoe UI, Arial, sans-serif">Мк</text>
-  <text x="44" y="305" text-anchor="middle" font-size="10.5" font-weight="700" fill="var(--text-main)" font-family="Segoe UI, Arial, sans-serif">Ра</text>
-  <text x="105" y="318" text-anchor="middle" font-size="10" font-weight="600" fill="var(--text-muted)" font-family="Segoe UI, Arial, sans-serif">9</text>
-  <text x="105" y="350" text-anchor="middle" font-size="10.5" font-weight="700" fill="var(--text-main)" font-family="Segoe UI, Arial, sans-serif">Мр  Юп</text>
-  <text x="105" y="363" text-anchor="middle" font-size="10.5" font-weight="700" fill="var(--text-main)" font-family="Segoe UI, Arial, sans-serif">Вн</text>
-  <text x="200" y="230" text-anchor="middle" font-size="10" font-weight="600" fill="var(--text-muted)" font-family="Segoe UI, Arial, sans-serif">10</text>
-  <text x="295" y="318" text-anchor="middle" font-size="10" font-weight="600" fill="var(--text-muted)" font-family="Segoe UI, Arial, sans-serif">11</text>
-  <text x="316" y="296" text-anchor="middle" font-size="10" font-weight="600" fill="var(--text-muted)" font-family="Segoe UI, Arial, sans-serif">12</text>
-  <text x="248" y="204" text-anchor="middle" font-size="10" font-weight="600" fill="var(--text-muted)" font-family="Segoe UI, Arial, sans-serif">1</text>
-  <text x="314" y="196" text-anchor="middle" font-size="10.5" font-weight="700" fill="var(--text-main)" font-family="Segoe UI, Arial, sans-serif">Стʳ</text>
-  <text x="316" y="106" text-anchor="middle" font-size="10" font-weight="600" fill="var(--text-muted)" font-family="Segoe UI, Arial, sans-serif">2</text>
-  <text x="356" y="100" text-anchor="middle" font-size="10.5" font-weight="700" fill="var(--text-main)" font-family="Segoe UI, Arial, sans-serif">Ке</text>
-  <text x="295" y="84" text-anchor="middle" font-size="10" font-weight="600" fill="var(--text-muted)" font-family="Segoe UI, Arial, sans-serif">3</text>
+  <text x="200" y="74" text-anchor="middle" font-size="12" font-weight="700" fill="var(--text-muted)" font-family="Segoe UI, Arial, sans-serif">4 · Рак</text>
+  <text x="105" y="84" text-anchor="middle" font-size="12" font-weight="700" fill="var(--text-muted)" font-family="Segoe UI, Arial, sans-serif">5</text>
+  <text x="84" y="106" text-anchor="middle" font-size="12" font-weight="700" fill="var(--text-muted)" font-family="Segoe UI, Arial, sans-serif">6</text>
+  <text x="152" y="204" text-anchor="middle" font-size="12" font-weight="700" fill="var(--text-muted)" font-family="Segoe UI, Arial, sans-serif">7</text>
+  <text x="86" y="196" text-anchor="middle" font-size="13" font-weight="700" fill="var(--text-main)" font-family="Segoe UI, Arial, sans-serif">Сл</text>
+  <text x="84" y="296" text-anchor="middle" font-size="12" font-weight="700" fill="var(--text-muted)" font-family="Segoe UI, Arial, sans-serif">8</text>
+  <text x="44" y="277" text-anchor="middle" font-size="13" font-weight="700" fill="var(--text-main)" font-family="Segoe UI, Arial, sans-serif">Лн</text>
+  <text x="44" y="292" text-anchor="middle" font-size="13" font-weight="700" fill="var(--text-main)" font-family="Segoe UI, Arial, sans-serif">Мк</text>
+  <text x="44" y="308" text-anchor="middle" font-size="13" font-weight="700" fill="var(--text-main)" font-family="Segoe UI, Arial, sans-serif">Ра</text>
+  <text x="105" y="318" text-anchor="middle" font-size="12" font-weight="700" fill="var(--text-muted)" font-family="Segoe UI, Arial, sans-serif">9</text>
+  <text x="105" y="348" text-anchor="middle" font-size="13" font-weight="700" fill="var(--text-main)" font-family="Segoe UI, Arial, sans-serif">Мр  Юп</text>
+  <text x="105" y="364" text-anchor="middle" font-size="13" font-weight="700" fill="var(--text-main)" font-family="Segoe UI, Arial, sans-serif">Вн</text>
+  <text x="200" y="230" text-anchor="middle" font-size="12" font-weight="700" fill="var(--text-muted)" font-family="Segoe UI, Arial, sans-serif">10</text>
+  <text x="295" y="318" text-anchor="middle" font-size="12" font-weight="700" fill="var(--text-muted)" font-family="Segoe UI, Arial, sans-serif">11</text>
+  <text x="316" y="296" text-anchor="middle" font-size="12" font-weight="700" fill="var(--text-muted)" font-family="Segoe UI, Arial, sans-serif">12</text>
+  <text x="248" y="204" text-anchor="middle" font-size="12" font-weight="700" fill="var(--text-muted)" font-family="Segoe UI, Arial, sans-serif">1</text>
+  <text x="314" y="196" text-anchor="middle" font-size="13" font-weight="700" fill="var(--text-main)" font-family="Segoe UI, Arial, sans-serif">Стʳ</text>
+  <text x="316" y="106" text-anchor="middle" font-size="12" font-weight="700" fill="var(--text-muted)" font-family="Segoe UI, Arial, sans-serif">2</text>
+  <text x="356" y="100" text-anchor="middle" font-size="13" font-weight="700" fill="var(--text-main)" font-family="Segoe UI, Arial, sans-serif">Ке</text>
+  <text x="295" y="84" text-anchor="middle" font-size="12" font-weight="700" fill="var(--text-muted)" font-family="Segoe UI, Arial, sans-serif">3</text>
   <rect x="164" y="191" width="72" height="18" rx="4" fill="var(--chart-fill)" stroke="var(--border)" stroke-width="0.8"/>
   <text x="200" y="203.5" text-anchor="middle" font-size="9.5" font-weight="700" fill="var(--text-muted)" font-family="Segoe UI, Arial, sans-serif">D9 Навамша</text>
 </svg>
@@ -1214,39 +1286,6 @@ table.data-table tr:nth-child(even) td {
       </tr></tbody>
       </table>
 
-      
-        <table class="data-table">
-          <thead>
-            <tr>
-              <th>Период (Махадаша / Антардаша)</th>
-              <th>Даты</th>
-              <th>Ключевая тема периода</th>
-            </tr>
-          </thead>
-          <tbody>
-    <tr>
-      <td><strong>Раху / Меркурий</strong></td>
-      <td>2026-01-11 — 2028-07-30</td>
-      <td>Период Раху — подпериод Меркурия</td>
-    </tr>
-    <tr>
-      <td><strong>Раху / Кету</strong></td>
-      <td>2028-07-30 — 2029-08-18</td>
-      <td>Период Раху — подпериод Кету</td>
-    </tr>
-    <tr>
-      <td><strong>Раху / Венера</strong></td>
-      <td>2029-08-18 — 2032-08-17</td>
-      <td>Период Раху — подпериод Венеры</td>
-    </tr></tbody>
-        </table>
-
-      <div class="summary-box" style="margin-top: 12px;">
-         <div class="section-eyebrow">Ключевые комбинации (Йоги карты)</div>
-         <ul class="bullet-list">
-           <li><strong>Бхадра-йога</strong> (Меркурий): Меркурий в своём знаке (Близнецы) в 10-м доме от Лагны (кендра); планета сожжена Солнцем, сила йоги снижена</li><li><strong>Будха-Адитья-йога</strong> (Солнце + Меркурий): Солнце и Меркурий в Близнецах, расхождение 1.6° (меньше 5°: Меркурий глубоко сожжён)</li><li><strong>Гуру-Мангала-йога</strong> (Марс + Юпитер): Марс и Юпитер в соединении в Раке; одна из планет в падении, сила снижена</li><li><strong>Анапха-йога</strong> (Марс + Юпитер + Венера + Луна): В 12-м от Луны: Марс, Юпитер, Венера</li><li><strong>Веси-йога</strong> (Марс + Юпитер + Венера + Солнце): Во 2-м от Солнца: Марс, Юпитер, Венера</li><li><strong>Раджа-йога</strong> (Юпитер + Сатурн): Юпитер (управитель 4, 7) и Сатурн (управитель 5): Юпитер (Рак) и Сатурн (Козерог) во взаимном аспекте</li><li><strong>Раджа-йога</strong> (Юпитер + Венера): Юпитер (управитель 4, 7) и Венера (управитель 9): Юпитер и Венера в соединении в Раке</li><li><strong>Дхана-йога</strong> (Венера + Сатурн): Венера (управитель 2, 9) и Сатурн (управитель 5): Венера (Рак) и Сатурн (Козерог) во взаимном аспекте</li><li><strong>Нича-бханга Раджа-йога</strong> (Марс + Луна): Марс в падении в Раке; диспозитор Луна в кендре от Луны — условие вырожденное: это сама Луна, от себя она всегда в 1-м доме</li>
-         </ul>
-       </div>
     </section>
 
     <section class="infographic-page">
@@ -1354,6 +1393,37 @@ table.data-table tr:nth-child(even) td {
         </div></div>
     </div>
       
+        <div class="subperiods">
+          <div class="section-eyebrow">Подпериоды текущей Махадаши</div>
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>Период (Махадаша / Антардаша)</th>
+                <th>Даты</th>
+              </tr>
+            </thead>
+            <tbody>
+    <tr>
+      <td><strong>Раху / Меркурий</strong></td>
+      <td>2026-01-11 — 2028-07-30</td>
+    </tr>
+    <tr>
+      <td><strong>Раху / Кету</strong></td>
+      <td>2028-07-30 — 2029-08-18</td>
+    </tr>
+    <tr>
+      <td><strong>Раху / Венера</strong></td>
+      <td>2029-08-18 — 2032-08-17</td>
+    </tr></tbody>
+          </table>
+        </div>
+      <div class="summary-box" style="margin-top: 12px;">
+         <div class="section-eyebrow">Ключевые комбинации (Йоги карты)</div>
+         <ul class="bullet-list">
+           <li><strong>Бхадра-йога</strong> (Меркурий): Меркурий в своём знаке (Близнецы) в 10-м доме от Лагны (кендра); планета сожжена Солнцем, сила йоги снижена</li><li><strong>Будха-Адитья-йога</strong> (Солнце + Меркурий): Солнце и Меркурий в Близнецах, расхождение 1.6° (меньше 5°: Меркурий глубоко сожжён)</li><li><strong>Гуру-Мангала-йога</strong> (Марс + Юпитер): Марс и Юпитер в соединении в Раке; одна из планет в падении, сила снижена</li><li><strong>Анапха-йога</strong> (Марс + Юпитер + Венера + Луна): В 12-м от Луны: Марс, Юпитер, Венера</li><li><strong>Веси-йога</strong> (Марс + Юпитер + Венера + Солнце): Во 2-м от Солнца: Марс, Юпитер, Венера</li><li><strong>Раджа-йога</strong> (Юпитер + Сатурн): Юпитер (управитель 4, 7) и Сатурн (управитель 5): Юпитер (Рак) и Сатурн (Козерог) во взаимном аспекте</li><li><strong>Раджа-йога</strong> (Юпитер + Венера): Юпитер (управитель 4, 7) и Венера (управитель 9): Юпитер и Венера в соединении в Раке</li><li><strong>Дхана-йога</strong> (Венера + Сатурн): Венера (управитель 2, 9) и Сатурн (управитель 5): Венера (Рак) и Сатурн (Козерог) во взаимном аспекте</li><li><strong>Нича-бханга Раджа-йога</strong> (Марс + Луна): Марс в падении в Раке; диспозитор Луна в кендре от Луны — условие вырожденное: это сама Луна, от себя она всегда в 1-м доме</li>
+         </ul>
+       </div>
+      
     <div class="infographic-card">
       <div class="infographic-card-head">
         <h3 class="infographic-card-title">Сарваштакаварга</h3>
@@ -1364,52 +1434,52 @@ table.data-table tr:nth-child(even) td {
         <tbody>
           
       <tr>
-        <td><div class="av-sign-cell"><span>♈ Овен</span><span class="av-house-muted">8 дом</span></div></td>
-        <td><div class="av-heat-cell" style="background: rgba(224, 96, 86, 0.66);">35</div></td>
+        <td><div class="av-sign-cell"><span><span class="av-sign-glyph">♈&#xFE0E;</span>Овен</span><span class="av-house-muted">8 дом</span></div></td>
+        <td><div class="av-heat-cell" style="background: rgba(154, 114, 40, 0.66); background: color-mix(in srgb, var(--accent) 66%, transparent);">35</div></td>
       </tr>
       <tr>
-        <td><div class="av-sign-cell"><span>♉ Телец</span><span class="av-house-muted">9 дом</span></div></td>
-        <td><div class="av-heat-cell" style="background: rgba(224, 96, 86, 0.66);">34</div></td>
+        <td><div class="av-sign-cell"><span><span class="av-sign-glyph">♉&#xFE0E;</span>Телец</span><span class="av-house-muted">9 дом</span></div></td>
+        <td><div class="av-heat-cell" style="background: rgba(154, 114, 40, 0.66); background: color-mix(in srgb, var(--accent) 66%, transparent);">34</div></td>
       </tr>
       <tr>
-        <td><div class="av-sign-cell"><span>♊ Близнецы</span><span class="av-house-muted">10 дом</span></div></td>
-        <td><div class="av-heat-cell" style="background: rgba(224, 96, 86, 0.58);">31</div></td>
+        <td><div class="av-sign-cell"><span><span class="av-sign-glyph">♊&#xFE0E;</span>Близнецы</span><span class="av-house-muted">10 дом</span></div></td>
+        <td><div class="av-heat-cell" style="background: rgba(154, 114, 40, 0.58); background: color-mix(in srgb, var(--accent) 58%, transparent);">31</div></td>
       </tr>
       <tr>
-        <td><div class="av-sign-cell"><span>♋ Рак</span><span class="av-house-muted">11 дом</span></div></td>
-        <td><div class="av-heat-cell" style="background: rgba(224, 96, 86, 0.25);">23</div></td>
+        <td><div class="av-sign-cell"><span><span class="av-sign-glyph">♋&#xFE0E;</span>Рак</span><span class="av-house-muted">11 дом</span></div></td>
+        <td><div class="av-heat-cell" style="background: rgba(154, 114, 40, 0.25); background: color-mix(in srgb, var(--accent) 25%, transparent);">23</div></td>
       </tr>
       <tr>
-        <td><div class="av-sign-cell"><span>♌ Лев</span><span class="av-house-muted">12 дом</span></div></td>
-        <td><div class="av-heat-cell" style="background: rgba(224, 96, 86, 0.29);">24</div></td>
+        <td><div class="av-sign-cell"><span><span class="av-sign-glyph">♌&#xFE0E;</span>Лев</span><span class="av-house-muted">12 дом</span></div></td>
+        <td><div class="av-heat-cell" style="background: rgba(154, 114, 40, 0.29); background: color-mix(in srgb, var(--accent) 29%, transparent);">24</div></td>
       </tr>
       <tr>
-        <td><div class="av-sign-cell"><span>♍ Дева</span><span class="av-house-muted">1 дом</span></div></td>
-        <td><div class="av-heat-cell" style="background: rgba(224, 96, 86, 0.29);">24</div></td>
+        <td><div class="av-sign-cell"><span><span class="av-sign-glyph">♍&#xFE0E;</span>Дева</span><span class="av-house-muted">1 дом</span></div></td>
+        <td><div class="av-heat-cell" style="background: rgba(154, 114, 40, 0.29); background: color-mix(in srgb, var(--accent) 29%, transparent);">24</div></td>
       </tr>
       <tr>
-        <td><div class="av-sign-cell"><span>♎ Весы</span><span class="av-house-muted">2 дом</span></div></td>
-        <td><div class="av-heat-cell" style="background: rgba(224, 96, 86, 0.50);">29</div></td>
+        <td><div class="av-sign-cell"><span><span class="av-sign-glyph">♎&#xFE0E;</span>Весы</span><span class="av-house-muted">2 дом</span></div></td>
+        <td><div class="av-heat-cell" style="background: rgba(154, 114, 40, 0.50); background: color-mix(in srgb, var(--accent) 50%, transparent);">29</div></td>
       </tr>
       <tr>
-        <td><div class="av-sign-cell"><span>♏ Скорпион</span><span class="av-house-muted">3 дом</span></div></td>
-        <td><div class="av-heat-cell" style="background: rgba(224, 96, 86, 0.63);">32</div></td>
+        <td><div class="av-sign-cell"><span><span class="av-sign-glyph">♏&#xFE0E;</span>Скорпион</span><span class="av-house-muted">3 дом</span></div></td>
+        <td><div class="av-heat-cell" style="background: rgba(154, 114, 40, 0.63); background: color-mix(in srgb, var(--accent) 63%, transparent);">32</div></td>
       </tr>
       <tr>
-        <td><div class="av-sign-cell"><span>♐ Стрелец</span><span class="av-house-muted">4 дом</span></div></td>
-        <td><div class="av-heat-cell" style="background: rgba(224, 96, 86, 0.29);">24</div></td>
+        <td><div class="av-sign-cell"><span><span class="av-sign-glyph">♐&#xFE0E;</span>Стрелец</span><span class="av-house-muted">4 дом</span></div></td>
+        <td><div class="av-heat-cell" style="background: rgba(154, 114, 40, 0.29); background: color-mix(in srgb, var(--accent) 29%, transparent);">24</div></td>
       </tr>
       <tr>
-        <td><div class="av-sign-cell"><span>♑ Козерог</span><span class="av-house-muted">5 дом</span></div></td>
-        <td><div class="av-heat-cell" style="background: rgba(224, 96, 86, 0.33);">25</div></td>
+        <td><div class="av-sign-cell"><span><span class="av-sign-glyph">♑&#xFE0E;</span>Козерог</span><span class="av-house-muted">5 дом</span></div></td>
+        <td><div class="av-heat-cell" style="background: rgba(154, 114, 40, 0.33); background: color-mix(in srgb, var(--accent) 33%, transparent);">25</div></td>
       </tr>
       <tr>
-        <td><div class="av-sign-cell"><span>♒ Водолей</span><span class="av-house-muted">6 дом</span></div></td>
-        <td><div class="av-heat-cell" style="background: rgba(224, 96, 86, 0.50);">29</div></td>
+        <td><div class="av-sign-cell"><span><span class="av-sign-glyph">♒&#xFE0E;</span>Водолей</span><span class="av-house-muted">6 дом</span></div></td>
+        <td><div class="av-heat-cell" style="background: rgba(154, 114, 40, 0.50); background: color-mix(in srgb, var(--accent) 50%, transparent);">29</div></td>
       </tr>
       <tr>
-        <td><div class="av-sign-cell"><span>♓ Рыбы</span><span class="av-house-muted">7 дом</span></div></td>
-        <td><div class="av-heat-cell" style="background: rgba(224, 96, 86, 0.42);">27</div></td>
+        <td><div class="av-sign-cell"><span><span class="av-sign-glyph">♓&#xFE0E;</span>Рыбы</span><span class="av-house-muted">7 дом</span></div></td>
+        <td><div class="av-heat-cell" style="background: rgba(154, 114, 40, 0.42); background: color-mix(in srgb, var(--accent) 42%, transparent);">27</div></td>
       </tr>
           <tr class="av-total-row"><td>Итого по карте</td><td style="text-align: center;">337</td></tr>
         </tbody>
@@ -1421,32 +1491,32 @@ table.data-table tr:nth-child(even) td {
       <section class="chapter">
         <div class="chapter-header">
           <div class="chapter-num">Глава 01</div>
-          <h2 class="chapter-title">Ядро личности и внутренний компас</h2>
+          <h2 class="chapter-title">Ядро личности и опоры характера</h2>
         </div>
-        <p class="chapter-lead">Как устроена ваша природная энергия, как вас воспринимает мир и на что вы опираетесь в сложные моменты.</p>
+        <p class="chapter-lead">Каким вас видят окружающие, как вы чувствуете и восстанавливаетесь и на что опираетесь в сложные моменты.</p>
         
         <div class="topic-block">
           <h3 class="topic-heading">Восходящий знак (Лагна) Дева и управитель карты в 10-м доме</h3>
           <div class="indicator-pill">Лагна: Дева 22°55&#39; (Хаста, 4 пада) · Лагнеш: Меркурий в Близнецах, 10-й дом</div>
-          <p>Восходящий знак (Лагна) — это ваш «интерфейс» с миром, то, как вы входите в новые задачи. У вас это Дева в созвездии (Накшатре) Хаста, символ которого — раскрытая ладонь. Отсюда естественная тяга делать вещи полезными и точными: разобраться, разложить по полочкам, довести до рабочего состояния. Окружающие считывают в вас компетентность раньше, чем успевают узнать ближе.</p><p>Управитель карты (Лагнеш) Меркурий находится в собственном знаке Близнецов в 10-м доме — доме профессии и публичной роли. Меркурий одновременно управляет 1-м и 10-м домами, поэтому личность и дело у вас тесно сплетены: вы раскрываетесь через работу, а работа несёт ваш почерк. Это положение образует Бхадра-йогу — одну из пяти классических «йог великого человека»: интеллект, речь и деловая гибкость становятся опорой всей карты.</p><p>Важная оговорка: Меркурий стоит очень близко к Солнцу, и поэтому считается сожжённым. На практике это значит, что ваш собственный голос легко растворяется в роли, в требованиях руководителя или в ожиданиях клиента. Сила Бхадра-йоги проявляется полностью там, где вы говорите от своего имени.</p>
+          <p>Восходящий знак (Лагна) описывает, как вы входите в новые задачи и каким вас видят при первом знакомстве. У вас это Дева в лунном созвездии (Накшатре) Хаста, символом которой служит раскрытая ладонь. Отсюда тяга делать вещи полезными и точными: разобраться, разложить по полочкам, довести до рабочего состояния. Окружающие замечают вашу компетентность раньше, чем успевают узнать вас ближе.</p><p>Управитель карты (Лагнеш) Меркурий стоит в собственном знаке Близнецов в 10-м доме, доме профессии и публичной роли. Меркурий управляет сразу 1-м и 10-м домами, поэтому личность и дело у вас тесно сплетены: вы раскрываетесь через работу, а работа несёт ваш почерк. Это положение образует Бхадра-йогу, одну из пяти классических «йог великого человека»: интеллект, речь и деловая гибкость становятся опорой всей карты.</p><p>Оговорка: Меркурий стоит очень близко к Солнцу и поэтому считается сожжённым, сила Бхадра-йоги от этого снижена. Ваш собственный голос легко растворяется в роли, в требованиях руководителя или в ожиданиях клиента. Полностью йога работает там, где вы говорите от своего имени.</p>
           <div class="callout ">
              <div class="callout-title">Практический фокус</div>
-             <p>Раз в неделю фиксируйте письменно, какие решения и формулировки в работе были именно вашими. Это простой способ не исчезать за чужими задачами и видеть свой реальный вклад.</p>
+             <p>Раз в неделю записывайте, какие решения и формулировки в работе были именно вашими. Так вы видите свой реальный вклад и не исчезаете за чужими задачами.</p>
            </div>
         </div>
         <div class="topic-block">
           <h3 class="topic-heading">Эмоциональный мир: Луна во Льве в 12-м доме</h3>
           <div class="indicator-pill">Луна: Лев 24°15&#39; (Пурва Пхалгуни, 4 пада) · 12-й дом · Атмакарака</div>
-          <p>Луна описывает то, как вы чувствуете и восстанавливаетесь. Во Льве ей нужны тепло, признание и место для творческого самовыражения, а созвездие Пурва Пхалгуни, которым управляет Венера, добавляет любовь к красоте, отдыху и радости общения. При этом Луна стоит в 12-м доме — доме уединения, сна и внутренней жизни. Снаружи вы можете казаться сдержанной и деловой, а настоящая эмоциональная жизнь идёт глубже и не всегда показывается на людях.</p><p>Луна в вашей карте — ещё и Атмакарака, планета с наибольшим градусом внутри знака, которая показывает главный урок души. Ваш урок связан с эмоциональной зрелостью: учиться отдавать тепло и творческую энергию, не дожидаясь аплодисментов, и при этом честно признавать собственную потребность в поддержке.</p><p>Все три планеты Рака (Марс, Юпитер, Венера) стоят в 12-м знаке от Луны — это классическая Анапха-йога. Она описывает человека с внутренним достоинством и самодостаточностью: вам важно иметь собственные ресурсы и не зависеть от чужого одобрения. Луна управляет 11-м домом, где эти планеты стоят, поэтому ваше настроение и круг общения напрямую влияют друг на друга.</p>
+          <p>Луна описывает, как вы чувствуете и восстанавливаетесь. Во Льве ей нужны тепло, признание и место для творчества, а созвездие Пурва Пхалгуни, которым управляет Венера, добавляет любовь к красоте, отдыху и общению. При этом Луна стоит в 12-м доме, доме уединения, сна и внутренней жизни. Снаружи вы можете казаться сдержанной и деловой, а настоящая эмоциональная жизнь идёт глубже и редко показывается на людях.</p><p>Ещё Луна служит в вашей карте Атмакаракой: у неё наибольший градус внутри знака, и она показывает главный урок души. Ваш урок связан с эмоциональной зрелостью: отдавать тепло и творческие силы, не дожидаясь аплодисментов, и честно признавать собственную потребность в поддержке.</p><p>Все три планеты Рака (Марс, Юпитер, Венера) стоят в 12-м знаке от Луны, и это классическая Анапха-йога. Она описывает внутреннее достоинство и самодостаточность: вам важно иметь собственные ресурсы и не зависеть от чужого одобрения. Луна управляет 11-м домом, где стоят эти планеты, поэтому настроение и круг общения у вас напрямую влияют друг на друга.</p>
           <div class="callout ">
              <div class="callout-title">Как восстанавливаться</div>
-             <p>Планируйте время в одиночестве так же серьёзно, как деловые встречи: вечер без людей и экранов для вас не каприз, а способ вернуть силы. Творческое хобби «для себя», без публикации и оценок, работает на Луну во Льве лучше всего.</p>
+             <p>Планируйте время в одиночестве так же серьёзно, как деловые встречи: вечер без людей и экранов возвращает вам силы. Творческое хобби для себя, без публикации и оценок, лучше всего подходит Луне во Льве.</p>
            </div>
         </div>
         <div class="topic-block">
-          <h3 class="topic-heading">Панчанга рождения: тонкая настройка характера</h3>
+          <h3 class="topic-heading">Панчанга рождения: день, лунные сутки, йога и карана</h3>
           <div class="indicator-pill">Вторник · Шукла Саптами · Йога Сиддхи · Карана Ваниджа</div>
-          <p>Панчанга — пять элементов ведического календаря на момент рождения. Вы родились во вторник, в день Марса: в вас есть встроенный импульс к действию, даже если внешне он проявляется мягко. Лунные сутки (Титхи) — Шукла Саптами, седьмые сутки растущей Луны: время накопления и роста, которое добавляет характеру настроя на развитие.</p><p>Йога дня называется Сиддхи, «достижение», а половина лунных суток (Карана) — Ваниджа, связанная с торговлей и обменом. Вместе они подчёркивают то, что видно и по планетам: вам хорошо удаются дела, в которых есть понятный обмен ценностью — знания на доверие, услуга на результат.</p>
+          <p>Панчанга описывает пять элементов ведического календаря на момент рождения. Вы родились во вторник, в день Марса: импульс к действию у вас встроен, даже если внешне он проявляется мягко. Лунные сутки (Титхи) Шукла Саптами, седьмые сутки растущей Луны, относятся ко времени накопления и роста.</p><p>Йога дня называется Сиддхи, «достижение», а половина лунных суток (Карана) Ваниджа связана с торговлей и обменом. Обе повторяют то, что видно по планетам: вам хорошо удаются дела с понятным обменом: знания на доверие, услуга на результат.</p>
           
         </div>
       </section>
@@ -1458,76 +1528,94 @@ table.data-table tr:nth-child(even) td {
         <p class="chapter-lead">Куда направлен ваш рост, что уже освоено и какие сочетания планет (йоги) задают главный рисунок судьбы.</p>
         
         <div class="topic-block">
-          <h3 class="topic-heading">Ось Раху–Кету: от внешней роли к внутренней опоре</h3>
+          <h3 class="topic-heading">Ось Раху и Кету: от внешней роли к внутренней опоре</h3>
           <div class="indicator-pill">Раху: Стрелец, 4-й дом (Пурва Ашадха) · Кету: Близнецы, 10-й дом (Пунарвасу)</div>
-          <p>Лунные узлы показывают направление развития. Кету — зона уже освоенного мастерства. У вас он стоит в 10-м доме вместе с Солнцем и Меркурием: профессиональная компетентность, умение работать с информацией и публичная роль даются почти автоматически. Обратная сторона Кету — ощущение пустоты, если жить только ролью и должностью.</p><p>Раху — точка нового опыта, куда важно сознательно идти. Он стоит в 4-м доме в Стрельце: ваш рост связан с домом, внутренним покоем, корнями и собственным мировоззрением. Возможны темы переезда, обустройства жилья, учёбы ради смысла, а не ради статуса. Управитель Стрельца Юпитер экзальтирован в 11-м доме, поэтому поиск внутренней опоры у вас хорошо поддержан людьми и знаниями.</p>
+          <p>Лунные узлы показывают направление развития. Кету отмечает зону уже освоенного мастерства. У вас он стоит в 10-м доме вместе с Солнцем и Меркурием: профессиональная компетентность, работа с информацией и публичная роль даются почти автоматически. Обратная сторона Кету в 10-м доме: ощущение пустоты, если жить только ролью и должностью.</p><p>Раху отмечает точку нового опыта, куда стоит идти сознательно. Он стоит в 4-м доме в Стрельце: ваш рост связан с домом, внутренним покоем, корнями и собственным мировоззрением. Возможны темы переезда, обустройства жилья, учёбы ради смысла, а не ради статуса. Управитель Стрельца Юпитер экзальтирован в 11-м доме, поэтому поиск внутренней опоры у вас поддерживают люди и знания.</p>
           <div class="callout ">
              <div class="callout-title">Вектор роста</div>
-             <p>Когда карьерные успехи перестают радовать, это сигнал не сменить работу, а вложиться в «4-й дом»: пространство, где вам спокойно, и убеждения, на которые вы опираетесь.</p>
+             <p>Когда карьерные успехи перестают радовать, вкладывайтесь не в новую должность, а в 4-й дом: в пространство, где вам спокойно, и в убеждения, на которые вы опираетесь.</p>
            </div>
         </div>
         <div class="topic-block">
           <h3 class="topic-heading">Атмакарака, Каракамша и профессиональный инструмент</h3>
           <div class="indicator-pill">AK: Луна · Каракамша (Луна в D9): Скорпион · AmK: Марс в Раке, 11-й дом</div>
-          <p>В системе Джаймини положение Атмакараки в карте D9 (Каракамша) раскрывает глубинное призвание. Ваша Луна в D9 стоит в Скорпионе: душу тянет к глубине — психологии, исследованию скрытых причин, работе с кризисами и трансформацией. Поверхностные задачи быстро вам наскучивают.</p><p>Аматьякарака, вторая по градусу планета, показывает главный карьерный инструмент. У вас это Марс в Раке в 11-м доме, в знаке своего падения. Ваша рабочая энергия сильнее всего там, где вы защищаете дело, команду или клиента, и слабее там, где нужно «продавливать» силой. Лучше всего вы действуете как опора коллектива.</p>
+          <p>В системе Джаймини положение Атмакараки в карте D9 (Каракамша) описывает глубинное призвание. Ваша Луна в D9 стоит в Скорпионе: душу тянет к глубине, к психологии, исследованию скрытых причин, работе с кризисами и переменами. Поверхностные задачи вам быстро наскучивают.</p><p>Аматьякарака, вторая по градусу планета, показывает главный карьерный инструмент. У вас это Марс в Раке в 11-м доме, в знаке своего падения. Рабочая энергия у вас сильнее всего там, где вы защищаете дело, команду или клиента, и слабее там, где нужно продавливать решение силой. Лучше всего вы действуете как опора коллектива.</p>
           
         </div>
         <div class="topic-block">
-          <h3 class="topic-heading">Ключевые сочетания планет (йоги) вашей карты</h3>
+          <h3 class="topic-heading">Главные сочетания планет (йоги) вашей карты</h3>
           <div class="indicator-pill">Бхадра · Раджа-йога ×2 · Дхана-йога · Гуру-Мангала · Будха-Адитья · Анапха · Веси</div>
-          <p>Самая сильная комбинация карты — Раджа-йога Юпитера и Венеры, которые стоят вместе в Раке. Юпитер управляет домами опоры (4-й и 7-й), Венера — домом удачи (9-й). Их соединение в 11-м доме обещает подъём через окружение, наставников, сообщества и долгосрочные цели. Вторая Раджа-йога, Юпитера и Сатурна, образована взаимным аспектом Рака и Козерога и выражена умереннее: она работает через терпение и долгие проекты.</p><p>Венера (управитель 2-го и 9-го домов) и Сатурн (управитель 5-го) смотрят друг на друга и образуют Дхана-йогу — сочетание, связанное с накоплением ресурсов. Юпитер и Марс в одном знаке дают Гуру-Мангала-йогу: способность соединять знания с действием. Её сила снижена из-за падения Марса, поэтому раскрывается она через зрелые, продуманные решения, а не порывы.</p><p>Будха-Адитья-йога (Солнце и Меркурий в одном знаке) у вас выражена тонко: Меркурий слишком близко к Солнцу. Ум острый, но ему нужна самостоятельность, чтобы проявиться в полную силу. Планеты во 2-м знаке от Солнца образуют Веси-йогу, которая добавляет делового упорства.</p><p>Отдельно о Марсе. Для планеты в падении всегда проверяется отмена падения (Нича-бханга). В вашей карте формально выполнено лишь одно, вырожденное условие (диспозитор Марса — сама Луна), поэтому мы не считаем, что падение «отменено». Это не приговор, а точное описание задачи: Марсу нужен осознанный канал — спорт, ремесло, защита близких и общего дела.</p>
+          <p>Самая сильная комбинация карты, Раджа-йога Юпитера и Венеры, образована их соединением в Раке. Юпитер управляет 4-м и 7-м домами (кендрами, домами опоры), Венера управляет 9-м домом удачи. Их соединение в 11-м доме обещает подъём через окружение, наставников, сообщества и долгосрочные цели. Вторая Раджа-йога, Юпитера и Сатурна, образована взаимным аспектом Рака и Козерога и выражена умереннее: она работает через терпение и долгие проекты.</p><p>Венера (управитель 2-го и 9-го домов) и Сатурн (управитель 5-го) смотрят друг на друга и образуют Дхана-йогу, сочетание, связанное с накоплением ресурсов. Юпитер и Марс в одном знаке дают Гуру-Мангала-йогу: способность соединять знания с действием. Её сила снижена падением Марса, поэтому раскрывается она через продуманные решения, а не через порывы.</p><p>Будха-Адитья-йога (Солнце и Меркурий в одном знаке) у вас выражена тонко: Меркурий стоит слишком близко к Солнцу. Ум острый, но для полной силы ему нужна самостоятельность. Планеты во 2-м знаке от Солнца образуют Веси-йогу, которая добавляет делового упорства.</p><p>Отдельно о Марсе. Для планеты в падении всегда проверяют отмену падения (Нича-бханга). В вашей карте формально выполнено лишь одно, вырожденное условие: диспозитором Марса оказывается сама Луна. Поэтому мы не считаем падение отменённым. Марсу нужен осознанный канал: спорт, ремесло, защита близких и общего дела.</p>
           
+        </div>
+        <div class="topic-block">
+          <h3 class="topic-heading">9-й дом: Телец, учителя и удача</h3>
+          <div class="indicator-pill">9-й дом: Телец, без планет, 34 бинду · Управитель Венера в 11-м с Юпитером (Ашлеша)</div>
+          <p>Девятый дом отвечает за удачу, учителей, высшее образование и мировоззрение. Планет в нём нет, зато знак Телец набирает в Аштакаварге 34 бинду, второй результат в карте после Овна (35). Дом хорошо поддержан и без планет внутри.</p><p>Управитель 9-го дома Венера стоит в 11-м доме вместе с экзальтированным Юпитером, естественным показателем учителей и знания. Удача у вас приходит через людей: наставника, профессиональное сообщество, рекомендацию. Венера стоит в накшатре Ашлеша, которой управляет Меркурий, управитель вашей карты, поэтому учёба и наставничество у вас тесно связаны с профессией.</p><p>В Навамше (D9) Венера и Юпитер вместе переходят в Стрелец, собственный знак Юпитера. Мировоззрение и обучение остаются опорой и во второй половине жизни, когда D9 проявляется сильнее.</p>
+          <div class="callout ">
+             <div class="callout-title">Как использовать 9-й дом</div>
+             <p>Выберите одного наставника или одну долгую программу обучения на ближайшие годы. Управитель 9-го дома стоит рядом с Юпитером, и учёба у одного сильного учителя даёт вам больше, чем десяток коротких курсов.</p>
+           </div>
         </div>
       </section>
       <section class="chapter">
         <div class="chapter-header">
           <div class="chapter-num">Глава 03</div>
-          <h2 class="chapter-title">Карьера, реализация и финансовая стратегия</h2>
+          <h2 class="chapter-title">Карьера, призвание и финансовая стратегия</h2>
         </div>
         <p class="chapter-lead">В каких форматах работы ваша карта раскрывается полнее всего и как устроены источники дохода.</p>
         
         <div class="topic-block">
           <h3 class="topic-heading">Призвание: 10-й дом с Солнцем, Меркурием и Кету</h3>
           <div class="indicator-pill">10-й дом: Близнецы · Солнце, Меркурий (Бхадра-йога), Кету · 31 бинду в Аштакаварге</div>
-          <p>Сфера карьеры (10-й дом) — одна из двух самых населённых частей вашей карты: здесь три планеты, как и в 11-м доме. Близнецы — знак информации, языка и связей, а управитель Лагны Меркурий здесь «дома». Естественные направления — аналитика, редактура и тексты, преподавание, консалтинг, работа с данными и цифровыми продуктами, управление проектами, где важна точная коммуникация.</p><p>Солнце, управитель 12-го дома, тоже стоит в 10-м: работа может быть связана с крупными или зарубежными структурами, с тем, что делается «за кулисами». Кету добавляет склонность к узкой специализации и нестандартным решениям, а также нужна осторожность, чтобы не обесценивать свои профессиональные успехи.</p><p>В системе Аштакаварги 10-й дом получает 31 бинду — выше среднего уровня в 28. Это подтверждает, что карьерная сфера у вас ресурсная и откликается на вложенные усилия.</p>
+          <p>В 10-м доме, сфере карьеры, у вас стоят три планеты, столько же, сколько в 11-м. Близнецы отвечают за информацию, язык и связи, а управитель Лагны Меркурий стоит здесь в собственном знаке. Естественные направления: аналитика, редактура и тексты, преподавание, консалтинг, работа с данными и цифровыми продуктами, управление проектами с точной коммуникацией.</p><p>Солнце, управитель 12-го дома, тоже стоит в 10-м: работа может быть связана с крупными или зарубежными структурами и с тем, что делается за кулисами. Кету добавляет склонность к узкой специализации и нестандартным решениям. С ним же приходит риск обесценивать собственные профессиональные успехи.</p><p>В Аштакаварге 10-й дом получает 31 бинду при среднем уровне 28. Карьерная сфера у вас ресурсная и откликается на вложенные усилия.</p>
           <div class="callout ">
              <div class="callout-title">Как расти в профессии</div>
-             <p>Ищите роли, где у вас есть собственная зона ответственности и подпись под результатом. Работа «тенью» руководителя даёт опыт, но надолго гасит голос сожжённого Меркурия.</p>
+             <p>Ищите роли с собственной зоной ответственности и подписью под результатом. Работа в тени руководителя даёт опыт, но надолго гасит голос сожжённого Меркурия.</p>
            </div>
         </div>
         <div class="topic-block">
           <h3 class="topic-heading">Карта карьеры D10 (Дашамша)</h3>
-          <div class="indicator-pill">D10 Лагна: Стрелец · Марс, Юпитер, Венера в Деве · Сатурн в Козероге</div>
-          <p>Карта Дашамша (D10) уточняет стиль профессиональной реализации. Её восходящий знак — Стрелец, а все три планеты Рака переходят здесь в Деву, то есть в 10-й знак от Лагны D10. Ваш круг союзников, наставники и коллеги (11-й дом D1) напрямую становятся двигателем карьеры. Профессиональный рост у вас редко бывает одиночным.</p><p>Сатурн в D10 остаётся в собственном знаке Козерога: дисциплина, умение выстраивать системы и работать вдолгую в профессиональной сфере сохраняют силу. Сочетание Стрельца и Девы в D10 говорит о сильной стороне — переводить большие идеи в понятные, практичные процессы.</p>
+          <div class="indicator-pill">D10 Лагна: Стрелец · Юпитер, Марс, Венера в Деве · Меркурий в Раке · Сатурн в Козероге</div>
+          <p>Карта Дашамша (D10) показывает, как вы реализуетесь в профессии. Лагна D10 приходится на Стрелец, а все три планеты Рака переходят в Деву, 10-й знак от Лагны D10. Ваш круг союзников, наставники и коллеги (11-й дом D1) напрямую работают на карьеру, и профессиональный рост у вас редко бывает одиночным.</p><p>Юпитер управляет Лагной D10 и стоит в её 10-м доме. Для карты профессии это сильный признак: рост через знания, наставничество и репутацию эксперта. Венера в Деве находится в падении, поэтому представительская и эстетическая сторона работы даёт вам меньше, чем содержательная.</p><p>Меркурий в D10 стоит в Раке, в 8-м доме от Лагны D10. Сильная сторона здесь в работе за сценой: исследования, аналитика, разбор сложных случаев. С этим совпадает Каракамша в Скорпионе. Сатурн в D10 остаётся в собственном знаке Козерога, и дисциплина, умение выстраивать системы в профессии сохраняют силу.</p><p>Лагна D10 при указанном времени устойчива: Стрелец сохраняется, если вы родились между 14:14 и 14:31. Солнце в D10 стоит на самой границе знаков и попадает в Рак только при рождении в 14:24 или позже, поэтому выводы о нём в этой главе не используются.</p>
           
         </div>
         <div class="topic-block">
+          <h3 class="topic-heading">3-й дом: навыки, тексты и собственная инициатива</h3>
+          <div class="indicator-pill">3-й дом: Скорпион, без планет, 32 бинду · Управитель Марс в 11-м · Аспект Юпитера</div>
+          <p>Третий дом описывает навыки, письмо, короткие проекты и то, что вы делаете своими руками и по своей инициативе. У вас это Скорпион с 32 бинду, один из самых поддержанных знаков карты. На 3-й дом из 11-го смотрит экзальтированный Юпитер, поэтому освоенные навыки у вас легко превращаются в знание, которым можно делиться.</p><p>Марс управляет и 3-м, и 8-м домом (Овен, 35 бинду), а сам стоит в падении в Раке. Оба его дома сильные, планета слабая: результат здесь приходит через регулярную работу и совместные проекты, рывки и давление дают меньше. Скорпион на 3-м доме тянет к глубокой, исследовательской подаче: разборам, расследованиям, длинным текстам.</p>
+          <div class="callout ">
+             <div class="callout-title">Один формат вместо всех сразу</div>
+             <p>Выберите формат, в котором вы регулярно показываете экспертизу: статья раз в месяц, разбор случая, короткий курс. Скорпиону на 3-м доме подходит глубина одного формата.</p>
+           </div>
+        </div>
+        <div class="topic-block">
           <h3 class="topic-heading">Финансовая стратегия: 2-й и 11-й дома</h3>
-          <div class="indicator-pill">2-й дом: Весы, управитель Венера в 11-м · 11-й дом: Рак (23 бинду) · Дхана-йога Венера–Сатурн</div>
-          <p>Управитель дома личных финансов (2-го) Венера стоит в 11-м доме доходов рядом с экзальтированным Юпитером. Деньги у вас естественно приходят через людей: постоянных клиентов, рекомендации, коллективные проекты и профессиональные сообщества. Сатурн из 5-го дома своим аспектом касается 2-го дома, поэтому накопления растут медленно, но устойчиво, если есть система.</p><p>В Аштакаварге 11-й дом (Рак) набирает 23 бинду — ниже среднего, тогда как 9-й дом (Телец, 34) и 8-й дом (Овен, 35) — самые сильные в карте. Доходы через широкую сеть контактов приходят волнами, а надёжнее работают глубина экспертизы, обучение и совместные ресурсы с доверенными партнёрами. Этот анализ описывает склонности и не является инвестиционной рекомендацией.</p>
+          <div class="indicator-pill">2-й дом: Весы, управитель Венера в 11-м · 11-й дом: Рак (23 бинду) · Дхана-йога Венеры и Сатурна</div>
+          <p>Управитель дома личных финансов (2-го) Венера стоит в 11-м доме доходов рядом с экзальтированным Юпитером. Деньги у вас приходят через людей: постоянных клиентов, рекомендации, коллективные проекты и профессиональные сообщества. Сатурн из 5-го дома аспектирует 2-й дом, поэтому накопления растут медленно, но устойчиво, если есть система.</p><p>В Аштакаварге 11-й дом (Рак) набирает 23 бинду, ниже среднего, а 8-й дом (Овен, 35) и 9-й дом (Телец, 34) оказываются самыми сильными в карте. Доходы через широкую сеть контактов приходят волнами, надёжнее работают глубина экспертизы, обучение и совместные ресурсы с доверенными партнёрами. Этот анализ описывает склонности и не является инвестиционной рекомендацией.</p>
           <div class="callout ">
              <div class="callout-title">Как укреплять доход</div>
-             <p>Делайте ставку на несколько долгих, качественных отношений с клиентами вместо постоянного поиска новых. Финансовые решения принимайте по расчёту и с консультацией профильного специалиста.</p>
+             <p>Ставьте на несколько долгих отношений с клиентами вместо постоянного поиска новых. Финансовые решения принимайте по расчёту и с консультацией профильного специалиста.</p>
            </div>
         </div>
       </section>
       <section class="chapter">
         <div class="chapter-header">
           <div class="chapter-num">Глава 04</div>
-          <h2 class="chapter-title">Партнёрство и зрелость союза (D1 и D9)</h2>
+          <h2 class="chapter-title">Партнёрство, союз и дети (D1 и D9)</h2>
         </div>
-        <p class="chapter-lead">Какие партнёры притягиваются в вашу жизнь и как строить устойчивую близость.</p>
+        <p class="chapter-lead">Какие партнёры притягиваются в вашу жизнь, как строить устойчивую близость и что карта говорит о творчестве и детях.</p>
         
         <div class="topic-block">
           <h3 class="topic-heading">7-й дом: Рыбы и его управитель Юпитер</h3>
           <div class="indicator-pill">7-й дом: Рыбы, без планет · Управитель Юпитер ↑ в 11-м · Аспекты Юпитера и Сатурна на 7-й дом</div>
-          <p>Дом партнёрства (7-й) в вашей карте пустой, и о нём рассказывает его управитель. Юпитер экзальтирован и стоит в 11-м доме: партнёр часто приходит из круга друзей, коллег или общих интересов, а союз крепнет, когда у пары есть общая цель или проект.</p><p>На 7-й дом смотрят сразу две «большие» планеты. Юпитер добавляет щедрости, уважения и желания расти вместе, а Сатурн из 5-го дома — серьёзности и потребности в надёжности. Лёгкие, необязательные отношения вам обычно неинтересны; вы выбираете вдолгую.</p>
+          <p>Дом партнёрства (7-й) в вашей карте пустой, и о нём рассказывает его управитель. Юпитер экзальтирован и стоит в 11-м доме: партнёр часто приходит из круга друзей, коллег или общих интересов, а союз крепнет, когда у пары есть общая цель или проект.</p><p>На 7-й дом смотрят сразу две медленные планеты. Юпитер добавляет щедрости, уважения и желания расти вместе, Сатурн из 5-го дома добавляет серьёзности и потребности в надёжности. Лёгкие, необязательные отношения вам обычно неинтересны: вы выбираете вдолгую.</p>
           
         </div>
         <div class="topic-block">
           <h3 class="topic-heading">Венера, Даракарака и вопрос Куджа-доши</h3>
           <div class="indicator-pill">Венера: Рак, 11-й дом · Даракарака: Солнце в 10-м · Куджа-доша: отсутствует</div>
-          <p>Венера в Раке делает любовь заботливой и бережной: вам важно чувствовать себя «дома» рядом с человеком. Она стоит вместе с Юпитером и Марсом, поэтому в отношениях соединяются нежность, уважение и страсть.</p><p>Даракарака (планета с наименьшим градусом, показывающая образ партнёра) — Солнце в 10-м доме. Вас притягивают люди с выраженной личностью, профессиональными амбициями и собственным статусом. Союз гармоничен, когда у каждого есть своя сфера признания и вы не соревнуетесь за главную роль.</p><p>Куджа-доша (особое положение Марса, которое проверяют при совместимости) по Лагне отсутствует: Марс в 11-м доме. От Луны и от Венеры Марс стоит в позициях, которые некоторые школы тоже учитывают. Это не «доша», но характерная черта: в близких отношениях у вас много эмоций и энергии, и её полезно направлять в общие дела, а не в споры.</p>
+          <p>Венера в Раке делает любовь заботливой и бережной: рядом с человеком вам важно чувствовать себя дома. Она стоит вместе с Юпитером и Марсом, поэтому в отношениях соединяются нежность, уважение и страсть.</p><p>Даракарака (планета с наименьшим градусом, которая показывает образ партнёра) у вас Солнце в 10-м доме. Вас притягивают люди с выраженной личностью, профессиональными амбициями и собственным статусом. Союз складывается, когда у каждого есть своя сфера признания и вы не соревнуетесь за главную роль.</p><p>Куджа-доша (особое положение Марса, которое проверяют при совместимости) по Лагне отсутствует: Марс стоит в 11-м доме. От Луны (12-й) и от Венеры (1-й) Марс попадает в позиции, которые некоторые школы тоже учитывают. Дошей это не считается, но в близких отношениях у вас много эмоций и энергии, и её полезно направлять в общие дела, а не в споры.</p>
           <div class="callout ">
              <div class="callout-title">Если отношения в фокусе</div>
              <p>Для подробного сравнения двух карт, включая Куджа-дошу партнёра и синхронизацию периодов, подойдёт отдельный разбор совместимости пары.</p>
@@ -1535,8 +1623,14 @@ table.data-table tr:nth-child(even) td {
         </div>
         <div class="topic-block">
           <h3 class="topic-heading">Карта зрелости и союза (Навамша D9)</h3>
-          <div class="indicator-pill">D9 Лагна: Рак · Марс, Юпитер, Венера в Стрельце · Луна и Меркурий в Скорпионе · Сатурн в Овне</div>
-          <p>Карта Навамша (D9) показывает, как качества карты раскрываются с возрастом, и особенно — в браке. Её восходящий знак — Рак: в зрелых отношениях на первый план выходят эмоциональная безопасность, дом и забота. Марс, Юпитер и Венера в D9 вместе переходят в Стрелец, где Юпитер находится в собственном знаке. Сила экзальтированного Юпитера из D1 подтверждается и здесь, а союз крепнет через общее мировоззрение, обучение и путешествия.</p><p>Луна в D9 стоит в Скорпионе, а Сатурн — в Овне. Это знаки, где этим планетам непросто. Эмоции в близких отношениях глубокие и интенсивные, а дисциплина Сатурна требует осознанной поддержки: договорённости о быте, деньгах и личном пространстве лучше проговаривать заранее, а не ждать, что «само сложится».</p>
+          <div class="indicator-pill">D9 Лагна: Рак (условно) · Марс, Юпитер, Венера в Стрельце · Луна и Меркурий в Скорпионе · Сатурн в Овне</div>
+          <p>Карта Навамша (D9) показывает, как качества карты раскрываются с возрастом и особенно в браке. Её Лагна при указанном времени приходится на Рак: в зрелых отношениях на первый план выходят эмоциональная безопасность, дом и забота. Этот вывод условный: при рождении в 14:28 или позже Лагна D9 переходит во Лев.</p><p>Положения планет в D9 от этого не зависят. Марс, Юпитер и Венера вместе переходят в Стрелец, где Юпитер стоит в собственном знаке. Сила экзальтированного Юпитера из D1 подтверждается и здесь, а союз крепнет через общее мировоззрение, обучение и путешествия.</p><p>В D9 Луна стоит в Скорпионе, а Сатурн в Овне, и обе планеты там в падении. Эмоции в близких отношениях глубокие и интенсивные, а дисциплине Сатурна нужна осознанная поддержка: договорённости о быте, деньгах и личном пространстве лучше проговаривать заранее.</p>
+          
+        </div>
+        <div class="topic-block">
+          <h3 class="topic-heading">5-й дом: творчество, обучение и дети</h3>
+          <div class="indicator-pill">5-й дом: Козерог · Сатурн ℞ в собственном знаке · Аспект Юпитера · 25 бинду</div>
+          <p>Пятый дом отвечает за творчество, обучение, детей и всё, что вы создаёте сами. В нём стоит ретроградный Сатурн в собственном знаке Козерога, управитель 5-го и 6-го домов. Таланты и проекты у вас зреют медленно, зато то, что доведено до формы, держится долго.</p><p>На 5-й дом из 11-го смотрит экзальтированный Юпитер, естественный показатель детей и знаний, а Сатурн отвечает ему взаимным аспектом и образует с ним Раджа-йогу. Темы детей, учеников и собственных проектов связаны у вас с ответственностью и наставничеством: вы строите их вдолгую, а не пробуете наугад.</p><p>Знак Козерога получает в Аштакаварге 25 бинду, чуть ниже среднего. Творческим проектам поэтому помогают расписание и сроки: в свободном режиме они откладываются, в регулярном движутся.</p>
           
         </div>
       </section>
@@ -1549,17 +1643,17 @@ table.data-table tr:nth-child(even) td {
         
         <div class="topic-block">
           <h3 class="topic-heading">Ритм и восстановление: 6-й, 8-й и 12-й дома</h3>
-          <div class="indicator-pill">Луна в 12-м · Сатурн — управитель 6-го, в 5-м · Марс — управитель 8-го, в падении</div>
-          <p>Луна в 12-м доме делает сон и уединение главными источниками восстановления: недосып и постоянное присутствие людей вокруг истощают вас быстрее, чем объём работы. Управитель 6-го дома (повседневный режим и рабочая рутина) Сатурн стоит в собственном знаке в 5-м доме: регулярность вам не мешает, а поддерживает. Чем стабильнее распорядок, тем свободнее творчество.</p><p>Марс, управитель 8-го дома, в падении в Раке. Напряжение склонно копиться внутри и не всегда выходит наружу словами. Регулярная физическая нагрузка в спокойном ритме — плавание, ходьба, йога, танцы — помогает телу проживать стресс. Это описание склонностей, а не диагноз: при любых симптомах обращайтесь к врачу.</p>
+          <div class="indicator-pill">Луна в 12-м · Сатурн, управитель 6-го, в 5-м · Марс, управитель 8-го, в падении</div>
+          <p>Главные источники восстановления у вас сон и уединение, потому что Луна стоит в 12-м доме: недосып и постоянное присутствие людей вокруг истощают вас быстрее, чем объём работы. Управитель 6-го дома (повседневный режим и рабочая рутина) Сатурн стоит в собственном знаке в 5-м доме: регулярность вам не мешает, а поддерживает. Чем стабильнее распорядок, тем свободнее творчество.</p><p>Марс, управитель 8-го дома, стоит в падении в Раке. Напряжение склонно копиться внутри и не всегда выходит наружу словами. Телу помогает регулярная нагрузка в спокойном ритме: плавание, ходьба, йога, танцы. Это описание склонностей, а не диагноз: при любых симптомах обращайтесь к врачу.</p>
           
         </div>
         <div class="topic-block">
           <h3 class="topic-heading">Нервная система и информационная нагрузка</h3>
           <div class="indicator-pill">Лагна Дева · Меркурий сожжён · Кету в 10-м доме</div>
-          <p>Дева на Лагне и сильный, но сожжённый Меркурий создают рабочий ум, который трудно выключить: мысли о задачах продолжают крутиться и после окончания рабочего дня. Кету в 10-м доме добавляет склонность брать на себя больше, чем требуется, и не замечать собственной усталости.</p><p>Вашей карте помогают ясные границы между работой и отдыхом: фиксированное время окончания дня, списки дел на бумаге и периоды без уведомлений.</p>
+          <p>Дева на Лагне и сильный, но сожжённый Меркурий дают рабочий ум, который трудно выключить: мысли о задачах крутятся и после конца рабочего дня. Кету в 10-м доме добавляет склонность брать на себя больше, чем требуется, и не замечать собственной усталости.</p><p>Меркурию в Близнецах помогают ясные границы между работой и отдыхом: фиксированное время окончания дня, списки дел на бумаге и периоды без уведомлений.</p>
           <div class="callout ">
              <div class="callout-title">Гигиена ума</div>
-             <p>Последний час перед сном — без рабочих чатов и новостей. Если мысли не отпускают, выпишите их на лист с пометкой «завтра»: Меркурию важно знать, что ничего не потеряется.</p>
+             <p>Последний час перед сном проводите без рабочих чатов и новостей. Если мысли не отпускают, выпишите их на лист с пометкой «завтра»: Меркурию важно знать, что ничего не потеряется.</p>
            </div>
         </div>
       </section>
@@ -1573,57 +1667,69 @@ table.data-table tr:nth-child(even) td {
         <div class="topic-block">
           <h3 class="topic-heading">Большой период (Махадаша) Раху: 2018–2036</h3>
           <div class="indicator-pill">Махадаша Раху: 29.01.2018 – 29.01.2036 · Раху в Стрельце в 4-м доме</div>
-          <p>С 2018 года вы живёте в 18-летнем периоде Раху. Раху стоит в 4-м доме, поэтому весь этот этап связан с поиском внутренней опоры: дом и место жизни, семья, мировоззрение, обучение «для себя». Раху усиливает амбиции и интерес к новому, но может давать беспокойство и ощущение, что опора ещё не найдена.</p><p>Управитель знака Раху — экзальтированный Юпитер в 11-м доме. Лучшие повороты этого периода приходят через людей: наставников, профессиональные сообщества, друзей, которые открывают новые двери.</p>
+          <p>С 2018 года вы живёте в 18-летнем периоде Раху. Раху стоит в 4-м доме, поэтому весь этап связан с поиском внутренней опоры: дом и место жизни, семья, мировоззрение, обучение для себя. Раху усиливает амбиции и интерес к новому, но может давать беспокойство и ощущение, что опора ещё не найдена.</p><p>Управитель знака Раху, экзальтированный Юпитер, стоит в 11-м доме. Лучшие повороты этого периода приходят через людей: наставников, профессиональные сообщества и друзей.</p>
           
         </div>
         <div class="topic-block">
-          <h3 class="topic-heading">Подпериод (Антардаша) Меркурия: январь 2026 – июль 2028</h3>
-          <div class="indicator-pill">Раху / Меркурий: 11.01.2026 – 30.07.2028 · Меркурий — управитель 1-го и 10-го домов</div>
-          <p>Сейчас включён Меркурий — управитель вашей карты и 10-го дома, который образует Бхадра-йогу. Это один из самых профессионально насыщенных отрезков всего периода Раху: обучение, новые компетенции, договоры, публикации, переговоры и заметность в профессии.</p><p>Меркурий стоит рядом с Солнцем и Кету, поэтому важно сотрудничать с руководством и крупными структурами, не теряя собственной позиции. Возможно ощущение, что прежняя роль стала тесной: это хороший момент обновить профессиональную специализацию, а не просто сменить вывеску.</p>
+          <h3 class="topic-heading">Подпериод (Антардаша) Меркурия: с января 2026 по июль 2028</h3>
+          <div class="indicator-pill">Раху / Меркурий: 11.01.2026 – 30.07.2028 · Меркурий, управитель 1-го и 10-го домов</div>
+          <p>Сейчас идёт подпериод Меркурия, управителя вашей карты и 10-го дома, который образует Бхадра-йогу. Это один из самых профессионально насыщенных отрезков периода Раху: обучение, новые компетенции, договоры, публикации, переговоры и заметность в профессии.</p><p>Меркурий стоит рядом с Солнцем и Кету, поэтому сотрудничайте с руководством и крупными структурами, не теряя собственной позиции. Прежняя роль может стать тесной, и тогда подпериод подходит для того, чтобы обновить профессиональную специализацию.</p>
           <div class="callout ">
              <div class="callout-title">Как использовать подпериод</div>
-             <p>До середины 2028 года вложитесь в одну заметную профессиональную квалификацию или авторский продукт, который будет нести ваше имя.</p>
+             <p>До середины 2028 года вложитесь в одну заметную квалификацию или авторский продукт под вашим именем.</p>
            </div>
         </div>
         <div class="topic-block">
-          <h3 class="topic-heading">Следующие этапы: Кету (2028–2029) и Венера (2029–2032)</h3>
-          <div class="indicator-pill">Раху / Кету: 30.07.2028 – 18.08.2029 · Раху / Венера: 18.08.2029 – 17.08.2032</div>
-          <p>Подпериод Кету — короткий этап подведения итогов и упрощения: отпускать лишние обязательства, завершать проекты, которые уже исчерпали себя. Это время меньше подходит для громких стартов и больше — для пересмотра приоритетов.</p><p>Затем начинается подпериод Венеры, управительницы 2-го и 9-го домов, которая участвует в сильной Раджа-йоге с Юпитером в 11-м доме. Такой период обычно поддерживает рост дохода через партнёрства и сообщества, обучение, путешествия и укрепление ценностей. Это описание тенденции, а не гарантия конкретных событий.</p>
+          <h3 class="topic-heading">Подпериод Кету: с июля 2028 по август 2029</h3>
+          <div class="indicator-pill">Раху / Кету: 30.07.2028 – 18.08.2029 · Кету в Близнецах, 10-й дом (Пунарвасу)</div>
+          <p>Кету стоит в 10-м доме вместе с Солнцем и Меркурием, поэтому его подпериод касается тех же профессиональных тем, что и подпериод Меркурия, но с обратной стороны: подвести итоги, упростить, отпустить лишние обязательства и завершить проекты, которые себя исчерпали. Для громких стартов этот год подходит меньше, для пересмотра приоритетов больше.</p><p>Внутри Махадаши Раху подпериод Кету включает оба конца одной оси: 4-й дом (дом, корни) и 10-й дом (карьера). Вопрос, чему отдавать силы, дому или должности, может встать остро. Кету стоит в накшатре Пунарвасу, которой управляет экзальтированный Юпитер, поэтому ответ чаще находится через возвращение к знанию и наставникам, чем через резкий разрыв.</p>
+          
+        </div>
+        <div class="topic-block">
+          <h3 class="topic-heading">Подпериод Венеры: с августа 2029 по август 2032</h3>
+          <div class="indicator-pill">Раху / Венера: 18.08.2029 – 17.08.2032 · Венера, управитель 2-го и 9-го, в 11-м с Юпитером</div>
+          <p>Затем начинается подпериод Венеры, управительницы 2-го и 9-го домов. Она участвует в самой сильной Раджа-йоге карты (с Юпитером в 11-м доме) и в Дхана-йоге с Сатурном. Такой период обычно поддерживает рост дохода через партнёрства и сообщества, обучение, путешествия и укрепление ценностей.</p><p>Ограничение тоже видно по карте: в D10 Венера стоит в Деве, в падении. Поэтому подпериод сильнее проявится в доходе, связях и учёбе, чем в смене должности или статуса. Это описание тенденции, а не гарантия конкретных событий.</p>
+          
+        </div>
+        <div class="topic-block">
+          <h3 class="topic-heading">Большие периоды жизни: от Венеры к Юпитеру</h3>
+          <div class="indicator-pill">Венера до 1995 · Солнце 1995–2001 · Луна 2001–2011 · Марс 2011–2018 · Раху 2018–2036 · Юпитер 2036–2052</div>
+          <p>Вы родились в большом периоде Венеры, от которого при рождении оставалось 3,6 года. Дальше шли периоды Солнца (1995–2001), Луны (2001–2011) и Марса (2011–2018). Луна управляет 11-м домом, Марс 3-м и 8-м, поэтому годы учёбы и первой работы в вашей карте связаны с кругом общения, собственными усилиями и общими ресурсами.</p><p>После Раху, в 2036 году, начнётся 16-летний период Юпитера (2036–2052). Юпитер экзальтирован, участвует в двух Раджа-йогах и управляет 4-м и 7-м домами, поэтому на первый план выйдут дом, партнёрство и роль наставника. Для Лагны Девы Юпитер управляет двумя кендрами, и классика считает такую планету функционально сложной: результат он даёт через взятые обязательства.</p>
           
         </div>
         <div class="topic-block">
           <h3 class="topic-heading">Транзиты на декабрь 2026 года</h3>
           <div class="indicator-pill">Сатурн ℞ в Рыбах: 8-й от Луны, 7-й от Лагны · Юпитер во Льве: 1-й от Луны · Раху / Кету: Козерог / Рак</div>
-          <p>Транзитный Сатурн (ретроградный, 13° Рыб) проходит 8-й знак от вашей натальной Луны. Это не Саде-Сати, а дхайя — так называемый аштама-Шани: период структурной проверки, когда на первый план выходят обязательства, совместные финансы, режим и восстановление. От Лагны Сатурн в 7-м доме, поэтому партнёрства и договоры требуют ясности и взрослых решений. Всё, что вы сейчас выстраиваете системно, останется с вами надолго.</p><p>Юпитер проходит Лев, знак вашей натальной Луны (1-й от Луны и 12-й от Лагны). Это мягкая поддержка эмоционального состояния, хорошее время для учёбы, внутренней работы, отдыха и восстановления сил. Транзитный Кету идёт по Раку, где стоят ваши Марс, Юпитер и Венера, и подталкивает пересмотреть круг общения и долгосрочные цели.</p>
+          <p>Транзитный Сатурн (ретроградный, 13° Рыб) проходит 8-й знак от вашей натальной Луны. Это не Саде-Сати, а дхайя, или аштама-Шани: период проверки структуры, когда на первый план выходят обязательства, совместные финансы, режим и восстановление. От Лагны Сатурн идёт по 7-му дому, поэтому партнёрства и договоры требуют ясности и взрослых решений. То, что вы сейчас выстраиваете системно, останется с вами надолго.</p><p>Юпитер проходит Лев, знак вашей натальной Луны (1-й от Луны и 12-й от Лагны). Он мягко поддерживает эмоциональное состояние и подходит для учёбы, внутренней работы, отдыха и восстановления. Транзитный Кету идёт по Раку, где стоят ваши Марс, Юпитер и Венера, и подталкивает пересмотреть круг общения и долгосрочные цели.</p><p>В личной таблице Сатурна (Бхиннаштакаварга) знак Рыб получает 3 бинду из 8. 4 бинду из 8 считаются средним уровнем, ниже 4 поддержка слабая, так что Сатурн сейчас идёт по слабо поддержанному знаку, и спешка в договорах обходится дороже обычного. У Юпитера во Льве 4 бинду: средняя поддержка.</p>
           <div class="callout warning">
              <div class="callout-title">На что обратить внимание в ближайшие месяцы</div>
-             <p>Не берите новых крупных обязательств на эмоциях и перечитывайте договоры дважды. Сатурн в 8-м от Луны лучше всего проходят через порядок в делах и бережный режим, а не через резкие перемены.</p>
+             <p>Не берите новых крупных обязательств на эмоциях и перечитывайте договоры дважды. Период Сатурна в 8-м от Луны лучше всего проходить через порядок в делах и бережный режим, без резких перемен.</p>
            </div>
         </div>
       </section>
       <section class="chapter">
         <div class="chapter-header">
           <div class="chapter-num">Глава 07</div>
-          <h2 class="chapter-title">Экологичная гармонизация (Упайи)</h2>
+          <h2 class="chapter-title">Упайи: опоры в привычках и поступках</h2>
         </div>
-        <p class="chapter-lead">Простые и практичные привычки для баланса энергии карты, без сложных ритуалов.</p>
+        <p class="chapter-lead">Простые привычки и поступки для сложных мест карты, без ритуалов.</p>
         
         <div class="topic-block">
           <h3 class="topic-heading">Опоры в поведении и привычках</h3>
           <div class="indicator-pill">Меркурий · Луна · Марс · Сатурн</div>
-          <p>Для Меркурия: письменные итоги недели, чтение и обучение без спешки, привычка договаривать мысль до конца на встречах. Для Луны в 12-м: стабильное время сна, вечерняя тишина и творчество без зрителей.</p><p>Для Марса в Раке: регулярная, но не изнуряющая физическая нагрузка и забота о пространстве, где вы живёте и работаете. Для Сатурна в период дхайи: порядок в документах и финансовых обязательствах, а также неспешное доведение начатого до конца.</p>
+          <p>Для Меркурия: письменные итоги недели, чтение и обучение без спешки, привычка договаривать мысль до конца на встречах. Для Луны в 12-м доме: стабильное время сна, вечерняя тишина и творчество без зрителей.</p><p>Для Марса в Раке: регулярная, но не изнуряющая физическая нагрузка и забота о пространстве, где вы живёте и работаете. Для Сатурна в период дхайи: порядок в документах и финансовых обязательствах и неспешное доведение начатого до конца.</p>
           
         </div>
         <div class="topic-block">
           <h3 class="topic-heading">Помощь другим и символические якоря</h3>
           <div class="indicator-pill">Дана: Меркурий и Сатурн</div>
-          <p>Осознанная помощь (Дана) гармонизирует планеты через поступки. Меркурию подходит поддержка образования: книги, наставничество, помощь в учёбе. Сатурну, который сейчас в 8-м от Луны, подходят забота о пожилых людях и регулярная практическая помощь без ожидания благодарности.</p><p>Как мягкий символический якорь можно выделить среду, день Меркурия, для письменной работы и планирования. Это не обязательный ритуал, а способ напомнить себе о собственной главной опоре.</p>
+          <p>Осознанная помощь (Дана) работает с планетами через поступки. Меркурию подходит поддержка образования: книги, наставничество, помощь в учёбе. Сатурну, который сейчас идёт по 8-му знаку от Луны, подходят забота о пожилых людях и регулярная практическая помощь без ожидания благодарности.</p><p>Оставьте среду, день Меркурия, для письменной работы и планирования. Это символический якорь, обязательным ритуалом он не считается.</p>
           
         </div>
         <div class="topic-block">
-          <h3 class="topic-heading">Важная памятка о драгоценных камнях</h3>
+          <h3 class="topic-heading">Памятка о драгоценных камнях</h3>
           <div class="indicator-pill">Ратна-Упайя: только после очной оценки</div>
-          <p>В этом отчёте камни сознательно не подбираются. Подбор астрологических камней требует индивидуальной очной оценки функциональной роли планеты и противопоказаний. Пример из вашей карты: Юпитер экзальтирован, но для Лагны Девы он управляет 4-м и 7-м домами и по классическим правилам считается функционально сложной планетой. Поэтому «камень Юпитера» по одному лишь факту экзальтации покупать не стоит. Не покупайте камни только по положению знака.</p>
+          <p>В этом отчёте камни сознательно не подбираются: подбор требует очной оценки функциональной роли планеты и противопоказаний. Пример из вашей карты: Юпитер экзальтирован, но для Лагны Девы он управляет 4-м и 7-м домами и по классическим правилам считается функционально сложной планетой. Поэтому камень Юпитера по одному факту экзальтации покупать не стоит, как и любой камень только по положению знака.</p>
           
         </div>
       </section>
@@ -1636,7 +1742,7 @@ table.data-table tr:nth-child(even) td {
            
              <div class="plan-card">
                <div class="plan-card-title">Дни 1–30 · Порядок и восстановление</div>
-               <ul><li>Зафиксировать время сна и вечерний час тишины без экранов.</li><li>Собрать в одном месте все текущие обязательства, договоры и сроки — опора для периода дхайи Сатурна.</li><li>Выбрать одну профессиональную цель подпериода Меркурия на ближайшие полгода.</li></ul>
+               <ul><li>Зафиксировать время сна и вечерний час тишины без экранов.</li><li>Собрать в одном месте все текущие обязательства, договоры и сроки: на этот список вы опираетесь в период дхайи Сатурна.</li><li>Выбрать одну профессиональную цель подпериода Меркурия на ближайшие полгода.</li></ul>
              </div>
              <div class="plan-card">
                <div class="plan-card-title">Дни 31–60 · Собственный голос</div>
@@ -1644,11 +1750,38 @@ table.data-table tr:nth-child(even) td {
              </div>
              <div class="plan-card">
                <div class="plan-card-title">Дни 61–90 · Люди и итоги</div>
-               <ul><li>Восстановить связь с 3–5 людьми из профессионального круга (11-й дом) и предложить им конкретную совместную идею.</li><li>Оценить, какие дела дают энергию, а какие забирают, и отказаться хотя бы от одного лишнего обязательства.</li><li>Наметить план к переходу в подпериод Кету (с конца июля 2028): что важно завершить заранее.</li></ul>
+               <ul><li>Восстановить связь с 3–5 людьми из профессионального круга (11-й дом) и предложить им конкретную совместную идею.</li><li>Оценить, какие дела дают силы, а какие забирают, и отказаться хотя бы от одного лишнего обязательства.</li><li>Наметить план к переходу в подпериод Кету (с конца июля 2028): что важно завершить заранее.</li></ul>
              </div>
          </div>
        </section>
-    <section class="chapter">
+    <section class="chapter tech-notes">
+         <div class="chapter-header">
+           <div class="chapter-num">Приложение</div>
+           <h2 class="chapter-title">Технические примечания</h2>
+         </div>
+         <div class="tech-notes-list">
+           <div class="tech-note">
+             <div class="tech-note-heading">Время рождения</div>
+             <p class="tech-note-text">18 июня 1991 года, 14:25, Москва (UTC+03:00). Уровень точности A: время указано с точностью до минуты. Источник записи времени (свидетельство, выписка) в заказе не назван.</p>
+           </div>
+           <div class="tech-note">
+             <div class="tech-note-heading">Устойчивость к ошибке времени</div>
+             <p class="tech-note-text">Карта пересчитана со сдвигом времени рождения в обе стороны. Лагна D1 остаётся в Деве при ошибке до получаса. Лагна D10 (Стрелец) сохраняется при рождении с 14:14 до 14:31. Лагна D9 (Рак) сохраняется с 14:08 до 14:27; с 14:28 она переходит во Лев, и выводы главы 4 о Лагне D9 нужно пересмотреть. Солнце стоит на 3°00&#39; Близнецов, на границе частей D10: в 14:24 и позже оно в Раке, раньше в Близнецах. Луна в D10 при рождении раньше 13:58 переходит из Овна в Рыбы. Остальные планеты в D9 и D10 знак не меняют при рождении с 14:08 до 14:31.</p>
+           </div>
+           <div class="tech-note">
+             <div class="tech-note-heading">Параметры расчёта</div>
+             <p class="tech-note-text">Аянамша Лахири, 23,7378° (23°44&#39;); дома по целым знакам (Whole Sign); истинные лунные узлы; эфемериды Swiss Ephemeris.</p>
+           </div>
+           <div class="tech-note">
+             <div class="tech-note-heading">Дата отсчёта</div>
+             <p class="tech-note-text">Транзиты, текущие периоды и план на 90 дней рассчитаны на 6 декабря 2026 года.</p>
+           </div>
+           <div class="tech-note">
+             <div class="tech-note-heading">Не рассчитано</div>
+             <p class="tech-note-text">Численная сила планет по классической шестичастной системе в расчёт не входит. Сила планет в отчёте оценена по знаку, дому, сожжению, аспектам и баллам Аштакаварги.</p>
+           </div></div>
+       </section>
+    <section class="chapter glossary-section">
          <div class="chapter-header">
            <div class="chapter-num">Справочник</div>
            <h2 class="chapter-title">Краткий глоссарий терминов</h2>
@@ -1659,7 +1792,10 @@ table.data-table tr:nth-child(even) td {
                <span class="glossary-term">Лагна (Асцендент):</span> Восходящий знак на восточном горизонте в момент рождения; от него отсчитываются все 12 домов карты.
              </div>
              <div class="glossary-item">
-               <span class="glossary-term">Лагнеш:</span> Управитель восходящего знака, главный «дирижёр» карты; в вашей карте это Меркурий.
+               <span class="glossary-term">Лагнеш:</span> Управитель восходящего знака и главная планета карты; у вас это Меркурий.
+             </div>
+             <div class="glossary-item">
+               <span class="glossary-term">Кендры:</span> Угловые дома карты: 1-й, 4-й, 7-й и 10-й.
              </div>
              <div class="glossary-item">
                <span class="glossary-term">Накшатра:</span> Одно из 27 лунных созвездий; накшатра Луны описывает эмоциональный архетип и запускает систему периодов.
@@ -1668,10 +1804,10 @@ table.data-table tr:nth-child(even) td {
                <span class="glossary-term">Навамша (D9):</span> Дробная карта зрелости личности, внутреннего стержня и партнёрства.
              </div>
              <div class="glossary-item">
-               <span class="glossary-term">Дашамша (D10):</span> Дробная карта профессиональной реализации и общественной роли.
+               <span class="glossary-term">Дашамша (D10):</span> Дробная карта профессии и общественной роли.
              </div>
              <div class="glossary-item">
-               <span class="glossary-term">Атмакарака и Каракамша:</span> Атмакарака — планета с наибольшим градусом в знаке, главный урок души; Каракамша — её знак в карте D9.
+               <span class="glossary-term">Атмакарака и Каракамша:</span> Атмакарака: планета с наибольшим градусом в знаке, главный урок души. Каракамша: знак Атмакараки в карте D9.
              </div>
              <div class="glossary-item">
                <span class="glossary-term">Сожжение (Аста):</span> Положение планеты слишком близко к Солнцу: её качества работают, но легко перегреваются или уходят в тень.
@@ -1680,20 +1816,27 @@ table.data-table tr:nth-child(even) td {
                <span class="glossary-term">Экзальтация и падение:</span> Знаки наибольшей и наименьшей естественной силы планеты; падение описывает задачу развития, а не слабость человека.
              </div>
              <div class="glossary-item">
+               <span class="glossary-term">Раджа-йога и Дхана-йога:</span> Сочетания управителей сильных домов: Раджа-йога связана с положением и признанием, Дхана-йога с накоплением ресурсов.
+             </div>
+             <div class="glossary-item">
                <span class="glossary-term">Вимшоттари Даша:</span> 120-летний цикл планетных периодов (Махадаша) и подпериодов (Антардаша), показывающий, какие темы карты включаются в конкретное время.
              </div>
              <div class="glossary-item">
                <span class="glossary-term">Дхайя (аштама-Шани):</span> Транзит Сатурна в 4-м или 8-м знаке от натальной Луны; период проверки структуры, короче Саде-Сати.
              </div>
              <div class="glossary-item">
-               <span class="glossary-term">Аштакаварга:</span> Система баллов (бинду), показывающая, насколько каждый знак карты поддержан планетами; средний уровень — около 28 бинду.
+               <span class="glossary-term">Аштакаварга:</span> Система баллов (бинду), которая показывает, насколько каждый знак карты поддержан планетами; средний уровень около 28 бинду на знак.
              </div>
              <div class="glossary-item">
-               <span class="glossary-term">Упайи:</span> Мягкие практики, привычки и поступки, помогающие проживать сложные акценты карты конструктивно.
+               <span class="glossary-term">Бхиннаштакаварга:</span> Личная таблица одной планеты, от 0 до 8 бинду на знак; 4 бинду считаются средним уровнем, ниже 4 поддержка транзита слабая.
+             </div>
+             <div class="glossary-item">
+               <span class="glossary-term">Упайи:</span> Мягкие практики, привычки и поступки, которые помогают проживать сложные места карты.
              </div>
          </div>
        </section>
-    <div class="upsell-box">
+    <div class="closing-block">
+      <div class="upsell-box">
          <div class="section-eyebrow">Продолжение работы</div>
          <h3 style="margin-bottom: 4px;">Следующий шаг для углубления</h3>
          <p style="margin: 0 0 8px 0; font-size: 9.2pt;">Натальная карта показывает ваш личный фундамент. Когда захочется увидеть динамику в союзе или планировать год, выберите подходящее продолжение:</p>
@@ -1716,9 +1859,9 @@ table.data-table tr:nth-child(even) td {
            Напишите в Telegram для подбора удобного формата продолжения. · @jyotish_studio_example · https://jyotish-studio.example
          </div>
        </div>
-
-    <div class="disclaimer-box">
-      <strong>Важное примечание:</strong> Данный отчёт составлен на основе традиционной системы ведической астрологии Джйотиш и носит информационно-консультативный характер. Астрологический анализ описывает склонности, ресурсные периоды и зоны внимания, но не заменяет медицинскую диагностику, психотерапию, юридическую или инвестиционную консультацию. Все жизненные решения принимаются вами свободно и осознанно.
+      <div class="disclaimer-box">
+        <strong>Важное примечание:</strong> Данный отчёт составлен на основе традиционной системы ведической астрологии Джйотиш и носит информационно-консультативный характер. Астрологический анализ описывает склонности, ресурсные периоды и зоны внимания, но не заменяет медицинскую диагностику, психотерапию, юридическую или инвестиционную консультацию. Все жизненные решения принимаются вами свободно и осознанно.
+      </div>
     </div>
   </main>
 </body>

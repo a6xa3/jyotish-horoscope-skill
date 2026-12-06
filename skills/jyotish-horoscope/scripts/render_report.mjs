@@ -137,11 +137,11 @@ function buildNorthIndianSvg(ascSignNum, planets, isD9 = false, centerLabel = 'D
         `  <text x="200" y="57" text-anchor="middle" font-size="8.5" font-weight="700" letter-spacing="0.8" fill="var(--accent)" font-family="Segoe UI, Arial, sans-serif">ЛАГНА</text>`
       );
       lines.push(
-        `  <text x="200" y="${cfg.signY}" text-anchor="middle" font-size="10.5" font-weight="700" fill="var(--text-muted)" font-family="Segoe UI, Arial, sans-serif">${hData.signNum} · ${esc(SIGN_SHORT_RU[hData.signNum] || '')}</text>`
+        `  <text x="200" y="${cfg.signY}" text-anchor="middle" font-size="12" font-weight="700" fill="var(--text-muted)" font-family="Segoe UI, Arial, sans-serif">${hData.signNum} · ${esc(SIGN_SHORT_RU[hData.signNum] || '')}</text>`
       );
     } else {
       lines.push(
-        `  <text x="${cfg.signX}" y="${cfg.signY}" text-anchor="middle" font-size="10" font-weight="600" fill="var(--text-muted)" font-family="Segoe UI, Arial, sans-serif">${hData.signNum}</text>`
+        `  <text x="${cfg.signX}" y="${cfg.signY}" text-anchor="middle" font-size="12" font-weight="700" fill="var(--text-muted)" font-family="Segoe UI, Arial, sans-serif">${hData.signNum}</text>`
       );
     }
 
@@ -150,11 +150,11 @@ function buildNorthIndianSvg(ascSignNum, planets, isD9 = false, centerLabel = 'D
       for (let i = 0; i < hData.items.length; i += cfg.maxPerRow) {
         rows.push(hData.items.slice(i, i + cfg.maxPerRow).join('  '));
       }
-      const lineHeight = 13;
+      const lineHeight = 15.5; // labels print at ~7 pt on a 71 mm chart box
       const startY = cfg.textY - ((rows.length - 1) * lineHeight) / 2;
       rows.forEach((rowText, idx) => {
         lines.push(
-          `  <text x="${cfg.textX}" y="${Math.round(startY + idx * lineHeight)}" text-anchor="middle" font-size="10.5" font-weight="700" fill="var(--text-main)" font-family="Segoe UI, Arial, sans-serif">${esc(rowText)}</text>`
+          `  <text x="${cfg.textX}" y="${Math.round(startY + idx * lineHeight)}" text-anchor="middle" font-size="13" font-weight="700" fill="var(--text-main)" font-family="Segoe UI, Arial, sans-serif">${esc(rowText)}</text>`
         );
       });
     }
@@ -219,8 +219,8 @@ function renderAshtakavargaHeatmap(chart) {
     const houseLabel = row.house ? `<span class="av-house-muted">${esc(row.house)} дом</span>` : '';
     return `
       <tr>
-        <td><div class="av-sign-cell"><span>${esc(sym)} ${esc(row.sign_ru)}</span>${houseLabel}</div></td>
-        <td><div class="av-heat-cell" style="background: rgba(224, 96, 86, ${alpha});">${esc(b)}</div></td>
+        <td><div class="av-sign-cell"><span><span class="av-sign-glyph">${esc(sym)}&#xFE0E;</span>${esc(row.sign_ru)}</span>${houseLabel}</div></td>
+        <td><div class="av-heat-cell" style="background: rgba(154, 114, 40, ${alpha}); background: color-mix(in srgb, var(--accent) ${Math.round(alpha * 100)}%, transparent);">${esc(b)}</div></td>
       </tr>`;
   }).join('');
 
@@ -362,6 +362,75 @@ function renderElementsAndTransitsWidget(chart) {
     </div>`;
 }
 
+const TECH_NOTES_TITLE = 'Технические примечания';
+const MONTHS_RU = ['января', 'февраля', 'марта', 'апреля', 'мая', 'июня', 'июля', 'августа', 'сентября', 'октября', 'ноября', 'декабря'];
+const AYANAMSA_RU = { Lahiri: 'Лахири', Raman: 'Раман', KP: 'Кришнамурти (KP)', Krishnamurti: 'Кришнамурти (KP)' };
+const HOUSES_RU = { WholeSign: 'целыми знаками (Whole Sign): знак и дом совпадают', Placidus: 'Плацидус', Equal: 'равнодомная' };
+const NODES_RU = { True: 'истинные (True Node)', Mean: 'средние (Mean Node)' };
+const SOURCES_RU = { swisseph: 'Swiss Ephemeris', 'swiss ephemeris': 'Swiss Ephemeris' };
+const CONFIDENCE_NOTES_RU = {
+  A: 'категория A: время известно с точностью до минут, поэтому используются Лагна, Навамша (D9) и карта профессии (D10).',
+  B: 'категория B: время приблизительное, поэтому выводы по Лагне и дробным картам даны с оговорками.',
+  C: 'категория C: время неизвестно, поэтому разбор построен от Луны (Чандра-Лагна), а дома от Асцендента и D9 не используются.'
+};
+
+function formatDateRu(iso) {
+  const m = /^(\d{4})-(\d{2})-(\d{2})/.exec(String(iso || ''));
+  return m ? `${Number(m[3])} ${MONTHS_RU[Number(m[2]) - 1]} ${m[1]}` : String(iso || '');
+}
+
+// content.technical_notes: {title?, items:[{heading,text}|string]} or a plain array; missing or empty -> minimal block from chart.meta + subject.
+function technicalNotes(chart, content) {
+  const raw = content.technical_notes;
+  if (raw && (Array.isArray(raw) || Array.isArray(raw.items))) {
+    const items = (Array.isArray(raw) ? raw : raw.items)
+      .map((it) => (typeof it === 'string' ? { heading: '', text: it } : { heading: it.heading || '', text: it.text || '' }))
+      .filter((it) => it.text);
+    if (items.length) return { title: (!Array.isArray(raw) && raw.title) || TECH_NOTES_TITLE, items, auto: false };
+  }
+  const meta = chart.meta || {};
+  const subject = chart.subject || {};
+  const conf = subject.time_confidence || 'A';
+  const items = [];
+  const when = [formatDateRu(subject.birth_date),subject.birth_time ? `${subject.birth_time}${subject.utc_offset ? ` (UTC${subject.utc_offset})` : ''}` : 'время не указано', subject.birth_place]
+    .filter(Boolean).join(', ');
+  items.push({ heading: 'Время рождения', text: `${when}; ${CONFIDENCE_NOTES_RU[conf] || `категория ${conf}.`}` });
+  const params = [];
+  if (meta.ayanamsa) params.push(`аянамша ${AYANAMSA_RU[meta.ayanamsa] || meta.ayanamsa}${meta.ayanamsa_value_deg ? ` (${Number(meta.ayanamsa_value_deg).toFixed(4)}°)` : ''}`);
+  if (meta.house_system) params.push(`дома ${HOUSES_RU[meta.house_system] || meta.house_system}`);
+  if (meta.node_type) params.push(`лунные узлы ${NODES_RU[meta.node_type] || meta.node_type}`);
+  if (meta.source) params.push(`эфемериды ${SOURCES_RU[String(meta.source).toLowerCase()] || meta.source}`);
+  items.push({
+    heading: 'Параметры расчёта',
+    text: params.length ? `Сидерический зодиак; ${params.join('; ')}.` : 'Параметры расчёта не переданы вместе с картой.'
+  });
+  const ref = meta.reference_date || chart.transits?.reference_date;
+  if (ref) items.push({ heading: 'Дата отсчёта', text: `Транзиты и текущие периоды даш рассчитаны на ${formatDateRu(ref)}.` });
+  const missing = [];
+  if (!Array.isArray(chart.shadbala) || !chart.shadbala.length) missing.push('Шадбала (сила планет в рупах)');
+  if (!chart.ashtakavarga) missing.push('Аштакаварга (баллы поддержки по знакам)');
+  if (missing.length) {
+    items.push({ heading: 'Не рассчитано', text: `${missing.join('; ')}: этих показателей нет в проверенном расчёте, и в отчёте они не приводятся.` });
+  }
+  return { title: TECH_NOTES_TITLE, items, auto: true };
+}
+
+function renderTechNotes(chart, content) {
+  const tn = technicalNotes(chart, content);
+  const rows = tn.items.map((it) => `
+           <div class="tech-note">
+             ${it.heading ? `<div class="tech-note-heading">${esc(it.heading)}</div>` : '<div class="tech-note-heading"></div>'}
+             <p class="tech-note-text">${esc(it.text)}</p>
+           </div>`).join('');
+  return `<section class="chapter tech-notes">
+         <div class="chapter-header">
+           <div class="chapter-num">Приложение</div>
+           <h2 class="chapter-title">${esc(tn.title)}</h2>
+         </div>
+         <div class="tech-notes-list">${rows}</div>
+       </section>`;
+}
+
 function renderHtml(chart, content, brand, cssText) {
   const theme = brand.theme || 'ivory_gold';
   const subject = chart.subject || {};
@@ -428,11 +497,14 @@ function renderHtml(chart, content, brand, cssText) {
       </tr>`;
   }).join('');
 
-  const dashaRows = (dashas.timeline_3_5_years || []).map((d) => `
+  const subperiods = dashas.timeline_3_5_years || [];
+  // The calculator's default theme only repeats the row label («Период X — подпериод Y»); print the column only when a real theme is given.
+  const showTheme = subperiods.some((d) => d.theme && !/^Период \S+ — подпериод \S+$/.test(d.theme));
+  const dashaRows = subperiods.map((d) => `
     <tr>
       <td><strong>${esc(d.mahadasha)} / ${esc(d.antardasha)}</strong></td>
-      <td>${esc(d.start)} — ${esc(d.end)}</td>
-      <td>${esc(d.theme)}</td>
+      <td>${esc(d.start)} — ${esc(d.end)}</td>${showTheme ? `
+      <td>${esc(d.theme)}</td>` : ''}
     </tr>`).join('');
 
   const yogasHtml = (chart.yogas && chart.yogas.length)
@@ -491,7 +563,7 @@ function renderHtml(chart, content, brand, cssText) {
     : '';
 
   const glossaryHtml = (content.glossary && content.glossary.length)
-    ? `<section class="chapter">
+    ? `<section class="chapter glossary-section">
          <div class="chapter-header">
            <div class="chapter-num">Справочник</div>
            <h2 class="chapter-title">Краткий глоссарий терминов</h2>
@@ -638,19 +710,6 @@ function renderHtml(chart, content, brand, cssText) {
         <tbody>${planetRows}</tbody>
       </table>
 
-      ${dashaRows ? `
-        <table class="data-table">
-          <thead>
-            <tr>
-              <th>Период (Махадаша / Антардаша)</th>
-              <th>Даты</th>
-              <th>Ключевая тема периода</th>
-            </tr>
-          </thead>
-          <tbody>${dashaRows}</tbody>
-        </table>` : ''}
-
-      ${yogasHtml}
     </section>
 
     <section class="infographic-page">
@@ -658,6 +717,21 @@ function renderHtml(chart, content, brand, cssText) {
       <h2 style="font-size: 15pt; margin-bottom: 10px;">Сила планет, домов и ритмы времени</h2>
       ${renderElementsAndTransitsWidget(chart)}
       ${renderDashaTimeline(chart)}
+      ${dashaRows ? `
+        <div class="subperiods">
+          <div class="section-eyebrow">Подпериоды текущей Махадаши</div>
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>Период (Махадаша / Антардаша)</th>
+                <th>Даты</th>${showTheme ? `
+                <th>Ключевая тема периода</th>` : ''}
+              </tr>
+            </thead>
+            <tbody>${dashaRows}</tbody>
+          </table>
+        </div>` : ''}
+      ${yogasHtml}
       ${(() => {
         const avHtml = renderAshtakavargaHeatmap(chart);
         const sbHtml = renderShadbalaChart(chart);
@@ -670,11 +744,13 @@ function renderHtml(chart, content, brand, cssText) {
 
     ${chaptersHtml}
     ${planHtml}
+    ${renderTechNotes(chart, content)}
     ${glossaryHtml}
-    ${upsellHtml}
-
-    <div class="disclaimer-box">
-      <strong>Важное примечание:</strong> ${esc(brand.disclaimer_text || '')}
+    <div class="closing-block">
+      ${upsellHtml}
+      <div class="disclaimer-box">
+        <strong>Важное примечание:</strong> ${esc(brand.disclaimer_text || '')}
+      </div>
     </div>
   </main>
 </body>
@@ -700,16 +776,80 @@ function findBrowserExecutable() {
   return null;
 }
 
+// Placeholder and template debris that must never reach the client (checked on rendered text, not on the source).
+const ARTEFACT_PATTERNS = [
+  ['undefined', /undefined/],
+  ['NaN', /\bNaN\b/],
+  ['[object', /\[object/],
+  ['$1', /\$\d/],
+  ['{{', /\{\{/],
+  ['null', /(?<![\p{L}\p{N}_])null(?![\p{L}\p{N}_])/u],
+  // The old calculator placeholder («Заполните текущие транзиты…»); a bare «Заполните» or «Расчётная» is ordinary Russian.
+  ['Заполните текущие', /Заполните текущие/]
+];
+
+function htmlToText(html) {
+  return html
+    .replace(/<style[\s\S]*?<\/style>/gi, ' ')
+    .replace(/<script[\s\S]*?<\/script>/gi, ' ')
+    .replace(/<[^>]+>/g, ' ')
+    .replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&quot;/g, '"').replace(/&#39;/g, "'").replace(/&amp;/g, '&')
+    .replace(/\s+/g, ' ');
+}
+
+function findArtefacts(text) {
+  const hits = [];
+  for (const [label, re] of ARTEFACT_PATTERNS) {
+    const m = new RegExp(re.source, re.flags.includes('g') ? re.flags : re.flags + 'g');
+    for (const found of text.matchAll(m)) {
+      const at = found.index;
+      hits.push(`«${label}»: …${text.slice(Math.max(0, at - 40), at + 40).trim()}…`);
+      if (hits.length > 20) return hits;
+    }
+  }
+  return hits;
+}
+
+function loadTierRange(tiersPath, tierId) {
+  if (!tierId) return { warning: 'В content.json нет tier_id: число страниц не с чем сравнить.' };
+  const tiers = readJson(tiersPath).tiers || [];
+  const tier = tiers.find((t) => t.id === tierId);
+  if (!tier) return { warning: `Тариф «${tierId}» не найден в ${tiersPath}: число страниц не с чем сравнить.` };
+  const m = /^\s*(\d+)\s*[-–]\s*(\d+)\s*$/.exec(String(tier.target_pages || ''));
+  if (!m) return { warning: `У тарифа «${tierId}» нет понятного target_pages («${tier.target_pages}»).` };
+  return { min: Number(m[1]), max: Number(m[2]) };
+}
+
+// Chrome/Edge write every page as its own uncompressed "/Type /Page" object (checked against pypdf in tests/test_render.py).
+// shortcut: PDFs with compressed object streams would count 0 here; then the count is reported as unknown.
+function countPdfPages(filePath) {
+  const s = fs.readFileSync(filePath).toString('latin1');
+  return (s.match(/\/Type\s*\/Page(?![A-Za-z])/g) || []).length || null;
+}
+
+function removeStalePdf(absPdfPath) {
+  try {
+    fs.rmSync(absPdfPath, { force: true });
+  } catch (err) {
+    console.error(`Не удалось удалить старый PDF ${absPdfPath} (${err.code || err.message}). Скорее всего, он открыт в программе просмотра: закройте его и запустите сборку снова.`);
+    process.exit(4);
+  }
+}
+
 function main() {
   const args = process.argv.slice(2);
-  if (args.length < 4) {
-    console.error('Использование: node scripts/render_report.mjs <chart.json> <content.json> <brand.json> <output.html> [--pdf <output.pdf>]');
+  const valueFlags = ['--pdf', '--tiers'];
+  const positional = args.filter((a, i) => !a.startsWith('--') && !valueFlags.includes(args[i - 1]));
+  if (positional.length < 4) {
+    console.error('Использование: node scripts/render_report.mjs <chart.json> <content.json> <brand.json> <output.html> [--pdf <output.pdf>] [--tiers <product_tiers.json>] [--allow-page-count]');
     process.exit(1);
   }
 
-  const [chartPath, contentPath, brandPath, outputHtmlPath] = args;
-  const pdfIdx = args.indexOf('--pdf');
-  const outputPdfPath = pdfIdx !== -1 ? args[pdfIdx + 1] : null;
+  const [chartPath, contentPath, brandPath, outputHtmlPath] = positional;
+  const flagValue = (name) => (args.indexOf(name) !== -1 ? args[args.indexOf(name) + 1] : null);
+  const outputPdfPath = flagValue('--pdf');
+  const tiersPath = path.resolve(flagValue('--tiers') || path.join(ROOT_DIR, 'config', 'product_tiers.json'));
+  const allowPageCount = args.includes('--allow-page-count');
 
   const chart = readJson(path.resolve(chartPath));
   const content = readJson(path.resolve(contentPath));
@@ -725,30 +865,67 @@ function main() {
   fs.writeFileSync(absHtmlPath, html, 'utf8');
   console.log(`HTML отчёт сохранён: ${absHtmlPath}`);
 
-  if (outputPdfPath) {
-    const browser = findBrowserExecutable();
-    if (!browser) {
-      console.error('Chrome/Edge не найден для печати PDF. Откройте HTML в браузере и сохраните в PDF, либо задайте CHROME_PATH.');
-      process.exit(2);
-    }
-    const absPdfPath = path.resolve(outputPdfPath);
-    fs.mkdirSync(path.dirname(absPdfPath), { recursive: true });
-    const fileUrl = 'file:///' + absHtmlPath.replace(/\\/g, '/');
+  const absPdfPath = outputPdfPath ? path.resolve(outputPdfPath) : null;
+  const artefacts = findArtefacts(htmlToText(html));
+  if (artefacts.length) {
+    if (absPdfPath) removeStalePdf(absPdfPath);
+    console.error(`ОШИБКА: в тексте отчёта остались служебные фрагменты (${artefacts.length}). PDF не собран, исправьте content.json или chart.json:`);
+    for (const h of artefacts) console.error(`  - ${h}`);
+    process.exit(5);
+  }
 
+  if (!absPdfPath) return;
+  const browser = findBrowserExecutable();
+  if (!browser) {
+    console.error('Chrome/Edge не найден для печати PDF. Откройте HTML в браузере и сохраните в PDF, либо задайте CHROME_PATH.');
+    process.exit(2);
+  }
+  fs.mkdirSync(path.dirname(absPdfPath), { recursive: true });
+  removeStalePdf(absPdfPath);
+  const startedMs = Date.now();
+  const fileUrl = 'file:///' + absHtmlPath.replace(/\\/g, '/');
+
+  try {
     execFileSync(
       browser,
-      [
-        '--headless=new',
-        '--disable-gpu',
-        '--no-sandbox',
-        '--no-pdf-header-footer',
-        `--print-to-pdf=${absPdfPath}`,
-        fileUrl
-      ],
+      ['--headless=new', '--disable-gpu', '--no-sandbox', '--no-pdf-header-footer', `--print-to-pdf=${absPdfPath}`, fileUrl],
       { stdio: 'pipe' }
     );
-    const stat = fs.statSync(absPdfPath);
-    console.log(`PDF отчёт сохранён: ${absPdfPath} (${stat.size} байт)`);
+  } catch (err) {
+    console.error(`Браузер завершился с ошибкой при печати PDF: ${err.message}`);
+  }
+  // 2 s slack: some filesystems store mtime with coarse resolution.
+  if (!fs.existsSync(absPdfPath) || fs.statSync(absPdfPath).mtimeMs < startedMs - 2000) {
+    console.error(`ОШИБКА: PDF ${absPdfPath} не записан. Скорее всего, файл открыт в программе просмотра: закройте его и запустите сборку снова.`);
+    process.exit(4);
+  }
+  const stat = fs.statSync(absPdfPath);
+  console.log(`PDF отчёт сохранён: ${absPdfPath} (${stat.size} байт)`);
+
+  const pages = countPdfPages(absPdfPath);
+  const range = loadTierRange(tiersPath, content.tier_id);
+  if (pages === null) {
+    console.warn('ПРЕДУПРЕЖДЕНИЕ: не удалось посчитать страницы PDF, проверьте их число вручную (scripts/check_report.py).');
+    return;
+  }
+  if (range.warning) {
+    console.log(`Страниц: ${pages}`);
+    if (allowPageCount) {
+      console.warn(`ПРЕДУПРЕЖДЕНИЕ: ${range.warning} Флаг --allow-page-count: сборка не остановлена.`);
+      return;
+    }
+    console.error(`ОШИБКА: ${range.warning} Без нормы тарифа объём не проверен: укажите tier_id из config/product_tiers.json или запустите с --allow-page-count.`);
+    process.exit(3);
+  }
+  console.log(`Страниц: ${pages} (норма тарифа ${range.min}–${range.max})`);
+  if (pages < range.min || pages > range.max) {
+    const msg = `${pages < range.min ? 'меньше' : 'больше'} нормы тарифа «${content.tier_id}» (${range.min}–${range.max}): в PDF ${pages} стр.`;
+    if (allowPageCount) {
+      console.warn(`ПРЕДУПРЕЖДЕНИЕ: страниц ${msg} Флаг --allow-page-count: сборка не остановлена.`);
+      return;
+    }
+    console.error(`ОШИБКА: страниц ${msg} PDF записан, но отдавать его клиенту нельзя: доработайте объём текста или запустите с --allow-page-count, если отклонение согласовано.`);
+    process.exit(3);
   }
 }
 

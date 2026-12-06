@@ -1,0 +1,128 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://jyotish-horoscope-skill/schemas/report_content.schema.json",
+  "title": "content.json — клиентский текст отчёта Джйотиш",
+  "description": "Структура, которую читают scripts/render_report.mjs и scripts/generate_pdf.py. Обязательны tier_id и массив chapters; остальное рендерится, если присутствует. Неизвестные ключи верхнего уровня допускаются и игнорируются рендерерами.",
+  "type": "object",
+  "required": ["tier_id", "chapters"],
+  "additionalProperties": true,
+  "properties": {
+    "tier_id": {
+      "type": "string",
+      "minLength": 1,
+      "description": "id тарифа из config/product_tiers.json; по нему проверяется число страниц (target_pages). Без него или с неизвестным id сборка и check_report.py останавливаются (код 3 и 1), если не передан --allow-page-count."
+    },
+    "report_title": { "type": "string", "description": "Заголовок на обложке и в <title>." },
+    "report_subtitle": { "type": "string" },
+    "generated_date": { "type": "string", "description": "Дата выпуска, печатается на обложке как есть (обычно YYYY-MM-DD)." },
+    "time_accuracy_banner": { "type": "string", "description": "Плашка о точности времени рождения над кратким резюме." },
+    "quick_summary": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "headline": { "type": "string" },
+        "superpower": { "type": "string" },
+        "growth_zone": { "type": "string" },
+        "year_focus": { "type": "string" },
+        "key_bullets": { "type": "array", "items": { "type": "string" } }
+      }
+    },
+    "chapters": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": ["title", "sections"],
+        "additionalProperties": false,
+        "properties": {
+          "id": { "type": "string" },
+          "number": { "type": ["string", "integer"], "description": "Печатается как «Глава N»." },
+          "title": { "type": "string", "minLength": 1 },
+          "lead": { "type": "string" },
+          "sections": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": ["heading", "paragraphs"],
+              "additionalProperties": false,
+              "properties": {
+                "heading": { "type": "string", "minLength": 1 },
+                "indicator_badge": { "type": "string" },
+                "paragraphs": { "type": "array", "items": { "type": "string", "minLength": 1 } },
+                "callout": {
+                  "type": "object",
+                  "required": ["text"],
+                  "additionalProperties": false,
+                  "properties": {
+                    "type": { "enum": ["advice", "warning"], "description": "warning — жёлтая плашка, иначе обычная." },
+                    "title": { "type": "string" },
+                    "text": { "type": "string", "minLength": 1 }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "plan_90_days": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["phase", "actions"],
+        "additionalProperties": false,
+        "properties": {
+          "phase": { "type": "string", "minLength": 1 },
+          "actions": { "type": "array", "items": { "type": "string", "minLength": 1 } }
+        }
+      }
+    },
+    "technical_notes": {
+      "description": "Блок «Технические примечания» после плана на 90 дней и перед глоссарием. Если ключа нет, рендерер строит минимальный блок сам из chart.meta и chart.subject.",
+      "oneOf": [
+        {
+          "type": "object",
+          "required": ["items"],
+          "additionalProperties": false,
+          "properties": {
+            "title": { "type": "string", "minLength": 1 },
+            "items": { "$ref": "#/$defs/tech_note_items" }
+          }
+        },
+        { "$ref": "#/$defs/tech_note_items" }
+      ]
+    },
+    "glossary": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["term", "meaning"],
+        "additionalProperties": false,
+        "properties": {
+          "term": { "type": "string", "minLength": 1 },
+          "meaning": { "type": "string", "minLength": 1 }
+        }
+      }
+    }
+  },
+  "$defs": {
+    "tech_note_items": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "oneOf": [
+          { "type": "string", "minLength": 1 },
+          {
+            "type": "object",
+            "required": ["heading", "text"],
+            "additionalProperties": false,
+            "properties": {
+              "heading": { "type": "string", "minLength": 1 },
+              "text": { "type": "string", "minLength": 1 }
+            }
+          }
+        ]
+      }
+    }
+  }
+}

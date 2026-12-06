@@ -62,7 +62,7 @@
 
 @page {
   size: A4;
-  margin: 18mm 16mm 18mm 16mm;
+  margin: 18mm 20mm 18mm 20mm;
   @bottom-left {
     content: attr(data-footer);
     font-family: "Segoe UI", "DejaVu Sans", Arial, sans-serif;
@@ -94,8 +94,8 @@ body {
   background: var(--bg-page);
   color: var(--text-main);
   font-family: "Segoe UI", "Inter", "DejaVu Sans", Arial, sans-serif;
-  font-size: 10pt;
-  line-height: 1.54;
+  font-size: 10.5pt;
+  line-height: 1.6;
   -webkit-print-color-adjust: exact;
   print-color-adjust: exact;
 }
@@ -104,6 +104,13 @@ h1, h2, h3, .serif {
   font-family: Georgia, "PT Serif", "DejaVu Serif", "Times New Roman", serif;
   color: var(--text-main);
   margin-top: 0;
+  text-wrap: balance;
+}
+
+/* Russian hyphenation where the engine has a dictionary; pretty wrapping avoids one-word last lines. */
+p, li, .tech-note-text, .glossary-item {
+  hyphens: auto;
+  text-wrap: pretty;
 }
 
 /* Cover Page */
@@ -229,9 +236,9 @@ h1, h2, h3, .serif {
 
 .accuracy-banner {
   background: var(--bg-tint);
-  border-left: 4px solid var(--accent);
+  border: 1px solid var(--border);
   padding: 10px 14px;
-  border-radius: 0 6px 6px 0;
+  border-radius: 6px;
   font-size: 9.2pt;
   margin-bottom: 16px;
 }
@@ -303,8 +310,6 @@ h1, h2, h3, .serif {
   /* The passport (heading, panchanga, D1/D9) fits one page; starting it fresh keeps the heading with the charts. */
   break-before: page;
   page-break-before: always;
-  page-break-after: always;
-  break-after: page;
 }
 
 .charts-grid {
@@ -338,13 +343,16 @@ h1, h2, h3, .serif {
 
 .chart-svg {
   width: 100%;
-  max-width: 265px;
+  max-width: 300px;
   height: auto;
   display: block;
   margin: 0 auto;
 }
 
+/* Section labels and the h2 of the passport / infographics travel with what follows them. */
+.section-eyebrow,
 .charts-section h2,
+.infographic-page h2,
 .panchanga-bar {
   break-after: avoid;
   page-break-after: avoid;
@@ -402,7 +410,7 @@ table.data-table td {
 }
 
 table.data-table tr:nth-child(even) td {
-  background: #fafafa;
+  background: var(--bg-card);
 }
 
 .tag {
@@ -417,7 +425,7 @@ table.data-table tr:nth-child(even) td {
 
 /* Chapters */
 .chapter {
-  margin-bottom: 20px;
+  margin-bottom: 26px;
 }
 
 .chapter-header {
@@ -497,16 +505,23 @@ table.data-table tr:nth-child(even) td {
 
 .callout {
   background: var(--bg-callout-advice);
-  border-left: 3.5px solid var(--border-callout-advice);
+  border: 1px solid var(--border);
   padding: 9px 12px;
-  border-radius: 0 6px 6px 0;
+  border-radius: 6px;
   margin: 8px 0 12px 0;
   break-inside: avoid;
 }
 
 .callout.warning {
   background: var(--bg-callout-warn);
-  border-left-color: var(--border-callout-warn);
+}
+
+.callout .callout-title {
+  color: var(--border-callout-advice);
+}
+
+.callout.warning .callout-title {
+  color: var(--border-callout-warn);
 }
 
 .callout-title {
@@ -554,6 +569,12 @@ table.data-table tr:nth-child(even) td {
 }
 
 /* Glossary, Upsell & Disclaimer */
+/* The reference part opens a page: a glossary heading with two terms at a page foot reads as an accident. */
+.glossary-section {
+  break-before: page;
+  page-break-before: always;
+}
+
 .glossary-grid {
   display: grid;
   grid-template-columns: repeat(2, 1fr);
@@ -571,6 +592,36 @@ table.data-table tr:nth-child(even) td {
 .glossary-term {
   font-weight: 700;
   color: var(--accent-strong);
+}
+
+/* Technical notes: a quiet reference table, label column + text, hairline rules like the glossary. */
+.tech-notes-list {
+  margin-bottom: 16px;
+}
+
+.tech-note {
+  display: grid;
+  grid-template-columns: 34mm 1fr;
+  gap: 0 6mm;
+  padding: 6px 0 7px 0;
+  border-bottom: 1px solid var(--border);
+  break-inside: avoid;
+  page-break-inside: avoid;
+}
+
+.tech-note-heading {
+  font-size: 8.8pt;
+  font-weight: 700;
+  color: var(--accent-strong);
+  line-height: 1.4;
+}
+
+.tech-note-text {
+  margin: 0;
+  font-size: 8.8pt;
+  line-height: 1.5;
+  color: var(--text-main);
+  font-variant-numeric: tabular-nums;
 }
 
 .upsell-box {
@@ -603,6 +654,12 @@ table.data-table tr:nth-child(even) td {
   margin-bottom: 3px;
 }
 
+/* Upsell and disclaimer travel together, so the disclaimer never opens a page on its own. */
+.closing-block {
+  break-inside: avoid;
+  page-break-inside: avoid;
+}
+
 .disclaimer-box {
   border-top: 1px solid var(--border);
   padding-top: 10px;
@@ -615,10 +672,19 @@ table.data-table tr:nth-child(even) td {
    Infographic Dashboard Widgets (Ashtakavarga, Shadbala, Dasha, Elements)
    ========================================================================== */
 
+/* The analytics block flows into the chapters: a forced break after it left half-empty pages. Only each card stays whole. */
 .infographic-page {
   margin-bottom: 18px;
-  page-break-after: always;
-  break-after: page;
+}
+
+.subperiods {
+  margin-bottom: 12px;
+  break-inside: avoid;
+  page-break-inside: avoid;
+}
+
+.subperiods .data-table {
+  margin-bottom: 0;
 }
 
 .infographic-card {
@@ -682,13 +748,19 @@ table.data-table tr:nth-child(even) td {
 
 .av-table td {
   padding: 2.5px 6px;
-  border-bottom: 1px solid #f0ece5;
+  border-bottom: 1px solid var(--bg-tint);
 }
 
 .av-sign-cell {
   display: flex;
   align-items: center;
   justify-content: space-between;
+}
+
+.av-sign-glyph {
+  font-family: "Segoe UI Symbol", "DejaVu Sans", sans-serif;
+  color: var(--accent-strong);
+  margin-right: 3px;
 }
 
 .av-house-muted {
@@ -740,7 +812,7 @@ table.data-table tr:nth-child(even) td {
 }
 
 .sb-track {
-  background: #f1f3f5;
+  background: var(--bg-tint);
   border-radius: 999px;
   height: 9px;
   overflow: hidden;
@@ -816,8 +888,6 @@ table.data-table tr:nth-child(even) td {
 .dasha-balance-note {
   font-size: 8.4pt;
   color: var(--text-muted);
-  border-left: 2.5px solid var(--border);
-  padding-left: 8px;
   margin-bottom: 8px;
 }
 
@@ -846,7 +916,7 @@ table.data-table tr:nth-child(even) td {
 }
 
 .dt-track {
-  background: #ededed;
+  background: var(--bg-tint);
   border-radius: 999px;
   height: 9px;
   overflow: hidden;
@@ -857,13 +927,15 @@ table.data-table tr:nth-child(even) td {
 .dt-fill {
   height: 100%;
   border-radius: 999px;
-  background: #8a8f98;
+  background: var(--text-muted);
+  opacity: 0.55;
   -webkit-print-color-adjust: exact;
   print-color-adjust: exact;
 }
 
 .dt-row.active .dt-fill {
   background: var(--accent);
+  opacity: 1;
 }
 
 .dt-dates {
@@ -899,7 +971,7 @@ table.data-table tr:nth-child(even) td {
 
 .el-track {
   height: 6px;
-  background: #eceae4;
+  background: var(--bg-tint);
   border-radius: 999px;
   overflow: hidden;
   -webkit-print-color-adjust: exact;
@@ -933,7 +1005,7 @@ table.data-table tr:nth-child(even) td {
 
 .planet-pill {
   display: inline-block;
-  background: #18181b;
+  background: var(--accent-strong);
   color: #ffffff;
   font-size: 7.4pt;
   font-weight: 700;

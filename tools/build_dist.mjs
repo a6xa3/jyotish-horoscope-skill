@@ -25,16 +25,20 @@ const CLAUDE_SKILL_FILES = [
   'config/product_tiers.json',
   'schemas/reading_request.schema.json',
   'schemas/jyotish_chart.schema.json',
+  'schemas/report_content.schema.json',
   'references/01-intake-and-verification.md',
   'references/02-jyotish-analysis-framework.md',
   'references/03-report-structure-and-copy.md',
   'references/04-commercial-qa-and-ethics.md',
   'references/05-pdf-design-and-rendering.md',
+  'references/06-russian-copy-style.md',
   'templates/report-styles.css',
   'scripts/generate_pdf.py',
   'scripts/calculate_chart_swisseph.py',
   'scripts/verify_chart.py',
   'scripts/render_report.mjs',
+  'scripts/lint_copy.py',
+  'scripts/check_report.py',
   'modules/ROADMAP.md',
   'modules/synastry/MODULE_SPEC.md',
   'modules/family/MODULE_SPEC.md'
@@ -46,11 +50,13 @@ const KNOWLEDGE_BUNDLE_FILES = [
   { path: 'references/03-report-structure-and-copy.md', title: '3. Структура отчёта, тарифы и редакционные правила' },
   { path: 'references/04-commercial-qa-and-ethics.md', title: '4. Коммерческий QA-чеклист, этика, Упайи и апселл' },
   { path: 'references/05-pdf-design-and-rendering.md', title: '5. Дизайн PDF и сборка отчёта' },
-  { path: 'config/product_tiers.json', title: '6. Линейка тарифов (product_tiers.json)', lang: 'json' },
-  { path: 'config/brand_profile.example.json', title: '7. Профиль бренда по умолчанию (brand_profile.example.json)', lang: 'json' },
-  { path: 'schemas/jyotish_chart.schema.json', title: '8. Схема верифицированной карты (jyotish_chart.schema.json)', lang: 'json' },
-  { path: 'modules/synastry/MODULE_SPEC.md', title: '9. Модуль совместимости пары (synastry)' },
-  { path: 'modules/family/MODULE_SPEC.md', title: '10. Модуль семейного анализа (family)' }
+  { path: 'references/06-russian-copy-style.md', title: '6. Русский текст отчёта без нейросетевой манеры' },
+  { path: 'config/product_tiers.json', title: '7. Линейка тарифов (product_tiers.json)', lang: 'json' },
+  { path: 'config/brand_profile.example.json', title: '8. Профиль бренда по умолчанию (brand_profile.example.json)', lang: 'json' },
+  { path: 'schemas/jyotish_chart.schema.json', title: '9. Схема верифицированной карты (jyotish_chart.schema.json)', lang: 'json' },
+  { path: 'schemas/report_content.schema.json', title: '10. Схема клиентского текста (report_content.schema.json)', lang: 'json' },
+  { path: 'modules/synastry/MODULE_SPEC.md', title: '11. Модуль совместимости пары (synastry)' },
+  { path: 'modules/family/MODULE_SPEC.md', title: '12. Модуль семейного анализа (family)' }
 ];
 
 function writeZipPosix(entries, outputZipPath) {

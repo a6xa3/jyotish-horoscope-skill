@@ -26,7 +26,7 @@
 1. Запрашивает у клиента **минимально необходимые данные** за одно сообщение (с честной градацией точности времени рождения `A` / `B` / `C`).
 2. Исключает астрологические галлюцинации через **Шлюз точности расчётов**: карта считается через Swiss Ephemeris (`pyswisseph`), а присланная готовой карта (Jagannatha Hora / AstroSage / VedAstro) обязательно пересчитывается и сверяется скриптом `verify_chart.py` — пометка «verified» сама по себе проверкой не считается.
 3. Проводит **глубокий 10-слойный разбор Джйотиш** (Сидерический зодиак, Аянамша Лахири, дома «Знак = Дом» / Whole Sign).
-4. Редактирует текст на **понятном русском языке** (без эффекта Барнума, без запугивания, с формулой *Показатель → Жизнь → Шаг*) и прогоняет его через **12-пунктовый коммерческий QA-чеклист**.
+4. Редактирует текст на **понятном русском языке** (без эффекта Барнума, без запугивания, с формулой *Показатель → Жизнь → Шаг*), вычищает нейросетевую манеру по правилам `references/06-russian-copy-style.md` с проверкой линтером `lint_copy.py` и прогоняет отчёт через **12-пунктовый коммерческий QA-чеклист**.
 5. Автоматически собирает **эстетичный PDF-отчёт** с векторными Североиндийскими картами D1 и D9, таблицами планет и Даш, планом на 90 дней, глоссарием, дисклеймером и воронкой допродаж.
 6. Изначально спроектирован с модульным заделом под **совместимость пары (синастрию)** и **семейный анализ**.
 
@@ -53,7 +53,7 @@ jyotish-horoscope-skill/
 │   │   └── jyotish_chart.schema.json      # Каноническая схема верифицированной карты
 │   ├── references/                        # Методика: опрос, 10 слоёв Джйотиш, стиль, QA, дизайн PDF
 │   ├── templates/report-styles.css        # Печатные стили A4 (3 темы)
-│   ├── scripts/                           # calculate_chart_swisseph.py, verify_chart.py, generate_pdf.py, render_report.mjs
+│   ├── scripts/                           # calculate_chart_swisseph.py, verify_chart.py, lint_copy.py, check_report.py, generate_pdf.py, render_report.mjs
 │   └── modules/                           # ROADMAP, synastry/MODULE_SPEC.md, family/MODULE_SPEC.md
 ├── adapters/                              # Адаптеры веб-платформ (ChatGPT / Claude / Gemini)
 ├── dist/                                  # Готовые пакеты быстрого старта (.zip, bundle, .py, prompt)
@@ -84,6 +84,9 @@ uv run --no-project --python 3.11 --with pyswisseph --with tzdata python skills/
 
 # Сверка присланной карты (Путь B): код 0 — совпадает, 1 — расхождения, 2 — проверить нельзя
 uv run --no-project --python 3.11 --with pyswisseph --with tzdata python skills/jyotish-horoscope/scripts/verify_chart.py chart.json --tz Europe/Moscow --ref-date 2026-12-06
+
+# Проверка клиентского текста на нейросетевую манеру: код 0 — жёстких запретов нет, 1 — есть (с JSON-путём и цитатой)
+uv run --no-project --python 3.11 python -I skills/jyotish-horoscope/scripts/lint_copy.py content.json
 
 # Тесты (tests/)
 uv run --no-project --python 3.11 --with pyswisseph --with tzdata --with pytest --with jsonschema python -I -m pytest tests

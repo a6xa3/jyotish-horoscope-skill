@@ -77,3 +77,9 @@ def test_sample_content_states_key_chart_facts():
     assert chart["transits"]["sade_sati_status"] == "dhaiya_8" and "не Саде-Сати" in text
     assert load(SAMPLE_CONTENT)["tier_id"] == "full_natal"
     assert "Шадбал" not in text  # шадбала не считается калькулятором
+
+
+def test_chatgpt_instructions_fit_the_8000_char_limit():
+    # OpenAI counts characters, not bytes: Cyrillic is 2 bytes in UTF-8, so `wc -c` (or `wc -m` in a C locale) overstates it.
+    text = (ROOT / "adapters" / "chatgpt" / "system-instructions.md").read_text(encoding="utf-8")
+    assert len(text) < 8000, len(text)
