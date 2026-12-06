@@ -305,6 +305,9 @@ h1, h2, h3, .serif {
 /* Passport: SVG Charts & Tables */
 .charts-section {
   margin-bottom: 20px;
+  /* The passport (heading, panchanga, D1/D9) fits one page; starting it fresh keeps the heading with the charts. */
+  break-before: page;
+  page-break-before: always;
   page-break-after: always;
   break-after: page;
 }
@@ -344,6 +347,12 @@ h1, h2, h3, .serif {
   height: auto;
   display: block;
   margin: 0 auto;
+}
+
+.charts-section h2,
+.panchanga-bar {
+  break-after: avoid;
+  page-break-after: avoid;
 }
 
 .panchanga-bar {
@@ -468,6 +477,22 @@ table.data-table tr:nth-child(even) td {
   margin-bottom: 6px;
   font-weight: 600;
   break-after: avoid;
+}
+
+/* break-after has no effect on inline-level boxes: render the pill as a shrink-to-fit block so it stays with the first paragraph. */
+.topic-block .indicator-pill {
+  display: table;
+}
+
+.topic-heading,
+.indicator-pill {
+  page-break-after: avoid;
+}
+
+.topic-block p,
+.chapter-lead {
+  orphans: 3;
+  widows: 3;
 }
 
 .topic-block p {
