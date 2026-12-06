@@ -1,0 +1,22 @@
+{
+  "$schema": "https://anthropic.com/claude-code/marketplace.schema.json",
+  "name": "jyotish-horoscope-marketplace",
+  "description": "Official marketplace catalog for the Jyotish Horoscope commercial AI skill plugin.",
+  "owner": {
+    "name": "a6xa3",
+    "email": "dev@luskanov.com"
+  },
+  "plugins": [
+    {
+      "name": "jyotish-horoscope",
+      "description": "Commercial Jyotish (Vedic astrology) horoscope analyzer and PDF report builder with North Indian D1/D9 SVG charts.",
+      "version": "1.1.0",
+      "author": {
+        "name": "a6xa3",
+        "email": "dev@luskanov.com"
+      },
+      "source": "./",
+      "repository": "https://github.com/a6xa3/jyotish-horoscope-skill"
+    }
+  ]
+}

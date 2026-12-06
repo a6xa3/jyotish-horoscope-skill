@@ -1,28 +1,39 @@
-# Установка навыка в Gemini (Gemini Gems и Antigravity)
+# Установка навыка в Gemini (Gemini CLI, Antigravity и Gemini Gems)
 
-## Вариант 1. Google Gemini Gems (веб-интерфейс Gemini)
+## Вариант 1. Gemini CLI — установка одной командой
+
+Репозиторий содержит [`../../gemini-extension.json`](../../gemini-extension.json), [`../../GEMINI.md`](../../GEMINI.md) и папку `skills/jyotish-horoscope/`:
+```bash
+gemini extensions install https://github.com/a6xa3/jyotish-horoscope-skill
+```
+Или только как Agent Skill:
+```bash
+gemini skills install https://github.com/a6xa3/jyotish-horoscope-skill.git
+```
+
+## Вариант 2. Antigravity — установка как плагина
+
+Репозиторий содержит корневой манифест [`../../plugin.json`](../../plugin.json):
+- **macOS / Linux:**
+  ```bash
+  git clone https://github.com/a6xa3/jyotish-horoscope-skill ~/.gemini/config/plugins/jyotish-horoscope
+  ```
+- **Windows (PowerShell):**
+  ```powershell
+  git clone https://github.com/a6xa3/jyotish-horoscope-skill "$env:USERPROFILE\.gemini\config\plugins\jyotish-horoscope"
+  ```
+- Либо через универсальный установщик: `npx skills add a6xa3/jyotish-horoscope-skill -a antigravity`.
+
+Агент автоматически увидит навык, подключит справочники из `skills/jyotish-horoscope/references/` и через `skills/jyotish-horoscope/scripts/render_report.mjs` + Chrome Headless соберёт готовый брендированный `.pdf`.
+
+## Вариант 3. Google Gemini Gems (веб-интерфейс Gemini)
 
 1. Откройте **Gemini** → **Менеджер Gem-ботов (Gem manager)** → **Создать Gem (New Gem)**.
 2. **Название:** `Джйотиш Мастер · Коммерческие гороскопы`.
 3. **Инструкции (Instructions):** вставьте содержимое [`gem-instructions.md`](gem-instructions.md).
-4. **Знания (Knowledge / Add files):** прикрепите файлы проекта:
-   - `SKILL.md`
-   - `references/01-intake-and-verification.md`
-   - `references/02-jyotish-analysis-framework.md`
-   - `references/03-report-structure-and-copy.md`
-   - `references/04-commercial-qa-and-ethics.md`
-   - `references/05-pdf-design-and-rendering.md`
-   - `config/brand_profile.example.json` *(ваш профиль студии)*
-   - `config/product_tiers.json`
-   - `schemas/jyotish_chart.schema.json`
-   - `modules/synastry/MODULE_SPEC.md` и `modules/family/MODULE_SPEC.md`
+4. **Знания (Knowledge / Add files):** прикрепите [`../../dist/jyotish-knowledge-bundle.md`](../../dist/jyotish-knowledge-bundle.md) (или файлы из `skills/jyotish-horoscope/`).
 5. Нажмите **Сохранить (Save)**.
-6. Если веб-версия Gem не имеет прямого скачивания PDF из локального скрипта, попросите Gem сгенерировать `content.json` + `chart.json` (или готовый HTML-файл с CSS и SVG-картами), после чего локально превратите их в PDF одной командой:
+6. Если веб-версия Gem не отдаёт PDF напрямую, попросите Gem сгенерировать `chart.json` + `content.json`, а локально соберите PDF одной командой:
    ```powershell
-   node scripts/render_report.mjs chart.json content.json config/brand_profile.example.json report.html --pdf report.pdf
+   node skills/jyotish-horoscope/scripts/render_report.mjs chart.json content.json skills/jyotish-horoscope/config/brand_profile.example.json report.html --pdf report.pdf
    ```
-
-## Вариант 2. Antigravity (локальная агентская среда — полный автомат)
-
-1. Откройте папку `jyotish-horoscope-skill` как рабочую область (workspace) в Antigravity или скопируйте её в `~/.agents/skills/jyotish-horoscope`.
-2. Агент автоматически увидит `SKILL.md`, подключит нужные справочники из `references/` и через `scripts/render_report.mjs` + Chrome Headless (или `scripts/generate_pdf.py`) соберёт готовый брендированный `.pdf` прямо на вашем компьютере.

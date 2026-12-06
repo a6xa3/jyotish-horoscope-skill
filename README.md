@@ -1,11 +1,28 @@
 # Навык «Джйотиш: персональный гороскоп и PDF-отчёт»
 
-> **Быстрый старт за 1 минуту (Claude / ChatGPT / Gemini):** пошаговая инструкция в [`QUICKSTART.md`](QUICKSTART.md) и готовые пакеты в папке [`dist/`](dist/) (а также в разделе [Releases](https://github.com/a6xa3/jyotish-horoscope-skill/releases)):
-> - **Claude (Skills):** загрузите [`dist/jyotish-horoscope-claude-skill.zip`](dist/jyotish-horoscope-claude-skill.zip) в *Settings → Capabilities → Skills*.
-> - **ChatGPT (Custom GPT / Projects):** вставьте [`adapters/chatgpt/system-instructions.md`](adapters/chatgpt/system-instructions.md) и прикрепите 2 файла: [`dist/jyotish-knowledge-bundle.md`](dist/jyotish-knowledge-bundle.md) + [`dist/jyotish_pdf_builder.py`](dist/jyotish_pdf_builder.py).
-> - **Обычный чат ChatGPT / Claude / Gemini:** скопируйте [`dist/jyotish-one-shot-prompt.md`](dist/jyotish-one-shot-prompt.md) и прикрепите 2 файла из `dist/` выше.
+## Установка в 1 команду (CLI-харнесы, плагины и IDE)
 
-Коммерчески готовый кроссплатформенный проект ИИ-навыка для **ChatGPT**, **Claude** и **Gemini** (включая Antigravity), который:
+Репозиторий оформлен по единому мультихарнес-стандарту (`skills/jyotish-horoscope/` + нативные манифесты для **Codex**, **Claude Code**, **Gemini CLI**, **Cursor** и **Antigravity**):
+
+| Харнес / Платформа | Команда установки |
+| --- | --- |
+| **Универсально (`skills.sh`)** *(Codex, Claude Code, Cursor, Gemini CLI, Antigravity, Copilot, Windsurf, Cline, OpenCode)* | `npx skills add a6xa3/jyotish-horoscope-skill` |
+| **OpenAI Codex CLI (плагин)** | `codex plugin marketplace add a6xa3/jyotish-horoscope-skill` → затем в Codex: `/plugins` → `jyotish-horoscope` *(или `npx skills add a6xa3/jyotish-horoscope-skill -a codex`)* |
+| **Claude Code (плагин)** | `/plugin marketplace add a6xa3/jyotish-horoscope-skill` и затем `/plugin install jyotish-horoscope@jyotish-horoscope-marketplace` |
+| **Gemini CLI (расширение / навык)** | `gemini extensions install https://github.com/a6xa3/jyotish-horoscope-skill` *(или `gemini skills install https://github.com/a6xa3/jyotish-horoscope-skill.git`)* |
+| **Cursor** | `npx skills add a6xa3/jyotish-horoscope-skill -a cursor` *(или через `.cursor-plugin/marketplace.json`)* |
+| **Antigravity** | macOS/Linux: `git clone https://github.com/a6xa3/jyotish-horoscope-skill ~/.gemini/config/plugins/jyotish-horoscope` · Windows PowerShell: `git clone https://github.com/a6xa3/jyotish-horoscope-skill "$env:USERPROFILE\.gemini\config\plugins\jyotish-horoscope"` *(или `npx skills add a6xa3/jyotish-horoscope-skill -a antigravity`)* |
+
+> **Веб-версии за 1 минуту (Claude.ai / ChatGPT / Gemini Gems):** подробная пошаговая инструкция в [`QUICKSTART.md`](QUICKSTART.md) и готовые файлы в [`dist/`](dist/) и [Releases](https://github.com/a6xa3/jyotish-horoscope-skill/releases):
+> - **Claude.ai (Skills):** загрузите [`dist/jyotish-horoscope-claude-skill.zip`](dist/jyotish-horoscope-claude-skill.zip) в *Settings → Capabilities → Skills*.
+> - **ChatGPT (Custom GPT / Projects):** вставьте [`adapters/chatgpt/system-instructions.md`](adapters/chatgpt/system-instructions.md) и прикрепите [`dist/jyotish-knowledge-bundle.md`](dist/jyotish-knowledge-bundle.md) + [`dist/jyotish_pdf_builder.py`](dist/jyotish_pdf_builder.py).
+> - **Обычный чат:** скопируйте [`dist/jyotish-one-shot-prompt.md`](dist/jyotish-one-shot-prompt.md) и прикрепите 2 файла из `dist/` выше.
+
+---
+
+## Что умеет навык
+
+Коммерчески готовый проект ИИ-навыка, который:
 1. Запрашивает у клиента **минимально необходимые данные** за одно сообщение (с честной градацией точности времени рождения `A` / `B` / `C`).
 2. Исключает астрологические галлюцинации через **Шлюз точности расчётов** (Swiss Ephemeris `pyswisseph` или верифицированная карта из Jagannatha Hora / AstroSage / VedAstro).
 3. Проводит **глубокий 10-слойный разбор Джйотиш** (Сидерический зодиак, Аянамша Лахири, дома «Знак = Дом» / Whole Sign).
@@ -19,46 +36,40 @@
 
 ```text
 jyotish-horoscope-skill/
-├── SKILL.md                               # Точка входа (стандарт Agent Skills)
-├── README.md                              # Обзор, быстрый старт и архитектура
-├── config/
-│   ├── brand_profile.example.json         # White-label профиль студии/астролога (темы, контакты, апселл)
-│   └── product_tiers.json                 # Линейка тарифов (express, full_natal, vip_deep + заделы)
-├── schemas/
-│   ├── reading_request.schema.json        # Универсальный запрос (subjects[]: 1..N)
-│   └── jyotish_chart.schema.json          # Каноническая схема верифицированной карты
-├── references/
-│   ├── 01-intake-and-verification.md      # Минимальный опрос, уровни A/B/C, часовые пояса, расчёт
-│   ├── 02-jyotish-analysis-framework.md   # 10 слоёв Джйотиш + таблица 12 Лагн по БПХШ
-│   ├── 03-report-structure-and-copy.md    # Структура глав, редактура, схема content.json
-│   ├── 04-commercial-qa-and-ethics.md     # 12-пунктовый QA, этика, безопасные Упайи, допродажи
-│   └── 05-pdf-design-and-rendering.md     # Темы, типографика, SVG-карты, команды сборки PDF
-├── adapters/
-│   ├── chatgpt/                           # Custom GPT (<8000 симв.) + ChatGPT Projects
-│   ├── claude/                            # Claude Skills (.zip) + Claude Projects
-│   └── gemini/                            # Gemini Gems + Antigravity
-├── templates/
-│   └── report-styles.css                  # Печатные стили A4 (3 темы: ivory_gold, midnight_cosmos, minimal_sand)
-├── scripts/
-│   ├── calculate_chart_swisseph.py        # Точный расчёт карты на pyswisseph (Лахири, D1/D9/D10, Даши)
-│   ├── generate_pdf.py                    # Python-сборщик PDF (WeasyPrint / ReportLab fallback + HTML)
-│   └── render_report.mjs                  # Zero-dependency Node.js рендер HTML + PDF через Chrome/Edge
-├── modules/
-│   ├── ROADMAP.md                         # План развития продуктовой линейки
-│   ├── synastry/MODULE_SPEC.md            # Спецификация совместимости пары (Аштакута 36, Куджа-доша, D9)
-│   └── family/MODULE_SPEC.md              # Спецификация семейного разбора (2–6 человек, дети, циклы)
-└── examples/
-    ├── sample_chart.json                  # Эталонная верифицированная карта (Лагна Весы)
-    └── sample_report_content.json         # Образец коммерческого текста отчёта
+├── plugin.json                            # Манифест плагина Antigravity
+├── gemini-extension.json                  # Манифест расширения Gemini CLI
+├── GEMINI.md                              # Контекстный указатель Gemini CLI
+├── .claude-plugin/                        # Манифесты Claude Code (plugin.json + marketplace.json)
+├── .codex-plugin/                         # Манифест OpenAI Codex CLI (plugin.json)
+├── .agents/plugins/                       # Каталог маркетплейса OpenAI Codex CLI
+├── .cursor-plugin/                        # Манифесты Cursor (plugin.json + marketplace.json)
+├── skills/jyotish-horoscope/              # Единое ядро навыка (Agent Skills standard)
+│   ├── SKILL.md                           # Точка входа навыка
+│   ├── config/
+│   │   ├── brand_profile.example.json     # White-label профиль студии/астролога
+│   │   └── product_tiers.json             # Тарифы (express, full_natal, vip_deep + заделы)
+│   ├── schemas/
+│   │   ├── reading_request.schema.json    # Универсальный запрос (subjects[]: 1..N)
+│   │   └── jyotish_chart.schema.json      # Каноническая схема верифицированной карты
+│   ├── references/                        # Методика: опрос, 10 слоёв Джйотиш, стиль, QA, дизайн PDF
+│   ├── templates/report-styles.css        # Печатные стили A4 (3 темы)
+│   ├── scripts/                           # calculate_chart_swisseph.py, generate_pdf.py, render_report.mjs
+│   └── modules/                           # ROADMAP, synastry/MODULE_SPEC.md, family/MODULE_SPEC.md
+├── adapters/                              # Адаптеры веб-платформ (ChatGPT / Claude / Gemini)
+├── dist/                                  # Готовые пакеты быстрого старта (.zip, bundle, .py, prompt)
+├── tools/build_dist.mjs                   # Сборщик пакетов dist/ из skills/jyotish-horoscope/
+├── examples/                              # Демо-карта, контент, HTML и PDF-превью
+├── QUICKSTART.md                          # Пошаговый гайд для CLI и веб-версий
+└── README.md
 ```
 
 ---
 
-## Быстрый старт по платформам
+## Веб-адаптеры
 
-- **ChatGPT (Custom GPT / Projects):** инструкция в [`adapters/chatgpt/setup-guide.md`](adapters/chatgpt/setup-guide.md), промпт в [`adapters/chatgpt/system-instructions.md`](adapters/chatgpt/system-instructions.md).
-- **Claude (Claude Skills / Projects):** инструкция в [`adapters/claude/setup-guide.md`](adapters/claude/setup-guide.md), промпт в [`adapters/claude/project-instructions.md`](adapters/claude/project-instructions.md).
-- **Gemini / Antigravity:** инструкция в [`adapters/gemini/setup-guide.md`](adapters/gemini/setup-guide.md), промпт в [`adapters/gemini/gem-instructions.md`](adapters/gemini/gem-instructions.md).
+- **ChatGPT (Custom GPT / Projects):** [`adapters/chatgpt/setup-guide.md`](adapters/chatgpt/setup-guide.md) и [`adapters/chatgpt/system-instructions.md`](adapters/chatgpt/system-instructions.md).
+- **Claude (Claude.ai Skills / Projects):** [`adapters/claude/setup-guide.md`](adapters/claude/setup-guide.md) и [`adapters/claude/project-instructions.md`](adapters/claude/project-instructions.md).
+- **Gemini (Gems / Antigravity):** [`adapters/gemini/setup-guide.md`](adapters/gemini/setup-guide.md) и [`adapters/gemini/gem-instructions.md`](adapters/gemini/gem-instructions.md).
 
 ---
 
@@ -66,18 +77,22 @@ jyotish-horoscope-skill/
 
 ### Через Node.js + Chrome/Edge (без установки библиотек)
 ```powershell
-node scripts/render_report.mjs examples/sample_chart.json examples/sample_report_content.json config/brand_profile.example.json examples/sample_preview.html --pdf examples/sample_preview.pdf
+node skills/jyotish-horoscope/scripts/render_report.mjs examples/sample_chart.json examples/sample_report_content.json skills/jyotish-horoscope/config/brand_profile.example.json examples/sample_preview.html --pdf examples/sample_preview.pdf
 ```
 
 ### Через Python (WeasyPrint или ReportLab)
 ```bash
-python scripts/generate_pdf.py examples/sample_chart.json examples/sample_report_content.json config/brand_profile.example.json examples/sample_preview.pdf
+python skills/jyotish-horoscope/scripts/generate_pdf.py examples/sample_chart.json examples/sample_report_content.json skills/jyotish-horoscope/config/brand_profile.example.json examples/sample_preview.pdf
 ```
 
 ---
 
 ## Как адаптировать проект под продажи
 
-1. Скопируйте [`config/brand_profile.example.json`](config/brand_profile.example.json) в `config/brand_profile.json` и впишите название своей студии, Telegram/сайт, выберите тему (`ivory_gold`, `midnight_cosmos` или `minimal_sand`) и настройте блок допродаж.
-2. Настройте тарифную линейку в [`config/product_tiers.json`](config/product_tiers.json) (`express`, `full_natal`, `vip_deep`).
-3. Когда будете готовы запускать **совместимость пары** или **семейный гороскоп**, опирайтесь на готовые спецификации [`modules/synastry/MODULE_SPEC.md`](modules/synastry/MODULE_SPEC.md) и [`modules/family/MODULE_SPEC.md`](modules/family/MODULE_SPEC.md) — единые схемы `reading_request.schema.json` и `jyotish_chart.schema.json` уже поддерживают массив из 2–6 участников.
+1. Скопируйте [`skills/jyotish-horoscope/config/brand_profile.example.json`](skills/jyotish-horoscope/config/brand_profile.example.json) в `skills/jyotish-horoscope/config/brand_profile.json` и впишите название своей студии, Telegram/сайт, выберите тему (`ivory_gold`, `midnight_cosmos` или `minimal_sand`) и настройте блок допродаж.
+2. Пересоберите дистрибутивы для `dist/` командой:
+   ```bash
+   node tools/build_dist.mjs
+   ```
+3. Настройте тарифную линейку в [`skills/jyotish-horoscope/config/product_tiers.json`](skills/jyotish-horoscope/config/product_tiers.json).
+4. Когда будете готовы запускать **совместимость пары** или **семейный гороскоп**, используйте готовые спецификации [`skills/jyotish-horoscope/modules/synastry/MODULE_SPEC.md`](skills/jyotish-horoscope/modules/synastry/MODULE_SPEC.md) и [`skills/jyotish-horoscope/modules/family/MODULE_SPEC.md`](skills/jyotish-horoscope/modules/family/MODULE_SPEC.md).

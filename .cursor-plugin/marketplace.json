@@ -1,0 +1,17 @@
+{
+  "name": "jyotish-horoscope-marketplace",
+  "owner": {
+    "name": "a6xa3",
+    "email": "dev@luskanov.com"
+  },
+  "metadata": {
+    "description": "Jyotish Horoscope commercial Vedic astrology skill plugin for Cursor."
+  },
+  "plugins": [
+    {
+      "name": "jyotish-horoscope",
+      "source": "./",
+      "description": "Commercial Jyotish (Vedic astrology) horoscope analyzer and PDF report builder."
+    }
+  ]
+}

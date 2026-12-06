@@ -5,7 +5,7 @@
  *   2. dist/jyotish-knowledge-bundle.md         (Single-file Knowledge bundle for ChatGPT / Claude / Gemini)
  *   3. dist/jyotish_pdf_builder.py              (Self-contained Python PDF builder with embedded CSS + brand)
  *
- * Usage: node scripts/build_dist.mjs
+ * Usage: node tools/build_dist.mjs
  */
 
 import fs from 'node:fs';
@@ -16,6 +16,7 @@ import { fileURLToPath } from 'node:url';
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 const ROOT_DIR = path.resolve(__dirname, '..');
+const SKILL_ROOT = path.join(ROOT_DIR, 'skills', 'jyotish-horoscope');
 const DIST_DIR = path.join(ROOT_DIR, 'dist');
 
 const CLAUDE_SKILL_FILES = [
@@ -128,7 +129,7 @@ function writeZipPosix(entries, outputZipPath) {
 
 function buildClaudeSkillZip() {
   const entries = CLAUDE_SKILL_FILES.map((relPath) => {
-    const absPath = path.join(ROOT_DIR, relPath);
+    const absPath = path.join(SKILL_ROOT, relPath);
     if (!fs.existsSync(absPath)) {
       throw new Error(`Missing skill file: ${relPath}`);
     }
@@ -155,7 +156,7 @@ function buildKnowledgeBundle() {
   ];
 
   for (const item of KNOWLEDGE_BUNDLE_FILES) {
-    const absPath = path.join(ROOT_DIR, item.path);
+    const absPath = path.join(SKILL_ROOT, item.path);
     const body = fs.readFileSync(absPath, 'utf8').trim();
     parts.push('---', '', `<!-- SOURCE: ${item.path} -->`, `## ${item.title}`, '');
     if (item.lang) {
@@ -171,13 +172,13 @@ function buildKnowledgeBundle() {
 }
 
 function buildStandalonePdfBuilder() {
-  const pySrc = fs.readFileSync(path.join(ROOT_DIR, 'scripts', 'generate_pdf.py'), 'utf8');
-  const cssB64 = fs.readFileSync(path.join(ROOT_DIR, 'templates', 'report-styles.css')).toString('base64');
+  const pySrc = fs.readFileSync(path.join(SKILL_ROOT, 'scripts', 'generate_pdf.py'), 'utf8');
+  const cssB64 = fs.readFileSync(path.join(SKILL_ROOT, 'templates', 'report-styles.css')).toString('base64');
 
-  const customBrand = path.join(ROOT_DIR, 'config', 'brand_profile.json');
+  const customBrand = path.join(SKILL_ROOT, 'config', 'brand_profile.json');
   const brandPath = fs.existsSync(customBrand)
     ? customBrand
-    : path.join(ROOT_DIR, 'config', 'brand_profile.example.json');
+    : path.join(SKILL_ROOT, 'config', 'brand_profile.example.json');
   const brandB64 = fs.readFileSync(brandPath).toString('base64');
 
   const outPy = pySrc
