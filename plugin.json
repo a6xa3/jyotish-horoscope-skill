@@ -1,7 +1,7 @@
 {
   "name": "jyotish-horoscope",
   "displayName": "Jyotish Horoscope",
-  "version": "1.1.0",
+  "version": "1.2.0",
   "description": "Коммерческий навык Джйотиш (ведическая астрология): минимальный сбор данных, шлюз точных расчётов и генерация PDF-отчётов с SVG-картами D1/D9.",
   "author": {
     "name": "a6xa3",

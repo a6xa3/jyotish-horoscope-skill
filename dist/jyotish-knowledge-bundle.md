@@ -88,9 +88,9 @@ python scripts/calculate_chart_swisseph.py \
 
 ### Путь B — Коммерческий поток без Python/эфемерид (ChatGPT / Claude / Gemini)
 Когда встроенный интерпретатор недоступен или не установлен `pyswisseph`, запроси у оператора/пользователя данные из проверенного калькулятора (в настройках строго **Sidereal / Lahiri / Whole Sign**):
-- **Jagannatha Hora (JHora)** — золотой стандарт для Windows/оператора;
+- **Jagannatha Hora (JHora)** — золотой стандарт для Windows/оператора (включая Шадбалу и Аштакаваргу);
 - **AstroSage.com / Kundli** или **Parashara's Light**;
-- **VedAstro.org** или **Vedic-Astro.ru**.
+- **VedAstro.org**, **Vedic-Astro.ru** или **Roxy Vedic Astrology API / MCP** (`roxyapi.com/mcp/vedic-astrology` — для автоматического получения D1/D9, Сарваштакаварги, Шадбалы и Даш).
 
 Прими от пользователя **любой** из удобных форматов:
 1. Готовый JSON по `schemas/jyotish_chart.schema.json`.
@@ -399,12 +399,14 @@ PDF-отчёт — это осязаемый коммерческий проду
 
 ---
 
-## 2. Векторные Североиндийские карты (SVG D1 и D9)
+## 2. Векторные карты и инфографика отчёта
 
-Оба рендерера (`scripts/render_report.mjs` и `scripts/generate_pdf.py`) автоматически строят **точные SVG-диаграммы Североиндийского (алмазного) стиля** размером `400 × 400` (`viewBox="0 0 400 400"`):
-- **Карта D1 (Раши):** Домом 1 (верхний центральный ромб) является знак `lagna.sign_num`; остальные 11 домов идут против часовой стрелки.
-- **Карта D9 (Навамша):** Домом 1 является знак `lagna.d9_lagna_sign_num` (не D1-Лагна!), а планеты распределяются по своим `d9_sign_num`. При `time_confidence = "C"` блок D9 автоматически скрывается и заменяется поясняющей карточкой Лунной карты (Чандра-Лагны).
-- **Обозначения в ячейке дома:** номер знака (`1`–`12`), сокращённые русские метки грах (`Сл`, `Лн`, `Мр`, `Мк`, `Юп`, `Вн`, `Ст`, `Ра`, `Ке`) и компактные маркеры состояния: `(R)` ретроградность, `↑` экзальтация, `↓` падение, `°` сожжение.
+Оба рендерера (`scripts/render_report.mjs` и `scripts/generate_pdf.py`) автоматически строят единый инфографический дашборд:
+- **Североиндийские карты D1 (Раши) и D9 (Навамша):** тонкая алмазная сетка `400 × 400`, центральная плашка с типом карты, медная метка `ЛАГНА` в Доме 1 и компактные градусы грах (`Лн 14°`, `Ст 11°ʳ`, `Мк 28°*`). Для D9 Домом 1 является `lagna.d9_lagna_sign_num`. При `time_confidence = "C"` D9 скрывается, а D1 строится от Чандра-Лагны.
+- **Баланс стихий (SVG-кольцо + прогресс-бары):** рассчитывается автоматически по знакам 9 планет D1 (Огонь, Земля, Воздух, Вода).
+- **Транзиты (Гочара) и статус Дош:** контрастные пилюли планет + цветные бейджи проверки Куджа-доши, Саде-Сати и Кала-Сарпы.
+- **Таймлайн Вимшоттари Даши:** горизонтальные пропорциональные полосы полного цикла 9 Махадаш с выделением текущего активного периода (или полосы ближайших подпериодов при отсутствии `mahadasha_cycle`).
+- **Сарваштакаварга (тепловая матрица 12 знаков, 337 Бинду) и Шадбала (6-цветные шкалы силы 7 планет в Рупах):** рендерятся **строго при наличии верифицированных чисел** в `chart.ashtakavarga` и `chart.shadbala` (выдумывать Бинду и Рупы запрещено).
 
 ---
 
@@ -825,6 +827,22 @@ python scripts/generate_pdf.py \
               "theme": { "type": "string" }
             }
           }
+        },
+        "mahadasha_cycle": {
+          "type": "array",
+          "description": "Опциональный полный цикл 9 Махадаш для визуального таймлайна.",
+          "items": {
+            "type": "object",
+            "required": ["lord", "lord_ru", "years", "start_year", "end_year"],
+            "properties": {
+              "lord": { "type": "string" },
+              "lord_ru": { "type": "string" },
+              "years": { "type": "number" },
+              "start_year": { "type": "integer" },
+              "end_year": { "type": "integer" },
+              "is_current": { "type": "boolean" }
+            }
+          }
         }
       }
     },
@@ -844,6 +862,73 @@ python scripts/generate_pdf.py \
         "jupiter_house_from_moon": { "type": ["integer", "null"] },
         "rahu_ketu_axis": { "type": "string" },
         "notes": { "type": "string" }
+      }
+    },
+    "ashtakavarga": {
+      "type": "object",
+      "description": "Опциональная верифицированная Сарваштакаварга по 12 знакам (сумма 337 Бинду).",
+      "properties": {
+        "total": { "type": "integer" },
+        "sarvashtakavarga": {
+          "type": "array",
+          "minItems": 12,
+          "maxItems": 12,
+          "items": {
+            "type": "object",
+            "required": ["sign_num", "sign_ru", "bindus"],
+            "properties": {
+              "sign_num": { "type": "integer", "minimum": 1, "maximum": 12 },
+              "sign_ru": { "type": "string" },
+              "symbol": { "type": "string" },
+              "house": { "type": ["integer", "null"] },
+              "bindus": { "type": "integer", "minimum": 0, "maximum": 56 }
+            }
+          }
+        }
+      }
+    },
+    "shadbala": {
+      "type": "array",
+      "description": "Опциональная верифицированная 6-компонентная сила 7 планет (в Рупах).",
+      "items": {
+        "type": "object",
+        "required": ["code", "code_ru", "total_rupas", "required_rupas", "status", "components"],
+        "properties": {
+          "code": { "type": "string" },
+          "code_ru": { "type": "string" },
+          "symbol": { "type": "string" },
+          "rank": { "type": "integer" },
+          "total_rupas": { "type": "number" },
+          "required_rupas": { "type": "number" },
+          "status": { "type": "string", "enum": ["strong", "adequate", "low"] },
+          "status_ru": { "type": "string" },
+          "components": {
+            "type": "object",
+            "required": ["sthana", "dig", "kala", "chesta", "naisargika", "drik"],
+            "properties": {
+              "sthana": { "type": "number" },
+              "dig": { "type": "number" },
+              "kala": { "type": "number" },
+              "chesta": { "type": "number" },
+              "naisargika": { "type": "number" },
+              "drik": { "type": "number" }
+            }
+          }
+        }
+      }
+    },
+    "doshas": {
+      "type": "array",
+      "description": "Опциональный статус ключевых дош (Куджа-доша, Кала-Сарпа, Саде-Сати).",
+      "items": {
+        "type": "object",
+        "required": ["name", "status", "status_ru"],
+        "properties": {
+          "name": { "type": "string" },
+          "status": { "type": "string", "enum": ["present", "cancelled", "absent"] },
+          "status_ru": { "type": "string" },
+          "note": { "type": "string" }
+        }
       }
     }
   }

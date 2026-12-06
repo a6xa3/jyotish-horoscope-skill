@@ -12,6 +12,7 @@ import argparse
 import base64
 import html as html_lib
 import json
+import math
 import os
 import sys
 from pathlib import Path
@@ -26,6 +27,18 @@ SIGN_NAMES_RU = {
     1: "Овен", 2: "Телец", 3: "Близнецы", 4: "Рак",
     5: "Лев", 6: "Дева", 7: "Весы", 8: "Скорпион",
     9: "Стрелец", 10: "Козерог", 11: "Водолей", 12: "Рыбы",
+}
+
+SIGN_SHORT_RU = {
+    1: "Овн", 2: "Тел", 3: "Блз", 4: "Рак",
+    5: "Лев", 6: "Дев", 7: "Вес", 8: "Скр",
+    9: "Стр", 10: "Коз", 11: "Вод", 12: "Рыб",
+}
+
+SIGN_SYMBOLS = {
+    1: "♈", 2: "♉", 3: "♊", 4: "♋",
+    5: "♌", 6: "♍", 7: "♎", 8: "♏",
+    9: "♐", 10: "♑", 11: "♒", 12: "♓",
 }
 
 SHORT_PLANET_RU = {
@@ -46,18 +59,18 @@ DIGNITY_RU_MAP = {
 }
 
 HOUSE_COORDS = {
-    1:  {"signX": 200, "signY": 178, "textX": 200, "textY": 96,  "maxPerRow": 2},
-    2:  {"signX": 105, "signY": 88,  "textX": 105, "textY": 42,  "maxPerRow": 2},
-    3:  {"signX": 84,  "signY": 108, "textX": 42,  "textY": 102, "maxPerRow": 1},
-    4:  {"signX": 176, "signY": 204, "textX": 98,  "textY": 196, "maxPerRow": 2},
-    5:  {"signX": 84,  "signY": 298, "textX": 42,  "textY": 294, "maxPerRow": 1},
+    1:  {"signX": 200, "signY": 74,  "textX": 200, "textY": 122, "maxPerRow": 2},
+    2:  {"signX": 105, "signY": 84,  "textX": 105, "textY": 42,  "maxPerRow": 2},
+    3:  {"signX": 84,  "signY": 106, "textX": 44,  "textY": 100, "maxPerRow": 1},
+    4:  {"signX": 152, "signY": 204, "textX": 86,  "textY": 196, "maxPerRow": 2},
+    5:  {"signX": 84,  "signY": 296, "textX": 44,  "textY": 292, "maxPerRow": 1},
     6:  {"signX": 105, "signY": 318, "textX": 105, "textY": 356, "maxPerRow": 2},
-    7:  {"signX": 200, "signY": 226, "textX": 200, "textY": 298, "maxPerRow": 2},
+    7:  {"signX": 200, "signY": 230, "textX": 200, "textY": 304, "maxPerRow": 2},
     8:  {"signX": 295, "signY": 318, "textX": 295, "textY": 356, "maxPerRow": 2},
-    9:  {"signX": 316, "signY": 298, "textX": 358, "textY": 294, "maxPerRow": 1},
-    10: {"signX": 224, "signY": 204, "textX": 302, "textY": 196, "maxPerRow": 2},
-    11: {"signX": 316, "signY": 108, "textX": 358, "textY": 102, "maxPerRow": 1},
-    12: {"signX": 295, "signY": 88,  "textX": 295, "textY": 42,  "maxPerRow": 2},
+    9:  {"signX": 316, "signY": 296, "textX": 356, "textY": 292, "maxPerRow": 1},
+    10: {"signX": 248, "signY": 204, "textX": 314, "textY": 196, "maxPerRow": 2},
+    11: {"signX": 316, "signY": 106, "textX": 356, "textY": 100, "maxPerRow": 1},
+    12: {"signX": 295, "signY": 84,  "textX": 295, "textY": 42,  "maxPerRow": 2},
 }
 
 
@@ -79,20 +92,23 @@ def validate_inputs(chart: dict, content: dict) -> None:
 
 def format_planet_tag(planet: dict, is_d9: bool = False) -> str:
     label = planet.get("short_ru") or SHORT_PLANET_RU.get(planet.get("code", ""), "??")
-    suffix = ""
+    if is_d9:
+        r_flag = "ʳ" if planet.get("retrograde") and planet.get("code") not in ("Rahu", "Ketu") else ""
+        return f"{label}{r_flag}"
+    deg_int = round(float(planet.get("degree", 0)))
+    suffix = f" {deg_int}°"
     if planet.get("retrograde") and planet.get("code") not in ("Rahu", "Ketu"):
-        suffix += "(R)"
-    if not is_d9:
-        if planet.get("dignity") == "exalted":
-            suffix += "↑"
-        elif planet.get("dignity") == "debilitated":
-            suffix += "↓"
-        if planet.get("combust"):
-            suffix += "°"
+        suffix += "ʳ"
+    if planet.get("dignity") == "exalted":
+        suffix += "↑"
+    elif planet.get("dignity") == "debilitated":
+        suffix += "↓"
+    if planet.get("combust"):
+        suffix += "*"
     return f"{label}{suffix}"
 
 
-def build_north_indian_svg(asc_sign_num: int, planets: list, is_d9: bool = False) -> str:
+def build_north_indian_svg(asc_sign_num: int, planets: list, is_d9: bool = False, center_label: str = "D1 Раши") -> str:
     houses = {}
     for h in range(1, 13):
         sign_num = ((asc_sign_num - 1 + (h - 1)) % 12) + 1
@@ -107,34 +123,228 @@ def build_north_indian_svg(asc_sign_num: int, planets: list, is_d9: bool = False
 
     lines = [
         '<svg class="chart-svg" viewBox="0 0 400 400" xmlns="http://www.w3.org/2000/svg" role="img">',
-        '  <rect x="10" y="10" width="380" height="380" fill="var(--chart-fill)" stroke="var(--chart-stroke)" stroke-width="2.2"/>',
-        '  <line x1="10" y1="10" x2="390" y2="390" stroke="var(--chart-stroke)" stroke-width="1.5"/>',
-        '  <line x1="390" y1="10" x2="10" y2="390" stroke="var(--chart-stroke)" stroke-width="1.5"/>',
-        '  <polygon points="200,10 10,200 200,390 390,200" fill="none" stroke="var(--chart-stroke)" stroke-width="1.8"/>',
+        '  <rect x="10" y="10" width="380" height="380" rx="4" fill="var(--chart-fill)" stroke="var(--chart-stroke)" stroke-width="1.4"/>',
+        '  <line x1="10" y1="10" x2="390" y2="390" stroke="var(--chart-stroke)" stroke-width="1.1"/>',
+        '  <line x1="390" y1="10" x2="10" y2="390" stroke="var(--chart-stroke)" stroke-width="1.1"/>',
+        '  <polygon points="200,10 10,200 200,390 390,200" fill="none" stroke="var(--chart-stroke)" stroke-width="1.2"/>',
     ]
 
     for h in range(1, 13):
         cfg = HOUSE_COORDS[h]
         h_data = houses[h]
-        lines.append(
-            f'  <text x="{cfg["signX"]}" y="{cfg["signY"]}" text-anchor="middle" font-size="11" '
-            f'font-weight="700" fill="var(--accent-strong)" font-family="DejaVu Sans, Segoe UI, Arial, sans-serif">{h_data["sign_num"]}</text>'
-        )
+        if h == 1:
+            lines.append(
+                '  <text x="200" y="57" text-anchor="middle" font-size="8.5" font-weight="700" '
+                'letter-spacing="0.8" fill="var(--accent)" font-family="DejaVu Sans, Segoe UI, Arial, sans-serif">ЛАГНА</text>'
+            )
+            lines.append(
+                f'  <text x="200" y="{cfg["signY"]}" text-anchor="middle" font-size="10.5" font-weight="700" '
+                f'fill="var(--text-muted)" font-family="DejaVu Sans, Segoe UI, Arial, sans-serif">{h_data["sign_num"]} · {esc(SIGN_SHORT_RU.get(h_data["sign_num"], ""))}</text>'
+            )
+        else:
+            lines.append(
+                f'  <text x="{cfg["signX"]}" y="{cfg["signY"]}" text-anchor="middle" font-size="10" '
+                f'font-weight="600" fill="var(--text-muted)" font-family="DejaVu Sans, Segoe UI, Arial, sans-serif">{h_data["sign_num"]}</text>'
+            )
         items = h_data["items"]
         if items:
             max_r = cfg["maxPerRow"]
-            rows = [" ".join(items[i : i + max_r]) for i in range(0, len(items), max_r)]
-            line_h = 14
+            rows = ["  ".join(items[i : i + max_r]) for i in range(0, len(items), max_r)]
+            line_h = 13
             start_y = cfg["textY"] - ((len(rows) - 1) * line_h) / 2.0
             for idx, row_text in enumerate(rows):
                 y_pos = round(start_y + idx * line_h)
                 lines.append(
-                    f'  <text x="{cfg["textX"]}" y="{y_pos}" text-anchor="middle" font-size="11.5" '
-                    f'font-weight="600" fill="var(--text-main)" font-family="DejaVu Sans, Segoe UI, Arial, sans-serif">{esc(row_text)}</text>'
+                    f'  <text x="{cfg["textX"]}" y="{y_pos}" text-anchor="middle" font-size="10.5" '
+                    f'font-weight="700" fill="var(--text-main)" font-family="DejaVu Sans, Segoe UI, Arial, sans-serif">{esc(row_text)}</text>'
                 )
 
+    lines.append('  <rect x="164" y="191" width="72" height="18" rx="4" fill="var(--chart-fill)" stroke="var(--border)" stroke-width="0.8"/>')
+    lines.append(
+        f'  <text x="200" y="203.5" text-anchor="middle" font-size="9.5" font-weight="700" '
+        f'fill="var(--text-muted)" font-family="DejaVu Sans, Segoe UI, Arial, sans-serif">{esc(center_label)}</text>'
+    )
     lines.append("</svg>")
     return "\n".join(lines)
+
+
+def render_dasha_timeline(chart: dict) -> str:
+    dashas = chart.get("vimshottari_dasha") or {}
+    cycle = dashas.get("mahadasha_cycle")
+    desc = (dashas.get("birth_balance") or {}).get("description")
+    balance_note = f'<div class="dasha-balance-note">{esc(desc)}</div>' if desc else ""
+
+    rows_html = []
+    if isinstance(cycle, list) and cycle:
+        cur_lord = (dashas.get("current_mahadasha") or {}).get("lord")
+        for item in cycle:
+            active = item.get("is_current") or item.get("lord") == cur_lord
+            pct = min(100, max(12, round((float(item.get("years", 6)) / 20.0) * 100)))
+            rows_html.append(
+                f'<div class="dt-row {"active" if active else ""}">'
+                f'<div class="dt-lord">{esc(item.get("lord_ru"))}</div>'
+                f'<div class="dt-track"><div class="dt-fill" style="width: {pct}%;"></div></div>'
+                f'<div class="dt-dates">{esc(item.get("start_year"))} – {esc(item.get("end_year"))}</div></div>'
+            )
+    else:
+        tl = dashas.get("timeline_3_5_years") or []
+        if not tl:
+            return ""
+        for idx, item in enumerate(tl):
+            rows_html.append(
+                f'<div class="dt-row {"active" if idx == 0 else ""}">'
+                f'<div class="dt-lord">{esc(item.get("mahadasha"))}/{esc(item.get("antardasha"))}</div>'
+                f'<div class="dt-track"><div class="dt-fill" style="width: {78 if idx == 0 else 55}%;"></div></div>'
+                f'<div class="dt-dates">{esc(str(item.get("start", ""))[:4])} – {esc(str(item.get("end", ""))[:4])}</div></div>'
+            )
+
+    panch = chart.get("panchanga") or {}
+    return (
+        f'<div class="infographic-card">'
+        f'<div class="infographic-card-head"><h3 class="infographic-card-title">Таймлайн периодов Вимшоттари Даша</h3>'
+        f'<span class="infographic-card-meta">Накшатра Луны: {esc(panch.get("nakshatra", ""))} ({esc(panch.get("nakshatra_lord", ""))})</span></div>'
+        f'{balance_note}<div class="dasha-timeline">{"".join(rows_html)}</div></div>'
+    )
+
+
+def render_ashtakavarga_heatmap(chart: dict) -> str:
+    av = chart.get("ashtakavarga") or {}
+    rows = av.get("sarvashtakavarga")
+    if not isinstance(rows, list) or len(rows) != 12:
+        return ""
+    rows_html = []
+    for row in rows:
+        b = int(row.get("bindus", 0))
+        alpha = min(0.66, max(0.10, (b - 17) / 24.0))
+        sym = row.get("symbol") or SIGN_SYMBOLS.get(row.get("sign_num"), "")
+        house_lbl = f'<span class="av-house-muted">{esc(row.get("house"))} дом</span>' if row.get("house") else ""
+        rows_html.append(
+            f'<tr><td><div class="av-sign-cell"><span>{esc(sym)} {esc(row.get("sign_ru"))}</span>{house_lbl}</div></td>'
+            f'<td><div class="av-heat-cell" style="background: rgba(224, 96, 86, {alpha:.2f});">{esc(b)}</div></td></tr>'
+        )
+    total = av.get("total") or sum(int(r.get("bindus", 0)) for r in rows)
+    return (
+        f'<div class="infographic-card"><div class="infographic-card-head">'
+        f'<h3 class="infographic-card-title">Сарваштакаварга</h3>'
+        f'<span class="infographic-card-meta">12 знаков · Бинду</span></div>'
+        f'<table class="av-table"><thead><tr><th>Знак</th><th>Бинду</th></tr></thead>'
+        f'<tbody>{"".join(rows_html)}<tr class="av-total-row"><td>Итого по карте</td><td style="text-align: center;">{esc(total)}</td></tr></tbody></table></div>'
+    )
+
+
+def render_shadbala_chart(chart: dict) -> str:
+    sb = chart.get("shadbala")
+    if not isinstance(sb, list) or not sb:
+        return ""
+    max_rupas = max([10.0] + [float(s.get("total_rupas", 0)) for s in sb])
+    rows_html = []
+    for item in sb:
+        c = item.get("components") or {}
+        seg = lambda v: f"{max(0.0, (float(v or 0) / max_rupas) * 100.0):.2f}"
+        st = item.get("status", "adequate")
+        st_cls = "status-strong" if st == "strong" else ("status-low" if st == "low" else "status-adequate")
+        st_lbl = item.get("status_ru") or ("сильная" if st == "strong" else ("ниже нормы" if st == "low" else "достаточно"))
+        rows_html.append(
+            f'<div class="sb-row"><div class="sb-planet">{esc(item.get("symbol", ""))} {esc(item.get("code_ru"))} '
+            f'<span class="sb-rank">#{esc(item.get("rank", ""))}</span></div>'
+            f'<div class="sb-track">'
+            f'<div class="sb-bar sb-seg-sthana" style="width:{seg(c.get("sthana"))}%"></div>'
+            f'<div class="sb-bar sb-seg-dig" style="width:{seg(c.get("dig"))}%"></div>'
+            f'<div class="sb-bar sb-seg-kala" style="width:{seg(c.get("kala"))}%"></div>'
+            f'<div class="sb-bar sb-seg-chesta" style="width:{seg(c.get("chesta"))}%"></div>'
+            f'<div class="sb-bar sb-seg-naisargika" style="width:{seg(c.get("naisargika"))}%"></div>'
+            f'<div class="sb-bar sb-seg-drik" style="width:{seg(c.get("drik"))}%"></div>'
+            f'</div><div class="sb-score"><span>{float(item.get("total_rupas", 0)):.2f} / {float(item.get("required_rupas", 0)):.1f}</span>'
+            f'<span class="status-pill {st_cls}">{esc(st_lbl)}</span></div></div>'
+        )
+    return (
+        f'<div class="infographic-card"><div class="infographic-card-head">'
+        f'<h3 class="infographic-card-title">Шадбала (сила планет)</h3>'
+        f'<span class="infographic-card-meta">6 компонент · Рупы</span></div>'
+        f'<div class="shadbala-list">{"".join(rows_html)}</div>'
+        f'<div class="sb-legend">'
+        f'<span class="sb-legend-item"><span class="sb-dot sb-seg-sthana"></span>Стхана (место)</span>'
+        f'<span class="sb-legend-item"><span class="sb-dot sb-seg-dig"></span>Диг (направление)</span>'
+        f'<span class="sb-legend-item"><span class="sb-dot sb-seg-kala"></span>Кала (время)</span>'
+        f'<span class="sb-legend-item"><span class="sb-dot sb-seg-chesta"></span>Чешта (движение)</span>'
+        f'<span class="sb-legend-item"><span class="sb-dot sb-seg-naisargika"></span>Найсаргика (природная)</span>'
+        f'<span class="sb-legend-item"><span class="sb-dot sb-seg-drik"></span>Дрик (аспекты)</span>'
+        f'</div></div>'
+    )
+
+
+def render_elements_and_transits_widget(chart: dict) -> str:
+    counts = {"Огонь": 0, "Земля": 0, "Воздух": 0, "Вода": 0}
+    for p in chart.get("planets", []):
+        s = int(p.get("sign_num", 0))
+        if s in (1, 5, 9):
+            counts["Огонь"] += 1
+        elif s in (2, 6, 10):
+            counts["Земля"] += 1
+        elif s in (3, 7, 11):
+            counts["Воздух"] += 1
+        elif s in (4, 8, 12):
+            counts["Вода"] += 1
+
+    palette = [
+        ("Огонь", "#dc6832", counts["Огонь"]),
+        ("Земля", "#8a6b3e", counts["Земля"]),
+        ("Воздух", "#3b73b9", counts["Воздух"]),
+        ("Вода", "#2b8a78", counts["Вода"]),
+    ]
+    r = 34
+    circ = 2 * math.pi * r
+    offset = 0.0
+    arcs = []
+    bars = []
+    for name, color, cnt in palette:
+        if cnt > 0:
+            seg_len = (cnt / 9.0) * circ
+            arcs.append(
+                f'<circle cx="48" cy="48" r="{r}" fill="none" stroke="{color}" stroke-width="11" '
+                f'stroke-dasharray="{seg_len:.2f} {(circ - seg_len):.2f}" stroke-dashoffset="{(-offset):.2f}" transform="rotate(-90 48 48)"/>'
+            )
+            offset += seg_len
+        pct = round((cnt / 9.0) * 100)
+        bars.append(
+            f'<div class="el-row"><div class="el-row-top"><span>{name}</span><span><strong>{cnt}</strong> ({pct}%)</span></div>'
+            f'<div class="el-track"><div class="el-fill" style="width:{pct}%; background:{color};"></div></div></div>'
+        )
+
+    tr = chart.get("transits") or {}
+    tr_items = []
+    if tr.get("saturn_sign_ru"):
+        h_l = f" · {esc(tr['saturn_house_from_lagna'])}-й от Лагны" if tr.get("saturn_house_from_lagna") else ""
+        h_m = f" / {esc(tr['saturn_house_from_moon'])}-й от Луны" if tr.get("saturn_house_from_moon") else ""
+        tr_items.append(f'<div class="transit-item"><span class="planet-pill">Сатурн</span><span>{esc(tr["saturn_sign_ru"])}{h_l}{h_m}</span></div>')
+    if tr.get("jupiter_sign_ru"):
+        h_m = f" · {esc(tr['jupiter_house_from_moon'])}-й от Луны" if tr.get("jupiter_house_from_moon") else ""
+        tr_items.append(f'<div class="transit-item"><span class="planet-pill">Юпитер</span><span>{esc(tr["jupiter_sign_ru"])}{h_m}</span></div>')
+    if tr.get("rahu_ketu_axis"):
+        tr_items.append(f'<div class="transit-item"><span class="planet-pill">Раху / Кету</span><span>Ось {esc(tr["rahu_ketu_axis"])}</span></div>')
+
+    dosha_html = ""
+    if chart.get("doshas"):
+        chips = []
+        for d in chart["doshas"]:
+            st = d.get("status", "absent")
+            cls = "status-present" if st == "present" else ("status-cancelled" if st == "cancelled" else "status-absent")
+            chips.append(f'<div class="dosha-chip"><span>{esc(d.get("name"))}</span><span class="status-pill {cls}">{esc(d.get("status_ru"))}</span></div>')
+        dosha_html = f'<div class="dosha-pills">{"".join(chips)}</div>'
+
+    return (
+        f'<div class="infographic-duo">'
+        f'<div class="infographic-card" style="margin-bottom:0;"><div class="infographic-card-head">'
+        f'<h3 class="infographic-card-title">Баланс стихий (Тавтвы)</h3><span class="infographic-card-meta">9 планет D1</span></div>'
+        f'<div class="elements-wrap"><svg width="96" height="96" viewBox="0 0 96 96" xmlns="http://www.w3.org/2000/svg">'
+        f'<circle cx="48" cy="48" r="{r}" fill="none" stroke="#eceae4" stroke-width="11"/>{"".join(arcs)}'
+        f'<text x="48" y="46" text-anchor="middle" font-size="13" font-weight="700" fill="var(--text-main)" font-family="DejaVu Sans, Segoe UI, Arial, sans-serif">9</text>'
+        f'<text x="48" y="58" text-anchor="middle" font-size="8" fill="var(--text-muted)" font-family="DejaVu Sans, Segoe UI, Arial, sans-serif">грах</text></svg>'
+        f'<div class="el-bars">{"".join(bars)}</div></div></div>'
+        f'<div class="infographic-card" style="margin-bottom:0;"><div class="infographic-card-head">'
+        f'<h3 class="infographic-card-title">Транзиты (Гочара) и Доши</h3><span class="infographic-card-meta">{esc(tr.get("reference_date", ""))}</span></div>'
+        f'<div class="transit-pills">{"".join(tr_items)}</div>{dosha_html}</div></div>'
+    )
 
 
 def render_html(chart: dict, content: dict, brand: dict, css_text: str) -> str:
@@ -160,11 +370,11 @@ def render_html(chart: dict, content: dict, brand: dict, css_text: str) -> str:
         if is_chandra_mode
         else f"Восходящий знак: {lagna.get('sign_ru', '')} ({lagna.get('degree_formatted') or str(lagna.get('degree', '')) + '°'})"
     )
-    d1_svg = build_north_indian_svg(d1_asc, chart["planets"], is_d9=False)
+    d1_svg = build_north_indian_svg(d1_asc, chart["planets"], is_d9=False, center_label="Чандра" if is_chandra_mode else "D1 Раши")
 
     if not is_chandra_mode and lagna.get("d9_lagna_sign_num"):
         d9_asc = lagna["d9_lagna_sign_num"]
-        d9_svg = build_north_indian_svg(d9_asc, chart["planets"], is_d9=True)
+        d9_svg = build_north_indian_svg(d9_asc, chart["planets"], is_d9=True, center_label="D9 Навамша")
         d9_block = f"""
         <div class="chart-box">
           <div class="chart-box-title">Карта зрелости и брака D9 (Навамша)</div>
@@ -346,6 +556,13 @@ def render_html(chart: dict, content: dict, brand: dict, css_text: str) -> str:
       </table>
       {dasha_table}
       {yogas_html}
+    </section>
+    <section class="infographic-page">
+      <div class="section-eyebrow">Визуальная аналитика карты</div>
+      <h2 style="font-size: 15pt; margin-bottom: 10px;">Сила планет, домов и ритмы времени</h2>
+      {render_elements_and_transits_widget(chart)}
+      {render_dasha_timeline(chart)}
+      {f'<div class="infographic-duo" style="grid-template-columns: 0.85fr 1.15fr;">{render_ashtakavarga_heatmap(chart)}{render_shadbala_chart(chart)}</div>' if (chart.get("ashtakavarga") and chart.get("shadbala")) else (render_ashtakavarga_heatmap(chart) + render_shadbala_chart(chart))}
     </section>
     {''.join(chapters_html)}
     {plan_html}

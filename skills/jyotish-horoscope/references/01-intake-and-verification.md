@@ -67,9 +67,9 @@ python scripts/calculate_chart_swisseph.py \
 
 ### Путь B — Коммерческий поток без Python/эфемерид (ChatGPT / Claude / Gemini)
 Когда встроенный интерпретатор недоступен или не установлен `pyswisseph`, запроси у оператора/пользователя данные из проверенного калькулятора (в настройках строго **Sidereal / Lahiri / Whole Sign**):
-- **Jagannatha Hora (JHora)** — золотой стандарт для Windows/оператора;
+- **Jagannatha Hora (JHora)** — золотой стандарт для Windows/оператора (включая Шадбалу и Аштакаваргу);
 - **AstroSage.com / Kundli** или **Parashara's Light**;
-- **VedAstro.org** или **Vedic-Astro.ru**.
+- **VedAstro.org**, **Vedic-Astro.ru** или **Roxy Vedic Astrology API / MCP** (`roxyapi.com/mcp/vedic-astrology` — для автоматического получения D1/D9, Сарваштакаварги, Шадбалы и Даш).
 
 Прими от пользователя **любой** из удобных форматов:
 1. Готовый JSON по `schemas/jyotish_chart.schema.json`.

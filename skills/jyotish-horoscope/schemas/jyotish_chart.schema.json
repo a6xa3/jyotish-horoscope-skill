@@ -215,6 +215,22 @@
               "theme": { "type": "string" }
             }
           }
+        },
+        "mahadasha_cycle": {
+          "type": "array",
+          "description": "Опциональный полный цикл 9 Махадаш для визуального таймлайна.",
+          "items": {
+            "type": "object",
+            "required": ["lord", "lord_ru", "years", "start_year", "end_year"],
+            "properties": {
+              "lord": { "type": "string" },
+              "lord_ru": { "type": "string" },
+              "years": { "type": "number" },
+              "start_year": { "type": "integer" },
+              "end_year": { "type": "integer" },
+              "is_current": { "type": "boolean" }
+            }
+          }
         }
       }
     },
@@ -234,6 +250,73 @@
         "jupiter_house_from_moon": { "type": ["integer", "null"] },
         "rahu_ketu_axis": { "type": "string" },
         "notes": { "type": "string" }
+      }
+    },
+    "ashtakavarga": {
+      "type": "object",
+      "description": "Опциональная верифицированная Сарваштакаварга по 12 знакам (сумма 337 Бинду).",
+      "properties": {
+        "total": { "type": "integer" },
+        "sarvashtakavarga": {
+          "type": "array",
+          "minItems": 12,
+          "maxItems": 12,
+          "items": {
+            "type": "object",
+            "required": ["sign_num", "sign_ru", "bindus"],
+            "properties": {
+              "sign_num": { "type": "integer", "minimum": 1, "maximum": 12 },
+              "sign_ru": { "type": "string" },
+              "symbol": { "type": "string" },
+              "house": { "type": ["integer", "null"] },
+              "bindus": { "type": "integer", "minimum": 0, "maximum": 56 }
+            }
+          }
+        }
+      }
+    },
+    "shadbala": {
+      "type": "array",
+      "description": "Опциональная верифицированная 6-компонентная сила 7 планет (в Рупах).",
+      "items": {
+        "type": "object",
+        "required": ["code", "code_ru", "total_rupas", "required_rupas", "status", "components"],
+        "properties": {
+          "code": { "type": "string" },
+          "code_ru": { "type": "string" },
+          "symbol": { "type": "string" },
+          "rank": { "type": "integer" },
+          "total_rupas": { "type": "number" },
+          "required_rupas": { "type": "number" },
+          "status": { "type": "string", "enum": ["strong", "adequate", "low"] },
+          "status_ru": { "type": "string" },
+          "components": {
+            "type": "object",
+            "required": ["sthana", "dig", "kala", "chesta", "naisargika", "drik"],
+            "properties": {
+              "sthana": { "type": "number" },
+              "dig": { "type": "number" },
+              "kala": { "type": "number" },
+              "chesta": { "type": "number" },
+              "naisargika": { "type": "number" },
+              "drik": { "type": "number" }
+            }
+          }
+        }
+      }
+    },
+    "doshas": {
+      "type": "array",
+      "description": "Опциональный статус ключевых дош (Куджа-доша, Кала-Сарпа, Саде-Сати).",
+      "items": {
+        "type": "object",
+        "required": ["name", "status", "status_ru"],
+        "properties": {
+          "name": { "type": "string" },
+          "status": { "type": "string", "enum": ["present", "cancelled", "absent"] },
+          "status_ru": { "type": "string" },
+          "note": { "type": "string" }
+        }
       }
     }
   }
