@@ -1,0 +1,240 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://jyotish-horoscope-skill/schemas/jyotish_chart.schema.json",
+  "title": "Jyotish Verified Chart",
+  "description": "Каноническая структура верифицированной натальной карты Джйотиш (Сидерический зодиак, Лахири, Whole Sign). Используется как для одиночных разборов, так и как кирпичик для synastry и family.",
+  "type": "object",
+  "required": ["meta", "subject", "panchanga", "lagna", "planets", "vimshottari_dasha"],
+  "additionalProperties": true,
+  "properties": {
+    "meta": {
+      "type": "object",
+      "required": ["ayanamsa", "house_system", "node_type", "source"],
+      "properties": {
+        "ayanamsa": {
+          "type": "string",
+          "enum": ["Lahiri", "Raman", "KP", "TrueChitra"],
+          "default": "Lahiri"
+        },
+        "ayanamsa_value_deg": {
+          "type": ["number", "null"]
+        },
+        "house_system": {
+          "type": "string",
+          "enum": ["WholeSign", "BhavaChalit"],
+          "default": "WholeSign"
+        },
+        "node_type": {
+          "type": "string",
+          "enum": ["True", "Mean"],
+          "default": "True"
+        },
+        "source": {
+          "type": "string",
+          "enum": ["swisseph", "jhora", "astrosage", "parasharas_light", "vedastro", "manual_verified"]
+        },
+        "calculated_at": {
+          "type": "string",
+          "format": "date-time"
+        }
+      }
+    },
+    "subject": {
+      "type": "object",
+      "required": ["name", "birth_date", "birth_place", "time_confidence"],
+      "properties": {
+        "id": { "type": "string" },
+        "name": { "type": "string" },
+        "gender": { "type": "string", "enum": ["female", "male", "unspecified"] },
+        "birth_date": { "type": "string" },
+        "birth_time": { "type": ["string", "null"] },
+        "time_confidence": { "type": "string", "enum": ["A", "B", "C"] },
+        "birth_place": { "type": "string" },
+        "latitude": { "type": ["number", "null"] },
+        "longitude": { "type": ["number", "null"] },
+        "utc_offset": { "type": ["string", "null"] },
+        "current_city": { "type": ["string", "null"] }
+      }
+    },
+    "panchanga": {
+      "type": "object",
+      "required": ["vara", "tithi", "nakshatra", "pada"],
+      "properties": {
+        "vara": { "type": "string", "description": "День недели и его управитель." },
+        "tithi": { "type": "string", "description": "Лунные сутки и пакша (Шукла/Кришна)." },
+        "nakshatra": { "type": "string", "description": "Джанма Накшатра (Накшатра Луны)." },
+        "pada": { "type": "integer", "minimum": 1, "maximum": 4 },
+        "nakshatra_lord": { "type": "string" },
+        "yoga": { "type": "string" },
+        "karana": { "type": "string" }
+      }
+    },
+    "lagna": {
+      "type": "object",
+      "required": ["sign_num", "sign_ru", "degree", "lord"],
+      "properties": {
+        "sign_num": { "type": "integer", "minimum": 1, "maximum": 12 },
+        "sign_ru": { "type": "string" },
+        "sign_sanskrit": { "type": "string" },
+        "degree": { "type": "number", "minimum": 0, "maximum": 30 },
+        "degree_formatted": { "type": "string" },
+        "nakshatra": { "type": "string" },
+        "pada": { "type": "integer", "minimum": 1, "maximum": 4 },
+        "lord": { "type": "string" },
+        "d9_lagna_sign_num": { "type": ["integer", "null"], "minimum": 1, "maximum": 12 },
+        "d9_lagna_sign_ru": { "type": ["string", "null"] },
+        "d10_lagna_sign_num": { "type": ["integer", "null"], "minimum": 1, "maximum": 12 },
+        "sandhi_warning": {
+          "type": "boolean",
+          "description": "True, если Лагна находится в пределах 0°–1° или 29°–30° знака (опасность смены Лагны при уровне B)."
+        }
+      }
+    },
+    "planets": {
+      "type": "array",
+      "minItems": 9,
+      "maxItems": 9,
+      "items": {
+        "type": "object",
+        "required": [
+          "code",
+          "code_ru",
+          "sign_num",
+          "sign_ru",
+          "degree",
+          "house",
+          "nakshatra",
+          "pada",
+          "retrograde",
+          "combust",
+          "dignity",
+          "d9_sign_num"
+        ],
+        "properties": {
+          "code": {
+            "type": "string",
+            "enum": ["Sun", "Moon", "Mars", "Mercury", "Jupiter", "Venus", "Saturn", "Rahu", "Ketu"]
+          },
+          "code_ru": { "type": "string" },
+          "short_ru": { "type": "string", "description": "Краткое обозначение для SVG-карты (например, 'Сл', 'Лн', 'Мр', 'Мк', 'Юп', 'Вн', 'Ст', 'Ра', 'Ке')." },
+          "sign_num": { "type": "integer", "minimum": 1, "maximum": 12 },
+          "sign_ru": { "type": "string" },
+          "degree": { "type": "number", "minimum": 0, "maximum": 30 },
+          "degree_formatted": { "type": "string" },
+          "full_longitude": { "type": "number", "minimum": 0, "maximum": 360 },
+          "house": { "type": ["integer", "null"], "minimum": 1, "maximum": 12 },
+          "house_lord_of": {
+            "type": "array",
+            "items": { "type": "integer", "minimum": 1, "maximum": 12 }
+          },
+          "functional_nature": {
+            "type": "string",
+            "enum": ["yogakaraka", "benefic", "malefic", "neutral", "maraka", "unknown"]
+          },
+          "nakshatra": { "type": "string" },
+          "pada": { "type": "integer", "minimum": 1, "maximum": 4 },
+          "nakshatra_lord": { "type": "string" },
+          "retrograde": { "type": "boolean" },
+          "combust": { "type": "boolean" },
+          "dignity": {
+            "type": "string",
+            "enum": ["exalted", "moolatrikona", "own_sign", "great_friend", "friend", "neutral", "enemy", "great_enemy", "debilitated"]
+          },
+          "dignity_ru": { "type": "string" },
+          "vargottama": { "type": "boolean" },
+          "d9_sign_num": { "type": ["integer", "null"], "minimum": 1, "maximum": 12 },
+          "d9_sign_ru": { "type": ["string", "null"] },
+          "d10_sign_num": { "type": ["integer", "null"], "minimum": 1, "maximum": 12 },
+          "chara_karaka": {
+            "type": ["string", "null"],
+            "enum": ["AK", "AmK", "BK", "MK", "PK", "GK", "DK", null]
+          }
+        }
+      }
+    },
+    "yogas": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["name", "category", "strength", "planets", "summary"],
+        "properties": {
+          "name": { "type": "string" },
+          "category": {
+            "type": "string",
+            "enum": ["raja", "dhana", "pancha_mahapurusha", "lunar", "solar", "viparita", "neecha_bhanga", "challenging", "other"]
+          },
+          "strength": { "type": "string", "enum": ["strong", "moderate", "subtle", "cancelled"] },
+          "planets": { "type": "array", "items": { "type": "string" } },
+          "summary": { "type": "string" }
+        }
+      }
+    },
+    "vimshottari_dasha": {
+      "type": "object",
+      "required": ["birth_balance", "current_mahadasha", "current_antardasha", "timeline_3_5_years"],
+      "properties": {
+        "birth_balance": {
+          "type": "object",
+          "properties": {
+            "lord": { "type": "string" },
+            "lord_ru": { "type": "string" },
+            "remaining_years": { "type": "number" },
+            "description": { "type": "string" }
+          }
+        },
+        "current_mahadasha": {
+          "type": "object",
+          "required": ["lord", "lord_ru", "start", "end"],
+          "properties": {
+            "lord": { "type": "string" },
+            "lord_ru": { "type": "string" },
+            "start": { "type": "string" },
+            "end": { "type": "string" }
+          }
+        },
+        "current_antardasha": {
+          "type": "object",
+          "required": ["lord", "lord_ru", "start", "end"],
+          "properties": {
+            "lord": { "type": "string" },
+            "lord_ru": { "type": "string" },
+            "start": { "type": "string" },
+            "end": { "type": "string" }
+          }
+        },
+        "timeline_3_5_years": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["mahadasha", "antardasha", "start", "end", "theme"],
+            "properties": {
+              "mahadasha": { "type": "string" },
+              "antardasha": { "type": "string" },
+              "start": { "type": "string" },
+              "end": { "type": "string" },
+              "theme": { "type": "string" }
+            }
+          }
+        }
+      }
+    },
+    "transits": {
+      "type": "object",
+      "properties": {
+        "reference_date": { "type": "string" },
+        "saturn_sign_num": { "type": ["integer", "null"] },
+        "saturn_sign_ru": { "type": "string" },
+        "saturn_house_from_moon": { "type": ["integer", "null"] },
+        "saturn_house_from_lagna": { "type": ["integer", "null"] },
+        "sade_sati_status": {
+          "type": "string",
+          "enum": ["none", "rising_12", "peak_1", "setting_2", "dhaiya_4", "dhaiya_8", "kantaka"]
+        },
+        "jupiter_sign_ru": { "type": "string" },
+        "jupiter_house_from_moon": { "type": ["integer", "null"] },
+        "rahu_ketu_axis": { "type": "string" },
+        "notes": { "type": "string" }
+      }
+    }
+  }
+}

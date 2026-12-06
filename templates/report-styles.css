@@ -1,0 +1,584 @@
+/* ==========================================================================
+   Jyotish Horoscope Skill — Editorial PDF Print Stylesheet (A4, Cyrillic-safe)
+   ========================================================================== */
+
+:root,
+[data-theme="ivory_gold"] {
+  --bg-page: #ffffff;
+  --bg-cover: #faf7f2;
+  --bg-card: #fcfaf6;
+  --bg-tint: #f3ece0;
+  --bg-callout-advice: #f4f7f2;
+  --border-callout-advice: #5e7a56;
+  --bg-callout-warn: #fdf6ee;
+  --border-callout-warn: #b56f2a;
+  --text-main: #1f242b;
+  --text-muted: #5b626d;
+  --accent: #9a7228;
+  --accent-strong: #6e4e14;
+  --border: #dfd4c3;
+  --chart-stroke: #8c6724;
+  --chart-fill: #fdfaf5;
+  --badge-bg: #efe6d5;
+}
+
+[data-theme="midnight_cosmos"] {
+  --bg-page: #ffffff;
+  --bg-cover: #151c30;
+  --bg-card: #f7f9fc;
+  --bg-tint: #edf1f8;
+  --bg-callout-advice: #eff5fb;
+  --border-callout-advice: #3b5b9d;
+  --bg-callout-warn: #fdf4ef;
+  --border-callout-warn: #b85c38;
+  --text-main: #182032;
+  --text-muted: #525d73;
+  --accent: #2c4a87;
+  --accent-strong: #192b52;
+  --border: #cfd8e8;
+  --chart-stroke: #2c4a87;
+  --chart-fill: #f9fbff;
+  --badge-bg: #e3eaf6;
+}
+
+[data-theme="minimal_sand"] {
+  --bg-page: #ffffff;
+  --bg-cover: #f8f4ef;
+  --bg-card: #fcfaf7;
+  --bg-tint: #f2ebe3;
+  --bg-callout-advice: #f4f6f3;
+  --border-callout-advice: #5b725e;
+  --bg-callout-warn: #fbf2ee;
+  --border-callout-warn: #a85d3b;
+  --text-main: #222222;
+  --text-muted: #66615b;
+  --accent: #a85d3b;
+  --accent-strong: #783d23;
+  --border: #e2d8cd;
+  --chart-stroke: #965233;
+  --chart-fill: #fdfbf8;
+  --badge-bg: #efe4da;
+}
+
+@page {
+  size: A4;
+  margin: 18mm 16mm 18mm 16mm;
+  @bottom-left {
+    content: attr(data-footer);
+    font-family: "Segoe UI", "DejaVu Sans", Arial, sans-serif;
+    font-size: 8pt;
+    color: #777777;
+  }
+  @bottom-right {
+    content: "Стр. " counter(page);
+    font-family: "Segoe UI", "DejaVu Sans", Arial, sans-serif;
+    font-size: 8pt;
+    color: #777777;
+  }
+}
+
+@page :first {
+  margin: 0;
+  @bottom-left { content: none; }
+  @bottom-right { content: none; }
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  background: var(--bg-page);
+  color: var(--text-main);
+  font-family: "Segoe UI", "Inter", "DejaVu Sans", Arial, sans-serif;
+  font-size: 10pt;
+  line-height: 1.54;
+  -webkit-print-color-adjust: exact;
+  print-color-adjust: exact;
+}
+
+h1, h2, h3, .serif {
+  font-family: Georgia, "PT Serif", "DejaVu Serif", "Times New Roman", serif;
+  color: var(--text-main);
+  margin-top: 0;
+}
+
+/* Cover Page */
+.cover-page {
+  min-height: 296mm;
+  padding: 28mm 22mm 22mm 22mm;
+  background: var(--bg-cover);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  page-break-after: always;
+  break-after: page;
+  border-bottom: 4px solid var(--accent);
+}
+
+[data-theme="midnight_cosmos"] .cover-page,
+[data-theme="midnight_cosmos"] .cover-page h1,
+[data-theme="midnight_cosmos"] .cover-page .cover-subtitle,
+[data-theme="midnight_cosmos"] .cover-page .cover-meta-value {
+  color: #f7f8fc;
+}
+
+[data-theme="midnight_cosmos"] .cover-page .cover-brand,
+[data-theme="midnight_cosmos"] .cover-page .cover-meta-label,
+[data-theme="midnight_cosmos"] .cover-page .cover-tagline {
+  color: #b8c6e3;
+}
+
+[data-theme="midnight_cosmos"] .cover-page .cover-card {
+  background: rgba(255, 255, 255, 0.08);
+  border-color: rgba(255, 255, 255, 0.2);
+}
+
+.cover-brand {
+  font-size: 10pt;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--accent-strong);
+  font-weight: 700;
+}
+
+.cover-tagline {
+  font-size: 9.5pt;
+  color: var(--text-muted);
+  margin-top: 4px;
+}
+
+.cover-hero {
+  margin: 24mm 0 14mm 0;
+}
+
+.cover-kicker {
+  display: inline-block;
+  padding: 4px 12px;
+  border-radius: 999px;
+  background: var(--badge-bg);
+  color: var(--accent-strong);
+  font-size: 8.5pt;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  margin-bottom: 14px;
+}
+
+.cover-title {
+  font-size: 28pt;
+  line-height: 1.18;
+  margin-bottom: 10px;
+}
+
+.cover-client-name {
+  font-size: 20pt;
+  color: var(--accent);
+  font-family: Georgia, "PT Serif", "Times New Roman", serif;
+  margin-bottom: 14px;
+}
+
+.cover-subtitle {
+  font-size: 11.5pt;
+  color: var(--text-muted);
+  max-width: 140mm;
+}
+
+.cover-card {
+  background: var(--bg-page);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 16px 20px;
+}
+
+.cover-meta-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 12px 20px;
+}
+
+.cover-meta-label {
+  font-size: 8pt;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--text-muted);
+}
+
+.cover-meta-value {
+  font-size: 10.5pt;
+  font-weight: 600;
+  margin-top: 2px;
+}
+
+.cover-footer {
+  font-size: 8.5pt;
+  color: var(--text-muted);
+  display: flex;
+  justify-content: space-between;
+  border-top: 1px solid var(--border);
+  padding-top: 10px;
+}
+
+/* Main Content */
+.content-wrap {
+  padding: 0;
+}
+
+.accuracy-banner {
+  background: var(--bg-tint);
+  border-left: 4px solid var(--accent);
+  padding: 10px 14px;
+  border-radius: 0 6px 6px 0;
+  font-size: 9.2pt;
+  margin-bottom: 16px;
+}
+
+/* Quick Summary */
+.summary-box {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 16px 18px;
+  margin-bottom: 18px;
+  break-inside: avoid;
+}
+
+.section-eyebrow {
+  font-size: 8pt;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  color: var(--accent-strong);
+  font-weight: 700;
+  margin-bottom: 4px;
+}
+
+.summary-headline {
+  font-size: 15pt;
+  margin-bottom: 12px;
+}
+
+.summary-cards {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+  margin-bottom: 12px;
+}
+
+.mini-card {
+  background: var(--bg-page);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 10px 12px;
+}
+
+.mini-card-title {
+  font-size: 8.2pt;
+  font-weight: 700;
+  text-transform: uppercase;
+  color: var(--accent-strong);
+  margin-bottom: 4px;
+}
+
+.mini-card p {
+  margin: 0;
+  font-size: 9pt;
+  line-height: 1.42;
+}
+
+.bullet-list {
+  margin: 8px 0 0 0;
+  padding-left: 18px;
+}
+
+.bullet-list li {
+  margin-bottom: 5px;
+}
+
+/* Passport: SVG Charts & Tables */
+.charts-section {
+  margin-bottom: 20px;
+  page-break-after: always;
+  break-after: page;
+}
+
+.charts-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 14px;
+  margin-bottom: 16px;
+  break-inside: avoid;
+}
+
+.chart-box {
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 10px 12px 12px 12px;
+  background: var(--bg-card);
+  text-align: center;
+  break-inside: avoid;
+}
+
+.chart-box-title {
+  font-size: 10.5pt;
+  font-weight: 700;
+  margin-bottom: 2px;
+}
+
+.chart-box-subtitle {
+  font-size: 8.3pt;
+  color: var(--text-muted);
+  margin-bottom: 8px;
+}
+
+.chart-svg {
+  width: 100%;
+  max-width: 265px;
+  height: auto;
+  display: block;
+  margin: 0 auto;
+}
+
+.panchanga-bar {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 8px;
+  margin-bottom: 14px;
+  break-inside: avoid;
+}
+
+.panchanga-cell {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  padding: 7px 9px;
+}
+
+.panchanga-label {
+  font-size: 7.5pt;
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+
+.panchanga-val {
+  font-size: 9pt;
+  font-weight: 600;
+  margin-top: 2px;
+}
+
+/* Tables */
+table.data-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 8.7pt;
+  margin-bottom: 14px;
+  break-inside: avoid;
+}
+
+table.data-table th {
+  background: var(--bg-tint);
+  color: var(--text-main);
+  text-align: left;
+  font-weight: 700;
+  padding: 6px 8px;
+  border-bottom: 2px solid var(--accent);
+}
+
+table.data-table td {
+  padding: 5.5px 8px;
+  border-bottom: 1px solid var(--border);
+  vertical-align: top;
+}
+
+table.data-table tr:nth-child(even) td {
+  background: #fafafa;
+}
+
+.tag {
+  display: inline-block;
+  padding: 1px 6px;
+  border-radius: 4px;
+  font-size: 7.5pt;
+  font-weight: 600;
+  background: var(--badge-bg);
+  color: var(--accent-strong);
+}
+
+/* Chapters */
+.chapter {
+  margin-bottom: 20px;
+}
+
+.chapter-header {
+  border-bottom: 2px solid var(--accent);
+  padding-bottom: 6px;
+  margin-bottom: 12px;
+  break-after: avoid;
+}
+
+.chapter-num {
+  font-size: 8.5pt;
+  text-transform: uppercase;
+  letter-spacing: 0.14em;
+  color: var(--accent);
+  font-weight: 700;
+}
+
+.chapter-title {
+  font-size: 16pt;
+  margin: 2px 0 0 0;
+}
+
+.chapter-lead {
+  font-size: 10.2pt;
+  color: var(--text-muted);
+  font-style: italic;
+  margin: 0 0 12px 0;
+  break-after: avoid;
+}
+
+.topic-block {
+  margin-bottom: 14px;
+}
+
+.topic-heading {
+  font-size: 11.8pt;
+  margin: 0 0 4px 0;
+  color: var(--accent-strong);
+  break-after: avoid;
+}
+
+.indicator-pill {
+  display: inline-block;
+  font-size: 8pt;
+  color: var(--accent-strong);
+  background: var(--badge-bg);
+  padding: 2px 8px;
+  border-radius: 4px;
+  margin-bottom: 6px;
+  font-weight: 600;
+  break-after: avoid;
+}
+
+.topic-block p {
+  margin: 0 0 8px 0;
+  text-align: left;
+}
+
+.callout {
+  background: var(--bg-callout-advice);
+  border-left: 3.5px solid var(--border-callout-advice);
+  padding: 9px 12px;
+  border-radius: 0 6px 6px 0;
+  margin: 8px 0 12px 0;
+  break-inside: avoid;
+}
+
+.callout.warning {
+  background: var(--bg-callout-warn);
+  border-left-color: var(--border-callout-warn);
+}
+
+.callout-title {
+  font-size: 8.8pt;
+  font-weight: 700;
+  margin-bottom: 3px;
+}
+
+.callout p {
+  margin: 0;
+  font-size: 9.3pt;
+}
+
+/* 90-Day Plan */
+.plan-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+  margin-bottom: 18px;
+  break-inside: avoid;
+}
+
+.plan-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 10px 12px;
+}
+
+.plan-card-title {
+  font-size: 9.2pt;
+  font-weight: 700;
+  color: var(--accent-strong);
+  margin-bottom: 6px;
+}
+
+.plan-card ul {
+  margin: 0;
+  padding-left: 16px;
+  font-size: 8.8pt;
+}
+
+.plan-card li {
+  margin-bottom: 4px;
+}
+
+/* Glossary, Upsell & Disclaimer */
+.glossary-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 8px 14px;
+  margin-bottom: 16px;
+}
+
+.glossary-item {
+  border-bottom: 1px solid var(--border);
+  padding-bottom: 5px;
+  font-size: 8.8pt;
+  break-inside: avoid;
+}
+
+.glossary-term {
+  font-weight: 700;
+  color: var(--accent-strong);
+}
+
+.upsell-box {
+  background: var(--bg-tint);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 14px 18px;
+  margin-bottom: 14px;
+  break-inside: avoid;
+}
+
+.upsell-options {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+  margin: 10px 0;
+}
+
+.upsell-item {
+  background: var(--bg-page);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  padding: 9px 10px;
+  font-size: 8.6pt;
+}
+
+.upsell-item strong {
+  display: block;
+  color: var(--accent-strong);
+  margin-bottom: 3px;
+}
+
+.disclaimer-box {
+  border-top: 1px solid var(--border);
+  padding-top: 10px;
+  font-size: 8.2pt;
+  color: var(--text-muted);
+  break-inside: avoid;
+}

@@ -1,0 +1,16 @@
+# Private brand profile (use brand_profile.example.json as template)
+config/brand_profile.json
+
+# Generated client reports and temporary output
+output/
+
+# OS / Editor / Logs
+*.log
+.DS_Store
+Thumbs.db
+
+# Python / Node artifacts
+__pycache__/
+*.pyc
+.venv/
+node_modules/

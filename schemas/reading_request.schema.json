@@ -1,0 +1,151 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://jyotish-horoscope-skill/schemas/reading_request.schema.json",
+  "title": "Jyotish Reading Request",
+  "description": "Универсальная схема входного запроса на разбор в системе Джйотиш. Поддерживает индивидуальный натальный гороскоп (1 субъект), совместимость пары (2 субъекта) и семейный анализ (2..N субъектов с ролями).",
+  "type": "object",
+  "required": ["mode", "tier", "language", "subjects"],
+  "additionalProperties": false,
+  "properties": {
+    "request_id": {
+      "type": "string",
+      "description": "Необязательный внутренний идентификатор заказа для CRM/оператора."
+    },
+    "mode": {
+      "type": "string",
+      "enum": ["natal", "synastry", "family", "varshaphala"],
+      "default": "natal",
+      "description": "Режим разбора: natal (активен), synastry/family/varshaphala (модульные расширения)."
+    },
+    "tier": {
+      "type": "string",
+      "enum": ["express", "full_natal", "vip_deep", "synastry_couple", "family_system"],
+      "default": "full_natal",
+      "description": "Тариф продукта из config/product_tiers.json."
+    },
+    "language": {
+      "type": "string",
+      "enum": ["ru"],
+      "default": "ru"
+    },
+    "focus_topics": {
+      "type": "array",
+      "description": "Ключевые темы запроса клиента.",
+      "items": {
+        "type": "string",
+        "enum": [
+          "карьера",
+          "отношения",
+          "финансы",
+          "предназначение",
+          "переезд",
+          "кризис",
+          "здоровье_режим",
+          "базовый"
+        ]
+      },
+      "default": ["базовый"]
+    },
+    "custom_questions": {
+      "type": "array",
+      "description": "Конкретные вопросы клиента (особенно для тарифа vip_deep).",
+      "items": { "type": "string" }
+    },
+    "subjects": {
+      "type": "array",
+      "minItems": 1,
+      "description": "Массив участников разбора: 1 для natal, 2 для synastry, 2..N для family.",
+      "items": {
+        "type": "object",
+        "required": ["id", "name", "birth_date", "birth_place", "time_confidence"],
+        "additionalProperties": false,
+        "properties": {
+          "id": {
+            "type": "string",
+            "description": "Уникальный идентификатор участника в рамках запроса (например, 'primary', 'partner_b', 'child_1')."
+          },
+          "name": {
+            "type": "string",
+            "minLength": 1,
+            "description": "Имя или обращение клиента."
+          },
+          "gender": {
+            "type": "string",
+            "enum": ["female", "male", "unspecified"],
+            "default": "unspecified"
+          },
+          "role": {
+            "type": "string",
+            "enum": ["primary", "partner", "parent", "child", "sibling", "other"],
+            "default": "primary",
+            "description": "Роль участника для режимов synastry и family."
+          },
+          "birth_date": {
+            "type": "string",
+            "pattern": "^\\d{4}-\\d{2}-\\d{2}$",
+            "description": "Дата рождения в формате ISO YYYY-MM-DD."
+          },
+          "birth_time": {
+            "type": ["string", "null"],
+            "pattern": "^([01]\\d|2[0-3]):[0-5]\\d(:[0-5]\\d)?$",
+            "description": "Местное время рождения HH:MM или HH:MM:SS; null при уровне точности C."
+          },
+          "time_confidence": {
+            "type": "string",
+            "enum": ["A", "B", "C"],
+            "description": "A: точное (±0–5 мин, бирка/ректификация); B: примерное (±15–60 мин); C: неизвестно."
+          },
+          "time_source": {
+            "type": "string",
+            "enum": ["hospital_tag", "rectified", "parents_memory", "approximate_window", "unknown"],
+            "default": "unknown"
+          },
+          "birth_place": {
+            "type": "string",
+            "description": "Населённый пункт и страна рождения (например, 'Екатеринбург, Россия')."
+          },
+          "latitude": {
+            "type": ["number", "null"],
+            "minimum": -90,
+            "maximum": 90
+          },
+          "longitude": {
+            "type": ["number", "null"],
+            "minimum": -180,
+            "maximum": 180
+          },
+          "utc_offset": {
+            "type": ["string", "null"],
+            "description": "Историческое смещение UTC на дату рождения (например, '+05:00' или 'Asia/Yekaterinburg')."
+          },
+          "current_city": {
+            "type": ["string", "null"],
+            "description": "Текущий город проживания для контекста переезда и часового пояса прогнозов."
+          },
+          "chart_ref": {
+            "type": ["string", "null"],
+            "description": "Опциональный путь к уже рассчитанному файлу карты (jyotish_chart.schema.json)."
+          }
+        }
+      }
+    },
+    "delivery": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "format": {
+          "type": "string",
+          "enum": ["pdf", "html_and_pdf"],
+          "default": "pdf"
+        },
+        "brand_profile_path": {
+          "type": "string",
+          "default": "config/brand_profile.example.json"
+        },
+        "output_filename": {
+          "type": "string"
+        }
+      }
+    }
+  }
+}

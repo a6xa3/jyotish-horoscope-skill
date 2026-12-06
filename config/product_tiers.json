@@ -1,0 +1,119 @@
+{
+  "version": "1.0.0",
+  "tiers": [
+    {
+      "id": "express",
+      "name": "Экспресс-портрет",
+      "mode": "natal",
+      "target_pages": "5-7",
+      "recommended_price_note": "Входной коммерческий продукт / лид-магнит с высокой ценностью",
+      "included_chapters": [
+        "cover",
+        "map_in_2_minutes",
+        "core_personality_d1",
+        "career_and_money_summary",
+        "current_dasha_year",
+        "glossary_and_next_step"
+      ],
+      "analysis_depth": {
+        "include_d9_deep": false,
+        "include_d10": false,
+        "include_chara_karakas": false,
+        "dasha_horizon_years": 1,
+        "include_90_day_plan": false,
+        "include_upayas": "basic"
+      }
+    },
+    {
+      "id": "full_natal",
+      "name": "Полный натальный разбор",
+      "mode": "natal",
+      "target_pages": "18-25",
+      "recommended_price_note": "Флагманский коммерческий продукт",
+      "included_chapters": [
+        "cover",
+        "map_in_2_minutes",
+        "chart_passport_d1_d9",
+        "chapter_1_core_personality",
+        "chapter_2_karma_and_purpose",
+        "chapter_3_career_and_finances",
+        "chapter_4_relationships_and_d9",
+        "chapter_5_energy_and_lifestyle",
+        "chapter_6_dashas_and_transits",
+        "chapter_7_upayas_and_90_days",
+        "glossary_and_disclaimer"
+      ],
+      "analysis_depth": {
+        "include_d9_deep": true,
+        "include_d10": true,
+        "include_chara_karakas": true,
+        "dasha_horizon_years": 5,
+        "include_90_day_plan": true,
+        "include_upayas": "full"
+      }
+    },
+    {
+      "id": "vip_deep",
+      "name": "VIP Глубокий разбор + Стратегия",
+      "mode": "natal",
+      "target_pages": "28-35",
+      "recommended_price_note": "Премиум-продукт с детальной разбивкой по Антардашам и стратегией под запрос",
+      "included_chapters": [
+        "cover",
+        "map_in_2_minutes",
+        "chart_passport_d1_d9",
+        "chapter_1_core_personality",
+        "chapter_2_karma_and_purpose",
+        "chapter_3_career_and_finances",
+        "chapter_4_relationships_and_d9",
+        "chapter_5_energy_and_lifestyle",
+        "chapter_6_dashas_and_transits",
+        "chapter_7_upayas_and_90_days",
+        "vip_custom_focus_qa",
+        "glossary_and_disclaimer"
+      ],
+      "analysis_depth": {
+        "include_d9_deep": true,
+        "include_d10": true,
+        "include_chara_karakas": true,
+        "dasha_horizon_years": 7,
+        "include_90_day_plan": true,
+        "include_upayas": "custom_rituals_and_habits",
+        "include_antardasha_matrix": true
+      }
+    },
+    {
+      "id": "synastry_couple",
+      "name": "Совместимость пары (Виваха-Синастрия)",
+      "mode": "synastry",
+      "status": "planned_spec_ready",
+      "spec_path": "modules/synastry/MODULE_SPEC.md",
+      "target_pages": "16-24",
+      "included_chapters": [
+        "cover",
+        "couple_compatibility_scorecard",
+        "ashtakoota_36_breakdown",
+        "kuja_dosha_and_d9_union",
+        "emotional_and_communication_dynamics",
+        "synchronized_dashas_5_years",
+        "relationship_agreements_and_upayas"
+      ]
+    },
+    {
+      "id": "family_system",
+      "name": "Семейный анализ (2–6 человек)",
+      "mode": "family",
+      "status": "planned_spec_ready",
+      "spec_path": "modules/family/MODULE_SPEC.md",
+      "target_pages": "22-35",
+      "included_chapters": [
+        "cover",
+        "family_constellation_summary",
+        "elements_and_moons_matrix",
+        "parent_child_guides",
+        "shared_resources_and_cycles",
+        "family_harmony_habits"
+      ]
+    }
+  ]
+}

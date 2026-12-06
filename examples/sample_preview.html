@@ -1,0 +1,1031 @@
+<!DOCTYPE html>
+<html lang="ru" data-theme="ivory_gold" data-footer="Индивидуальный коммерческий разбор · Система Джйотиш (Лахири)">
+<head>
+  <meta charset="UTF-8">
+  <title>Персональный гороскоп Джйотиш — Елена Смирнова</title>
+  <style>/* ==========================================================================
+   Jyotish Horoscope Skill — Editorial PDF Print Stylesheet (A4, Cyrillic-safe)
+   ========================================================================== */
+
+:root,
+[data-theme="ivory_gold"] {
+  --bg-page: #ffffff;
+  --bg-cover: #faf7f2;
+  --bg-card: #fcfaf6;
+  --bg-tint: #f3ece0;
+  --bg-callout-advice: #f4f7f2;
+  --border-callout-advice: #5e7a56;
+  --bg-callout-warn: #fdf6ee;
+  --border-callout-warn: #b56f2a;
+  --text-main: #1f242b;
+  --text-muted: #5b626d;
+  --accent: #9a7228;
+  --accent-strong: #6e4e14;
+  --border: #dfd4c3;
+  --chart-stroke: #8c6724;
+  --chart-fill: #fdfaf5;
+  --badge-bg: #efe6d5;
+}
+
+[data-theme="midnight_cosmos"] {
+  --bg-page: #ffffff;
+  --bg-cover: #151c30;
+  --bg-card: #f7f9fc;
+  --bg-tint: #edf1f8;
+  --bg-callout-advice: #eff5fb;
+  --border-callout-advice: #3b5b9d;
+  --bg-callout-warn: #fdf4ef;
+  --border-callout-warn: #b85c38;
+  --text-main: #182032;
+  --text-muted: #525d73;
+  --accent: #2c4a87;
+  --accent-strong: #192b52;
+  --border: #cfd8e8;
+  --chart-stroke: #2c4a87;
+  --chart-fill: #f9fbff;
+  --badge-bg: #e3eaf6;
+}
+
+[data-theme="minimal_sand"] {
+  --bg-page: #ffffff;
+  --bg-cover: #f8f4ef;
+  --bg-card: #fcfaf7;
+  --bg-tint: #f2ebe3;
+  --bg-callout-advice: #f4f6f3;
+  --border-callout-advice: #5b725e;
+  --bg-callout-warn: #fbf2ee;
+  --border-callout-warn: #a85d3b;
+  --text-main: #222222;
+  --text-muted: #66615b;
+  --accent: #a85d3b;
+  --accent-strong: #783d23;
+  --border: #e2d8cd;
+  --chart-stroke: #965233;
+  --chart-fill: #fdfbf8;
+  --badge-bg: #efe4da;
+}
+
+@page {
+  size: A4;
+  margin: 18mm 16mm 18mm 16mm;
+  @bottom-left {
+    content: attr(data-footer);
+    font-family: "Segoe UI", "DejaVu Sans", Arial, sans-serif;
+    font-size: 8pt;
+    color: #777777;
+  }
+  @bottom-right {
+    content: "Стр. " counter(page);
+    font-family: "Segoe UI", "DejaVu Sans", Arial, sans-serif;
+    font-size: 8pt;
+    color: #777777;
+  }
+}
+
+@page :first {
+  margin: 0;
+  @bottom-left { content: none; }
+  @bottom-right { content: none; }
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  background: var(--bg-page);
+  color: var(--text-main);
+  font-family: "Segoe UI", "Inter", "DejaVu Sans", Arial, sans-serif;
+  font-size: 10pt;
+  line-height: 1.54;
+  -webkit-print-color-adjust: exact;
+  print-color-adjust: exact;
+}
+
+h1, h2, h3, .serif {
+  font-family: Georgia, "PT Serif", "DejaVu Serif", "Times New Roman", serif;
+  color: var(--text-main);
+  margin-top: 0;
+}
+
+/* Cover Page */
+.cover-page {
+  min-height: 296mm;
+  padding: 28mm 22mm 22mm 22mm;
+  background: var(--bg-cover);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  page-break-after: always;
+  break-after: page;
+  border-bottom: 4px solid var(--accent);
+}
+
+[data-theme="midnight_cosmos"] .cover-page,
+[data-theme="midnight_cosmos"] .cover-page h1,
+[data-theme="midnight_cosmos"] .cover-page .cover-subtitle,
+[data-theme="midnight_cosmos"] .cover-page .cover-meta-value {
+  color: #f7f8fc;
+}
+
+[data-theme="midnight_cosmos"] .cover-page .cover-brand,
+[data-theme="midnight_cosmos"] .cover-page .cover-meta-label,
+[data-theme="midnight_cosmos"] .cover-page .cover-tagline {
+  color: #b8c6e3;
+}
+
+[data-theme="midnight_cosmos"] .cover-page .cover-card {
+  background: rgba(255, 255, 255, 0.08);
+  border-color: rgba(255, 255, 255, 0.2);
+}
+
+.cover-brand {
+  font-size: 10pt;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--accent-strong);
+  font-weight: 700;
+}
+
+.cover-tagline {
+  font-size: 9.5pt;
+  color: var(--text-muted);
+  margin-top: 4px;
+}
+
+.cover-hero {
+  margin: 24mm 0 14mm 0;
+}
+
+.cover-kicker {
+  display: inline-block;
+  padding: 4px 12px;
+  border-radius: 999px;
+  background: var(--badge-bg);
+  color: var(--accent-strong);
+  font-size: 8.5pt;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  margin-bottom: 14px;
+}
+
+.cover-title {
+  font-size: 28pt;
+  line-height: 1.18;
+  margin-bottom: 10px;
+}
+
+.cover-client-name {
+  font-size: 20pt;
+  color: var(--accent);
+  font-family: Georgia, "PT Serif", "Times New Roman", serif;
+  margin-bottom: 14px;
+}
+
+.cover-subtitle {
+  font-size: 11.5pt;
+  color: var(--text-muted);
+  max-width: 140mm;
+}
+
+.cover-card {
+  background: var(--bg-page);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 16px 20px;
+}
+
+.cover-meta-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 12px 20px;
+}
+
+.cover-meta-label {
+  font-size: 8pt;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--text-muted);
+}
+
+.cover-meta-value {
+  font-size: 10.5pt;
+  font-weight: 600;
+  margin-top: 2px;
+}
+
+.cover-footer {
+  font-size: 8.5pt;
+  color: var(--text-muted);
+  display: flex;
+  justify-content: space-between;
+  border-top: 1px solid var(--border);
+  padding-top: 10px;
+}
+
+/* Main Content */
+.content-wrap {
+  padding: 0;
+}
+
+.accuracy-banner {
+  background: var(--bg-tint);
+  border-left: 4px solid var(--accent);
+  padding: 10px 14px;
+  border-radius: 0 6px 6px 0;
+  font-size: 9.2pt;
+  margin-bottom: 16px;
+}
+
+/* Quick Summary */
+.summary-box {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 16px 18px;
+  margin-bottom: 18px;
+  break-inside: avoid;
+}
+
+.section-eyebrow {
+  font-size: 8pt;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  color: var(--accent-strong);
+  font-weight: 700;
+  margin-bottom: 4px;
+}
+
+.summary-headline {
+  font-size: 15pt;
+  margin-bottom: 12px;
+}
+
+.summary-cards {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+  margin-bottom: 12px;
+}
+
+.mini-card {
+  background: var(--bg-page);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 10px 12px;
+}
+
+.mini-card-title {
+  font-size: 8.2pt;
+  font-weight: 700;
+  text-transform: uppercase;
+  color: var(--accent-strong);
+  margin-bottom: 4px;
+}
+
+.mini-card p {
+  margin: 0;
+  font-size: 9pt;
+  line-height: 1.42;
+}
+
+.bullet-list {
+  margin: 8px 0 0 0;
+  padding-left: 18px;
+}
+
+.bullet-list li {
+  margin-bottom: 5px;
+}
+
+/* Passport: SVG Charts & Tables */
+.charts-section {
+  margin-bottom: 20px;
+  page-break-after: always;
+  break-after: page;
+}
+
+.charts-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 14px;
+  margin-bottom: 16px;
+  break-inside: avoid;
+}
+
+.chart-box {
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 10px 12px 12px 12px;
+  background: var(--bg-card);
+  text-align: center;
+  break-inside: avoid;
+}
+
+.chart-box-title {
+  font-size: 10.5pt;
+  font-weight: 700;
+  margin-bottom: 2px;
+}
+
+.chart-box-subtitle {
+  font-size: 8.3pt;
+  color: var(--text-muted);
+  margin-bottom: 8px;
+}
+
+.chart-svg {
+  width: 100%;
+  max-width: 265px;
+  height: auto;
+  display: block;
+  margin: 0 auto;
+}
+
+.panchanga-bar {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 8px;
+  margin-bottom: 14px;
+  break-inside: avoid;
+}
+
+.panchanga-cell {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  padding: 7px 9px;
+}
+
+.panchanga-label {
+  font-size: 7.5pt;
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+
+.panchanga-val {
+  font-size: 9pt;
+  font-weight: 600;
+  margin-top: 2px;
+}
+
+/* Tables */
+table.data-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 8.7pt;
+  margin-bottom: 14px;
+  break-inside: avoid;
+}
+
+table.data-table th {
+  background: var(--bg-tint);
+  color: var(--text-main);
+  text-align: left;
+  font-weight: 700;
+  padding: 6px 8px;
+  border-bottom: 2px solid var(--accent);
+}
+
+table.data-table td {
+  padding: 5.5px 8px;
+  border-bottom: 1px solid var(--border);
+  vertical-align: top;
+}
+
+table.data-table tr:nth-child(even) td {
+  background: #fafafa;
+}
+
+.tag {
+  display: inline-block;
+  padding: 1px 6px;
+  border-radius: 4px;
+  font-size: 7.5pt;
+  font-weight: 600;
+  background: var(--badge-bg);
+  color: var(--accent-strong);
+}
+
+/* Chapters */
+.chapter {
+  margin-bottom: 20px;
+}
+
+.chapter-header {
+  border-bottom: 2px solid var(--accent);
+  padding-bottom: 6px;
+  margin-bottom: 12px;
+  break-after: avoid;
+}
+
+.chapter-num {
+  font-size: 8.5pt;
+  text-transform: uppercase;
+  letter-spacing: 0.14em;
+  color: var(--accent);
+  font-weight: 700;
+}
+
+.chapter-title {
+  font-size: 16pt;
+  margin: 2px 0 0 0;
+}
+
+.chapter-lead {
+  font-size: 10.2pt;
+  color: var(--text-muted);
+  font-style: italic;
+  margin: 0 0 12px 0;
+  break-after: avoid;
+}
+
+.topic-block {
+  margin-bottom: 14px;
+}
+
+.topic-heading {
+  font-size: 11.8pt;
+  margin: 0 0 4px 0;
+  color: var(--accent-strong);
+  break-after: avoid;
+}
+
+.indicator-pill {
+  display: inline-block;
+  font-size: 8pt;
+  color: var(--accent-strong);
+  background: var(--badge-bg);
+  padding: 2px 8px;
+  border-radius: 4px;
+  margin-bottom: 6px;
+  font-weight: 600;
+  break-after: avoid;
+}
+
+.topic-block p {
+  margin: 0 0 8px 0;
+  text-align: left;
+}
+
+.callout {
+  background: var(--bg-callout-advice);
+  border-left: 3.5px solid var(--border-callout-advice);
+  padding: 9px 12px;
+  border-radius: 0 6px 6px 0;
+  margin: 8px 0 12px 0;
+  break-inside: avoid;
+}
+
+.callout.warning {
+  background: var(--bg-callout-warn);
+  border-left-color: var(--border-callout-warn);
+}
+
+.callout-title {
+  font-size: 8.8pt;
+  font-weight: 700;
+  margin-bottom: 3px;
+}
+
+.callout p {
+  margin: 0;
+  font-size: 9.3pt;
+}
+
+/* 90-Day Plan */
+.plan-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+  margin-bottom: 18px;
+  break-inside: avoid;
+}
+
+.plan-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 10px 12px;
+}
+
+.plan-card-title {
+  font-size: 9.2pt;
+  font-weight: 700;
+  color: var(--accent-strong);
+  margin-bottom: 6px;
+}
+
+.plan-card ul {
+  margin: 0;
+  padding-left: 16px;
+  font-size: 8.8pt;
+}
+
+.plan-card li {
+  margin-bottom: 4px;
+}
+
+/* Glossary, Upsell & Disclaimer */
+.glossary-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 8px 14px;
+  margin-bottom: 16px;
+}
+
+.glossary-item {
+  border-bottom: 1px solid var(--border);
+  padding-bottom: 5px;
+  font-size: 8.8pt;
+  break-inside: avoid;
+}
+
+.glossary-term {
+  font-weight: 700;
+  color: var(--accent-strong);
+}
+
+.upsell-box {
+  background: var(--bg-tint);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 14px 18px;
+  margin-bottom: 14px;
+  break-inside: avoid;
+}
+
+.upsell-options {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+  margin: 10px 0;
+}
+
+.upsell-item {
+  background: var(--bg-page);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  padding: 9px 10px;
+  font-size: 8.6pt;
+}
+
+.upsell-item strong {
+  display: block;
+  color: var(--accent-strong);
+  margin-bottom: 3px;
+}
+
+.disclaimer-box {
+  border-top: 1px solid var(--border);
+  padding-top: 10px;
+  font-size: 8.2pt;
+  color: var(--text-muted);
+  break-inside: avoid;
+}
+</style>
+</head>
+<body>
+  <section class="cover-page">
+    <div>
+      <div class="cover-brand">Академия Света Джйотиш</div>
+      <div class="cover-tagline">Ясная ведическая астрология для осознанных решений</div>
+    </div>
+
+    <div class="cover-hero">
+      <div class="cover-kicker">Персональный астрологический разбор</div>
+      <h1 class="cover-title">Персональный гороскоп Джйотиш</h1>
+      <div class="cover-client-name">Елена Смирнова</div>
+      <p class="cover-subtitle">Глубокий натальный разбор личности, карьеры, отношений и ключевых периодов жизни</p>
+    </div>
+
+    <div>
+      <div class="cover-card">
+        <div class="cover-meta-grid">
+          <div>
+            <div class="cover-meta-label">Дата и время рождения</div>
+            <div class="cover-meta-value">1991-06-18, 14:25</div>
+          </div>
+          <div>
+            <div class="cover-meta-label">Место рождения</div>
+            <div class="cover-meta-value">Москва, Россия</div>
+          </div>
+          <div>
+            <div class="cover-meta-label">Система расчёта</div>
+            <div class="cover-meta-value">Сидерический зодиак · Лахири · Whole Sign</div>
+          </div>
+          <div>
+            <div class="cover-meta-label">Точность исходных данных</div>
+            <div class="cover-meta-value">Высокая точность (A): D1 + D9 + D10</div>
+          </div>
+        </div>
+      </div>
+      <div class="cover-footer" style="margin-top: 14px;">
+        <span>https://jyotish-studio.example · @jyotish_studio_example</span>
+        <span>Дата выпуска: 2026-12-06</span>
+      </div>
+    </div>
+  </section>
+
+  <main class="content-wrap">
+    <div class="accuracy-banner">Время рождения 14:25 подтверждено с высокой точностью (уровень A) — в анализе использованы натальная карта D1, карта зрелости D9 (Навамша) и карта карьеры D10.</div>
+
+    <section class="summary-box">
+      <div class="section-eyebrow">Ваша карта за 2 минуты</div>
+      <h2 class="summary-headline">Дипломат со стальным стержнем: гармония эстетики, стратегии и личного мастерства</h2>
+      <div class="summary-cards">
+        <div class="mini-card">
+          <div class="mini-card-title">Главная опора</div>
+          <p>Редкая связка сильных опор: сразу четыре планеты в собственных знаках (Луна, Марс, Меркурий, Сатурн, Венера и Юпитер в Мулатриконе — высокий запас природной устойчивости).</p>
+        </div>
+        <div class="mini-card">
+          <div class="mini-card-title">Зона роста</div>
+          <p>Синхронизация тонкой эмоциональности (Луна в Раке) с высокой требовательностью к себе и близким (ретроградный Сатурн в 4-м доме и Марс в 7-м).</p>
+        </div>
+        <div class="mini-card">
+          <div class="mini-card-title">Вектор периода</div>
+          <p>С июля 2026 по сентябрь 2027 вы идёте в периоде Венера–Марс при поддержке Юпитера в Раке: время переходить от накопления опыта к видимым результатам, контрактам и укреплению статуса.</p>
+        </div>
+      </div>
+      <ul class="bullet-list"><li>Восходящий знак (Лагна) Весы и Луна в Раке дают редкое сочетание чуткого вкуса и способности брать ответственность за большие процессы.</li><li>Управитель карты Венера в 8-м доме в Тельце: ваша сила — в глубинной психологии, управлении чужими или общими ресурсами и доведении качества до совершенства.</li><li>Карьерная ось 10-го дома (Луна в Пушье) под присмотром Йогакараки Сатурна приносит прочный авторитет через заботу о людях и системность.</li><li>Интеллект (Меркурий Варготтама и Атмакарака в 9-м доме) делает обучение, смыслы и слово вашим главным инструментом роста.</li><li>Период до осени 2027 требует прямой, но уважительной коммуникации в деловых и личных союзах.</li></ul>
+    </section>
+
+    <section class="charts-section">
+      <div class="section-eyebrow">Астрологический паспорт</div>
+      <h2 style="font-size: 15pt; margin-bottom: 10px;">Натальная геометрия и положение планет</h2>
+
+      <div class="panchanga-bar">
+        <div class="panchanga-cell"><div class="panchanga-label">День (Вара)</div><div class="panchanga-val">Вторник (Марс)</div></div>
+        <div class="panchanga-cell"><div class="panchanga-label">Лунные сутки</div><div class="panchanga-val">Шукла Саптами</div></div>
+        <div class="panchanga-cell"><div class="panchanga-label">Накшатра Луны</div><div class="panchanga-val">Пушья (4)</div></div>
+        <div class="panchanga-cell"><div class="panchanga-label">Йога</div><div class="panchanga-val">Шукла</div></div>
+        <div class="panchanga-cell"><div class="panchanga-label">Текущая Даша</div><div class="panchanga-val">Венера / Марс</div></div>
+      </div>
+
+      <div class="charts-grid">
+        <div class="chart-box">
+          <div class="chart-box-title">Карта рождения D1 (Раши)</div>
+          <div class="chart-box-subtitle">Восходящий знак: Весы (12°15&#39;00&quot;)</div>
+          <svg class="chart-svg" viewBox="0 0 400 400" xmlns="http://www.w3.org/2000/svg" role="img">
+  <rect x="10" y="10" width="380" height="380" fill="var(--chart-fill)" stroke="var(--chart-stroke)" stroke-width="2.2"/>
+  <line x1="10" y1="10" x2="390" y2="390" stroke="var(--chart-stroke)" stroke-width="1.5"/>
+  <line x1="390" y1="10" x2="10" y2="390" stroke="var(--chart-stroke)" stroke-width="1.5"/>
+  <polygon points="200,10 10,200 200,390 390,200" fill="none" stroke="var(--chart-stroke)" stroke-width="1.8"/>
+  <text x="200" y="178" text-anchor="middle" font-size="11" font-weight="700" fill="var(--accent-strong)" font-family="Segoe UI, Arial, sans-serif">7</text>
+  <text x="105" y="88" text-anchor="middle" font-size="11" font-weight="700" fill="var(--accent-strong)" font-family="Segoe UI, Arial, sans-serif">8</text>
+  <text x="84" y="108" text-anchor="middle" font-size="11" font-weight="700" fill="var(--accent-strong)" font-family="Segoe UI, Arial, sans-serif">9</text>
+  <text x="42" y="102" text-anchor="middle" font-size="11.5" font-weight="600" fill="var(--text-main)" font-family="Segoe UI, Arial, sans-serif">Юп</text>
+  <text x="176" y="204" text-anchor="middle" font-size="11" font-weight="700" fill="var(--accent-strong)" font-family="Segoe UI, Arial, sans-serif">10</text>
+  <text x="98" y="196" text-anchor="middle" font-size="11.5" font-weight="600" fill="var(--text-main)" font-family="Segoe UI, Arial, sans-serif">Ст(R)</text>
+  <text x="84" y="298" text-anchor="middle" font-size="11" font-weight="700" fill="var(--accent-strong)" font-family="Segoe UI, Arial, sans-serif">11</text>
+  <text x="42" y="294" text-anchor="middle" font-size="11.5" font-weight="600" fill="var(--text-main)" font-family="Segoe UI, Arial, sans-serif">Ра</text>
+  <text x="105" y="318" text-anchor="middle" font-size="11" font-weight="700" fill="var(--accent-strong)" font-family="Segoe UI, Arial, sans-serif">12</text>
+  <text x="200" y="226" text-anchor="middle" font-size="11" font-weight="700" fill="var(--accent-strong)" font-family="Segoe UI, Arial, sans-serif">1</text>
+  <text x="200" y="298" text-anchor="middle" font-size="11.5" font-weight="600" fill="var(--text-main)" font-family="Segoe UI, Arial, sans-serif">Мр</text>
+  <text x="295" y="318" text-anchor="middle" font-size="11" font-weight="700" fill="var(--accent-strong)" font-family="Segoe UI, Arial, sans-serif">2</text>
+  <text x="295" y="356" text-anchor="middle" font-size="11.5" font-weight="600" fill="var(--text-main)" font-family="Segoe UI, Arial, sans-serif">Вн</text>
+  <text x="316" y="298" text-anchor="middle" font-size="11" font-weight="700" fill="var(--accent-strong)" font-family="Segoe UI, Arial, sans-serif">3</text>
+  <text x="358" y="287" text-anchor="middle" font-size="11.5" font-weight="600" fill="var(--text-main)" font-family="Segoe UI, Arial, sans-serif">Сл</text>
+  <text x="358" y="301" text-anchor="middle" font-size="11.5" font-weight="600" fill="var(--text-main)" font-family="Segoe UI, Arial, sans-serif">Мк°</text>
+  <text x="224" y="204" text-anchor="middle" font-size="11" font-weight="700" fill="var(--accent-strong)" font-family="Segoe UI, Arial, sans-serif">4</text>
+  <text x="302" y="196" text-anchor="middle" font-size="11.5" font-weight="600" fill="var(--text-main)" font-family="Segoe UI, Arial, sans-serif">Лн</text>
+  <text x="316" y="108" text-anchor="middle" font-size="11" font-weight="700" fill="var(--accent-strong)" font-family="Segoe UI, Arial, sans-serif">5</text>
+  <text x="358" y="102" text-anchor="middle" font-size="11.5" font-weight="600" fill="var(--text-main)" font-family="Segoe UI, Arial, sans-serif">Ке</text>
+  <text x="295" y="88" text-anchor="middle" font-size="11" font-weight="700" fill="var(--accent-strong)" font-family="Segoe UI, Arial, sans-serif">6</text>
+</svg>
+        </div>
+        
+      <div class="chart-box">
+        <div class="chart-box-title">Карта зрелости и брака D9 (Навамша)</div>
+        <div class="chart-box-subtitle">Лагна D9: Козерог</div>
+        <svg class="chart-svg" viewBox="0 0 400 400" xmlns="http://www.w3.org/2000/svg" role="img">
+  <rect x="10" y="10" width="380" height="380" fill="var(--chart-fill)" stroke="var(--chart-stroke)" stroke-width="2.2"/>
+  <line x1="10" y1="10" x2="390" y2="390" stroke="var(--chart-stroke)" stroke-width="1.5"/>
+  <line x1="390" y1="10" x2="10" y2="390" stroke="var(--chart-stroke)" stroke-width="1.5"/>
+  <polygon points="200,10 10,200 200,390 390,200" fill="none" stroke="var(--chart-stroke)" stroke-width="1.8"/>
+  <text x="200" y="178" text-anchor="middle" font-size="11" font-weight="700" fill="var(--accent-strong)" font-family="Segoe UI, Arial, sans-serif">10</text>
+  <text x="105" y="88" text-anchor="middle" font-size="11" font-weight="700" fill="var(--accent-strong)" font-family="Segoe UI, Arial, sans-serif">11</text>
+  <text x="84" y="108" text-anchor="middle" font-size="11" font-weight="700" fill="var(--accent-strong)" font-family="Segoe UI, Arial, sans-serif">12</text>
+  <text x="176" y="204" text-anchor="middle" font-size="11" font-weight="700" fill="var(--accent-strong)" font-family="Segoe UI, Arial, sans-serif">1</text>
+  <text x="98" y="189" text-anchor="middle" font-size="11.5" font-weight="600" fill="var(--text-main)" font-family="Segoe UI, Arial, sans-serif">Сл Ст(R)</text>
+  <text x="98" y="203" text-anchor="middle" font-size="11.5" font-weight="600" fill="var(--text-main)" font-family="Segoe UI, Arial, sans-serif">Ра</text>
+  <text x="84" y="298" text-anchor="middle" font-size="11" font-weight="700" fill="var(--accent-strong)" font-family="Segoe UI, Arial, sans-serif">2</text>
+  <text x="42" y="294" text-anchor="middle" font-size="11.5" font-weight="600" fill="var(--text-main)" font-family="Segoe UI, Arial, sans-serif">Юп</text>
+  <text x="105" y="318" text-anchor="middle" font-size="11" font-weight="700" fill="var(--accent-strong)" font-family="Segoe UI, Arial, sans-serif">3</text>
+  <text x="105" y="349" text-anchor="middle" font-size="11.5" font-weight="600" fill="var(--text-main)" font-family="Segoe UI, Arial, sans-serif">Мр Мк</text>
+  <text x="105" y="363" text-anchor="middle" font-size="11.5" font-weight="600" fill="var(--text-main)" font-family="Segoe UI, Arial, sans-serif">Вн</text>
+  <text x="200" y="226" text-anchor="middle" font-size="11" font-weight="700" fill="var(--accent-strong)" font-family="Segoe UI, Arial, sans-serif">4</text>
+  <text x="295" y="318" text-anchor="middle" font-size="11" font-weight="700" fill="var(--accent-strong)" font-family="Segoe UI, Arial, sans-serif">5</text>
+  <text x="316" y="298" text-anchor="middle" font-size="11" font-weight="700" fill="var(--accent-strong)" font-family="Segoe UI, Arial, sans-serif">6</text>
+  <text x="224" y="204" text-anchor="middle" font-size="11" font-weight="700" fill="var(--accent-strong)" font-family="Segoe UI, Arial, sans-serif">7</text>
+  <text x="302" y="196" text-anchor="middle" font-size="11.5" font-weight="600" fill="var(--text-main)" font-family="Segoe UI, Arial, sans-serif">Ке</text>
+  <text x="316" y="108" text-anchor="middle" font-size="11" font-weight="700" fill="var(--accent-strong)" font-family="Segoe UI, Arial, sans-serif">8</text>
+  <text x="358" y="102" text-anchor="middle" font-size="11.5" font-weight="600" fill="var(--text-main)" font-family="Segoe UI, Arial, sans-serif">Лн</text>
+  <text x="295" y="88" text-anchor="middle" font-size="11" font-weight="700" fill="var(--accent-strong)" font-family="Segoe UI, Arial, sans-serif">9</text>
+</svg>
+      </div>
+      </div>
+
+      <div style="font-size: 8pt; color: var(--text-muted); margin: -8px 0 10px 0;">
+        Обозначения: Сл — Солнце, Лн — Луна, Мр — Марс, Мк — Меркурий, Юп — Юпитер, Вн — Венера, Ст — Сатурн, Ра — Раху, Ке — Кету; (R) — ретроградность, ↑ — экзальтация, ↓ — падение, ° — сожжение.
+      </div>
+
+      <table class="data-table">
+        <thead>
+          <tr>
+            <th>Планета</th>
+            <th>Знак (D1)</th>
+            <th>Градус</th>
+            <th>Дом</th>
+            <th>Накшатра (Пада)</th>
+            <th>Состояние</th>
+            <th>Знак (D9)</th>
+          </tr>
+        </thead>
+        <tbody>
+      <tr>
+        <td><strong>Солнце</strong> <span class="tag">AmK</span></td>
+        <td>Близнецы</td>
+        <td>21°20&#39;00&quot;</td>
+        <td>9</td>
+        <td>Пунарвасу (1)</td>
+        <td>Нейтрально</td>
+        <td>Овен</td>
+      </tr>
+      <tr>
+        <td><strong>Луна</strong> <span class="tag">MK</span></td>
+        <td>Рак</td>
+        <td>14°10&#39;00&quot;</td>
+        <td>10</td>
+        <td>Пушья (4)</td>
+        <td>Собств. знак</td>
+        <td>Скорпион</td>
+      </tr>
+      <tr>
+        <td><strong>Марс</strong> <span class="tag">GK</span></td>
+        <td>Овен</td>
+        <td>08°20&#39;00&quot;</td>
+        <td>7</td>
+        <td>Ашвини (3)</td>
+        <td>Собств. знак</td>
+        <td>Близнецы</td>
+      </tr>
+      <tr>
+        <td><strong>Меркурий</strong> <span class="tag">Сожж. · Варготтама · AK</span></td>
+        <td>Близнецы</td>
+        <td>27°45&#39;00&quot;</td>
+        <td>9</td>
+        <td>Пунарвасу (3)</td>
+        <td>Собств. знак</td>
+        <td>Близнецы</td>
+      </tr>
+      <tr>
+        <td><strong>Юпитер</strong> <span class="tag">DK</span></td>
+        <td>Стрелец</td>
+        <td>05°12&#39;00&quot;</td>
+        <td>3</td>
+        <td>Мула (2)</td>
+        <td>Мулатрикона</td>
+        <td>Телец</td>
+      </tr>
+      <tr>
+        <td><strong>Венера</strong> <span class="tag">BK</span></td>
+        <td>Телец</td>
+        <td>19°30&#39;00&quot;</td>
+        <td>8</td>
+        <td>Рохини (3)</td>
+        <td>Собств. знак</td>
+        <td>Близнецы</td>
+      </tr>
+      <tr>
+        <td><strong>Сатурн</strong> <span class="tag">R · PK</span></td>
+        <td>Козерог</td>
+        <td>11°05&#39;00&quot;</td>
+        <td>4</td>
+        <td>Шравана (1)</td>
+        <td>Собств. знак</td>
+        <td>Овен</td>
+      </tr>
+      <tr>
+        <td><strong>Раху</strong></td>
+        <td>Водолей</td>
+        <td>22°40&#39;00&quot;</td>
+        <td>5</td>
+        <td>Пурва Бхадрапада (1)</td>
+        <td>Нейтрально</td>
+        <td>Овен</td>
+      </tr>
+      <tr>
+        <td><strong>Кету</strong></td>
+        <td>Лев</td>
+        <td>22°40&#39;00&quot;</td>
+        <td>11</td>
+        <td>Пурва Пхалгуни (3)</td>
+        <td>Нейтрально</td>
+        <td>Весы</td>
+      </tr></tbody>
+      </table>
+
+      
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>Период (Махадаша / Антардаша)</th>
+              <th>Даты</th>
+              <th>Ключевая тема периода</th>
+            </tr>
+          </thead>
+          <tbody>
+    <tr>
+      <td><strong>Венера / Марс</strong></td>
+      <td>2026-07-03 — 2027-09-03</td>
+      <td>Активность в партнёрстве, пересмотр финансовых договорённостей, смелость в переговорах.</td>
+    </tr>
+    <tr>
+      <td><strong>Венера / Раху</strong></td>
+      <td>2027-09-03 — 2030-09-03</td>
+      <td>Запуск нестандартных проектов, творческий прорыв, выход на новую аудиторию.</td>
+    </tr>
+    <tr>
+      <td><strong>Венера / Юпитер</strong></td>
+      <td>2030-09-03 — 2033-05-03</td>
+      <td>Наставничество, систематизация знаний, углубление навыков и перестройка рутины.</td>
+    </tr></tbody>
+        </table>
+
+      <div class="summary-box" style="margin-top: 12px;">
+         <div class="section-eyebrow">Ключевые комбинации (Йоги карты)</div>
+         <ul class="bullet-list">
+           <li><strong>Шаша Махапуруша-йога</strong> (Сатурн): Йогакарака Сатурн в собственном знаке Козерога в 4-м доме даёт стратегическую выносливость, фундамент в недвижимости и устойчивый рост авторитета со временем.</li><li><strong>Ручака Махапуруша-йога</strong> (Марс): Марс в собственном знаке Овна в 7-м доме наделяет решительностью, энергией к созданию союзов и деловой хваткой.</li><li><strong>Будха-Адитья-йога в 9-м доме</strong> (Солнце + Меркурий): Союз управителей 9-го и 11-го домов в Близнецах усиливает аналитический ум, способность к обучению, языкам и интеллектуальному лидерству.</li>
+         </ul>
+       </div>
+    </section>
+
+    
+      <section class="chapter">
+        <div class="chapter-header">
+          <div class="chapter-num">Глава 01</div>
+          <h2 class="chapter-title">Ядро личности и внутренний компас</h2>
+        </div>
+        <p class="chapter-lead">Как устроена ваша природная энергия, как вас воспринимает мир и на что вы опираетесь в сложные моменты.</p>
+        
+        <div class="topic-block">
+          <h3 class="topic-heading">Восходящий знак (Лагна) Весы и путь управителя карты</h3>
+          <div class="indicator-pill">Лагна: Весы (Свати) · Лагнеш: Венера в Тельце в 8-м доме</div>
+          <p>Восходящий знак (Лагна) в Весах в созвездии (Накшатре) Свати задаёт ваш естественный способ взаимодействия с миром: вы ищете баланс, цените свободу выбора, эстетику и умеете видеть ситуацию с разных сторон. Окружающие сразу считывают в вас вкус, такт и стремление к справедливым договорённостям.</p><p>Однако за внешней мягкостью скрывается глубокий исследователь. Управитель вашей карты Венера расположена в собственном знаке Тельца в 8-м доме: вы не удовлетворяетесь поверхностными ответами, тонко чувствуете скрытые мотивы людей и умеете превращать кризисные или запутанные ситуации в ресурс.</p>
+          <div class="callout ">
+             <div class="callout-title">Практический фокус</div>
+             <p>Не пытайтесь «удобно сглаживать углы» там, где нарушены ваши ценности. Ваша сила — в спокойном, аргументированном обозначении границ без повышения голоса.</p>
+           </div>
+        </div>
+        <div class="topic-block">
+          <h3 class="topic-heading">Эмоциональный мир: Луна в Раке под взглядом Сатурна</h3>
+          <div class="indicator-pill">Луна в Раке (Пушья, 10-й дом) · Аспект ретро-Сатурна из 4-го дома</div>
+          <p>Луна в собственном знаке Рака и созвездии Пушья даёт живую эмпатию, потребность заботиться о своих людях и сильную интуицию. При этом на Луну направляет внимание (аспектирует) ретроградный Сатурн из 4-го дома: с одной стороны, это дарит редкую выдержку на публике; с другой — может давать привычку держать переживания внутри и брать на себя лишнюю ответственность.</p><p>Вместе эти два показателя формируют образ надёжного профессионала: вы сопереживаете глубоко, но в работе опираетесь на порядок и факты.</p>
+          
+        </div>
+      </section>
+      <section class="chapter">
+        <div class="chapter-header">
+          <div class="chapter-num">Глава 03</div>
+          <h2 class="chapter-title">Карьера, реализация и финансовая стратегия</h2>
+        </div>
+        <p class="chapter-lead">Где находятся ваши главные точки дохода и какой формат работы приносит удовольствие и масштаб.</p>
+        
+        <div class="topic-block">
+          <h3 class="topic-heading">Призвание и авторитет: 10-й дом и сила Йогакараки</h3>
+          <div class="indicator-pill">Луна в 10-м доме · Сатурн (Йогакарака) в 4-м · Меркурий AK в 9-м</div>
+          <p>Сфера карьеры (10-й дом) наполнена сильной Луной в Пушье, а главная планета удачи для Весов — Сатурн (Йогакарака) — образует Шаша-йогу в 4-м доме. Такой узор отлично работает в сферах, где сочетаются системное управление, забота о клиенте и глубина экспертизы: консалтинг, образование, психология, управление проектами, архитектура/дизайн, работа с недвижимостью или крупными фондами.</p><p>Меркурий как главная планета души (Атмакарака) и управитель 9-го дома стоит в Близнецах и повторяет знак в карте зрелости D9 (Варготтама). Несмотря на близость к Солнцу (сожжение, требующее не выгорать из-за перфекционизма), именно речь, аналитика и передача знаний становятся вашим устойчивым источником роста.</p>
+          <div class="callout ">
+             <div class="callout-title">Как увеличивать доход</div>
+             <p>Ставьте ставку на длинные, качественные продукты и доверие постоянных клиентов, а не на поток дешёвых разовых сделок. Ваш доход растёт вместе с глубиной вашей репутации.</p>
+           </div>
+        </div>
+      </section>
+      <section class="chapter">
+        <div class="chapter-header">
+          <div class="chapter-num">Глава 04</div>
+          <h2 class="chapter-title">Партнёрство и зрелость союза (D1 и D9)</h2>
+        </div>
+        <p class="chapter-lead">Какие партнёры притягиваются в вашу жизнь и как строить устойчивую близость.</p>
+        
+        <div class="topic-block">
+          <h3 class="topic-heading">7-й дом и карта зрелости Навамша (D9)</h3>
+          <div class="indicator-pill">Марс в Овне (7-й дом, Ручака-йога) · D9 Лагна: Козерог</div>
+          <p>В 7-м доме партнёрства находится сильный Марс в собственном знаке Овна: вам важен рядом самостоятельный, энергичный, честный человек с собственным делом и живым характером. Тихие, пассивные сценарии быстро вызывают у вас скуку.</p><p>Карта зрелости (Навамша D9) с восходящим Козерогом подчёркивает: с возрастом в союзе на первый план выходят надёжность, общие цели и уважение к личному пространству друг друга. Когда вы и партнёр чётко делите зоны ответственности и не соревнуетесь за власть дома, страсть Марса становится двигателем пары, а не поводом для споров.</p>
+          
+        </div>
+      </section>
+      <section class="chapter">
+        <div class="chapter-header">
+          <div class="chapter-num">Глава 06</div>
+          <h2 class="chapter-title">Навигация во времени: текущие периоды и транзиты</h2>
+        </div>
+        <p class="chapter-lead">Что происходит в ближайшие годы по системе периодов (Вимшоттари Даша) и транзитов (Гочара).</p>
+        
+        <div class="topic-block">
+          <h3 class="topic-heading">Махадаша Венеры — подпериод Марса (июль 2026 – сентябрь 2027)</h3>
+          <div class="indicator-pill">Венера (Лагнеш) / Марс (2 и 7 дома) · Юпитер транзитом в Раке</div>
+          <p>Сейчас вы живёте в большом 20-летнем периоде Венеры — управительницы вашей карты, что делает тему личного качества жизни, вкуса и внутренней целостности центральной. Подпериод Марса до сентября 2027 года включает ось 2-го и 7-го домов: финансы и партнёрские союзы выходят на передний план.</p><p>Параллельно экзальтированный Юпитер проходит по вашему 10-му дому (Рак) и прямо по натальной Луне: это редкое благоприятное окно для повышения, запуска авторского проекта, публичного признания и укрепления материальной базы.</p>
+          <div class="callout warning">
+             <div class="callout-title">На что обратить внимание до осени 2027</div>
+             <p>Следите за тоном в переговорах и расходами на импульсе. Перед крупными покупками или сменой договорённостей берите паузу в 24 часа — это идеально уравновешивает пылкость Марса.</p>
+           </div>
+        </div>
+      </section>
+      <section class="chapter">
+        <div class="chapter-header">
+          <div class="chapter-num">Глава 07</div>
+          <h2 class="chapter-title">Экологичная гармонизация (Упайи)</h2>
+        </div>
+        <p class="chapter-lead">Простые, практичные привычки для баланса энергии карты без сложных ритуалов.</p>
+        
+        <div class="topic-block">
+          <h3 class="topic-heading">Бытовые опоры для вашей карты</h3>
+          <div class="indicator-pill">Баланс Луны, Меркурия и Марса</div>
+          <p>Для восстановления эмоциональной батарейки (Луна в Раке под взглядом Сатурна) критически важен стабильный вечерний ритуал тишины без рабочих чатов за час до сна и регулярный контакт с водой.</p><p>Чтобы Меркурий не перегревался от самокритики (сожжение), фиксируйте завершённые дела в конце каждой недели на бумаге — это возвращает ощущение реального прогресса. Для гармонизации Марса в 7-м доме выбирайте регулярную физическую нагрузку, сбрасывающую напряжение через тело. Драгоценные камни в данном заочном отчёте не подбираются: их назначение требует очной проверки совместимости всех периодов.</p>
+          
+        </div>
+      </section>
+    <section class="chapter">
+         <div class="chapter-header">
+           <div class="chapter-num">Практикум</div>
+           <h2 class="chapter-title">План гармоничных шагов на 90 дней</h2>
+         </div>
+         <div class="plan-grid">
+           
+             <div class="plan-card">
+               <div class="plan-card-title">Дни 1–30 · Порядок и ресурс</div>
+               <ul><li>Зафиксировать стабильное время сна и 30 минут тишины вечером без экранов.</li><li>Провести ревизию финансовых обязательств и текущих подписок/расходов.</li><li>Выделить 1 ключевую рабочую цель на ближайшие 3 месяца.</li></ul>
+             </div>
+             <div class="plan-card">
+               <div class="plan-card-title">Дни 31–60 · Видимость и союз</div>
+               <ul><li>Использовать транзит Юпитера в 10-м доме: вынести на свет свой лучший кейс или предложение.</li><li>Провести спокойный разговор с партнёром/коллегами о распределении задач и ожиданий.</li><li>Добавить 2–3 регулярные тренировки в неделю для разгрузки Марса.</li></ul>
+             </div>
+             <div class="plan-card">
+               <div class="plan-card-title">Дни 61–90 · Масштаб и итоги</div>
+               <ul><li>Упаковать накопленную экспертизу в понятный продукт или системный процесс.</li><li>Оценить, какие дела дают энергию, а какие забирают её впустую, и делегировать лишнее.</li><li>Наметить стратегический вектор к переходу в подпериод Венера–Раху (с сентября 2027).</li></ul>
+             </div>
+         </div>
+       </section>
+    <section class="chapter">
+         <div class="chapter-header">
+           <div class="chapter-num">Справочник</div>
+           <h2 class="chapter-title">Краткий глоссарий терминов</h2>
+         </div>
+         <div class="glossary-grid">
+           
+             <div class="glossary-item">
+               <span class="glossary-term">Лагна (Асцендент):</span> Восходящий знак на восточном горизонте в момент рождения; задаёт точку отсчёта всех 12 домов карты.
+             </div>
+             <div class="glossary-item">
+               <span class="glossary-term">Навамша (D9):</span> Ключевая дробная карта зрелости личности, внутреннего стержня и устойчивости брака/партнёрства.
+             </div>
+             <div class="glossary-item">
+               <span class="glossary-term">Йогакарака:</span> Планета, одновременно владеющая домом опоры (Кендрой) и домом удачи (Триконой) — главный союзник для данной Лагны.
+             </div>
+             <div class="glossary-item">
+               <span class="glossary-term">Варготтама:</span> Положение планеты в одном и том же знаке в основной карте D1 и Навамше D9; даёт особую чистоту и устойчивость качества.
+             </div>
+             <div class="glossary-item">
+               <span class="glossary-term">Вимшоттари Даша:</span> 120-летний цикл планетных периодов, показывающий, какие сферы карты включаются в конкретный отрезок жизни.
+             </div>
+             <div class="glossary-item">
+               <span class="glossary-term">Упайи:</span> Мягкие практики, привычки и настройки образа жизни, помогающие проживать сложные акценты карты конструктивно.
+             </div>
+         </div>
+       </section>
+    <div class="upsell-box">
+         <div class="section-eyebrow">Продолжение работы</div>
+         <h3 style="margin-bottom: 4px;">Следующий шаг для углубления</h3>
+         <p style="margin: 0 0 8px 0; font-size: 9.2pt;">Натальная карта показывает ваш личный фундамент. Когда захочется увидеть динамику в союзе или планировать год, выберите подходящее продолжение:</p>
+         <div class="upsell-options">
+           
+             <div class="upsell-item">
+               <strong>Совместимость пары (Виваха-Синастрия)</strong>
+               <span>Глубокий разбор эмоционального резонанса, Аштакуты (36 баллов), общих задач и синхронизации периодов двух партнёров.</span>
+             </div>
+             <div class="upsell-item">
+               <strong>Семейная система и карта ребёнка</strong>
+               <span>Понимание талантов детей, стиля поддержки в семье и общих ресурсных циклов.</span>
+             </div>
+             <div class="upsell-item">
+               <strong>Персональный прогноз на год (Варшапхала + Гочара)</strong>
+               <span>Помесячная карта возможностей, благоприятных окон для сделок, переезда и важных стартов.</span>
+             </div>
+         </div>
+         <div style="font-size: 9pt; font-weight: 600; color: var(--accent-strong);">
+           Напишите в Telegram для подбора удобного формата продолжения. · @jyotish_studio_example · https://jyotish-studio.example
+         </div>
+       </div>
+
+    <div class="disclaimer-box">
+      <strong>Важное примечание:</strong> Данный отчёт составлен на основе традиционной системы ведической астрологии Джйотиш и носит информационно-консультативный характер. Астрологический анализ описывает склонности, ресурсные периоды и зоны внимания, но не заменяет медицинскую диагностику, психотерапию, юридическую или инвестиционную консультацию. Все жизненные решения принимаются вами свободно и осознанно.
+    </div>
+  </main>
+</body>
+</html>
